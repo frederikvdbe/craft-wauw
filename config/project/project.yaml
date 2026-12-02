@@ -1,4 +1,4 @@
-dateModified: 1795353543
+dateModified: 1796158684
 elementSources:
   craft\commerce\elements\Product:
     -
@@ -169,10 +169,53 @@ elementSources:
         - link
       type: native
     -
-      heading: Globals
-      key: 'heading:ce82854a-18c8-433b-ac41-f6fd1bb5556c'
+      condition:
+        class: craft\elements\conditions\entries\EntryCondition
+        conditionRules:
+          -
+            class: craft\elements\conditions\entries\SectionConditionRule
+            operator: in
+            uid: 144de9e5-c57c-4b07-9d09-d072ac06ce0e
+            values:
+              - 7f085aa7-fb79-446f-a770-c39893f01147 # Member zone
+        elementType: craft\elements\Entry
+        fieldContext: global
+      defaultSort:
+        - id
+        - asc
+      defaultViewMode: ''
+      key: 'custom:37fd0197-0b2d-4954-9efa-9e249276d284'
+      label: 'Member zone'
       page: Globals
-      type: heading
+      tableAttributes:
+        - dateUpdated
+        - revisionCreator
+        - status
+      type: custom
+    -
+      condition:
+        class: craft\elements\conditions\entries\EntryCondition
+        conditionRules:
+          -
+            class: craft\elements\conditions\entries\SectionConditionRule
+            operator: in
+            uid: ec94a4d9-6f4d-4249-85f1-2f381f1d14b3
+            values:
+              - 6c1c617c-d723-42a8-8ea0-bec2d8291f1d # Contact info
+        elementType: craft\elements\Entry
+        fieldContext: global
+      defaultSort:
+        - id
+        - asc
+      defaultViewMode: ''
+      key: 'custom:c3730f6d-e2b3-4b53-b4b4-653520617eac'
+      label: 'Contact info'
+      page: Globals
+      tableAttributes:
+        - dateUpdated
+        - revisionCreator
+        - status
+      type: custom
     -
       condition:
         class: craft\elements\conditions\entries\EntryCondition
@@ -194,6 +237,7 @@ elementSources:
       page: Globals
       tableAttributes:
         - dateUpdated
+        - revisionCreator
         - status
       type: custom
     -
@@ -217,28 +261,8 @@ elementSources:
       page: Globals
       tableAttributes:
         - dateUpdated
+        - revisionCreator
         - status
-      type: custom
-    -
-      condition:
-        class: craft\elements\conditions\entries\EntryCondition
-        conditionRules:
-          -
-            class: craft\elements\conditions\entries\SectionConditionRule
-            operator: in
-            uid: ec94a4d9-6f4d-4249-85f1-2f381f1d14b3
-            values:
-              - 6c1c617c-d723-42a8-8ea0-bec2d8291f1d # Contact info
-        elementType: craft\elements\Entry
-        fieldContext: global
-      defaultSort:
-        - id
-        - asc
-      defaultViewMode: ''
-      key: 'custom:c3730f6d-e2b3-4b53-b4b4-653520617eac'
-      label: 'Contact info'
-      page: Globals
-      tableAttributes: '-'
       type: custom
 elementSourcesPages:
   craft\elements\Entry:
@@ -315,6 +339,7 @@ meta:
     6e5bf3fd-5e1c-4a52-8612-8a9c82be728d: Nederlands # Nederlands
     7af71e61-e230-4285-b866-ec48801856d5: Français # Français
     7eabb132-a190-4ec0-8eb5-43613fe902ed: 'Navigation links' # Navigation links
+    7f085aa7-fb79-446f-a770-c39893f01147: 'Member zone' # Member zone
     7f11ae8a-7fe3-4b61-83d3-2239b81de7dd: Products # Products
     7f1122a8-64c1-450d-9ac3-63cfad4e623d: Category # Category
     8a1b756e-f3c4-458d-a955-f955bc88b4d8: Draft # Draft
@@ -384,6 +409,7 @@ meta:
     e7c8d162-2de2-4ce8-bf03-5b10772f250b: 'Legal navigation' # Legal navigation
     e7f650f0-adf2-4ec9-95af-8db8542b1931: Title # Title
     e669b53c-0b3d-4e93-ad38-5a452a101978: Mollie # Mollie
+    e68374dc-d8a2-49a6-94ea-19e9a9b2d75e: 'Member zone' # Member zone
     eb0d0935-3bc1-4cf1-86d9-275a753716de: 'Extra pages' # Extra pages
     f00a70c6-aa1e-4071-8916-4d0c690c5c66: 'Customer comment' # Customer comment
     f1b1f216-76e4-4246-a0ca-5c1545903517: New # New
@@ -431,7 +457,7 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: E5BFNQOPFUNH3W1LWMRZ20P5
-    schemaVersion: 4.0.113
+    schemaVersion: 4.0.118
     settings:
       ajaxTimeout: 10
       alertEmails: null
@@ -544,7 +570,7 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: STA5WPD48D7FOMX87S0UXPL7
-    schemaVersion: 1.0.3
+    schemaVersion: 1.0.4
     settings:
       cpLoginTemplate: ''
       enableCpLogin: false

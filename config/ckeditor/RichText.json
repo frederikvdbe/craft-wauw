@@ -30,11 +30,24 @@
 			"styles": false
 		}
 	},
+	"style": {
+		"definitions": [
+			{
+				"name": "Large",
+				"element": "p",
+				"classes": ["large"]
+			}
+		]
+	},
 	"htmlSupport": {
 		"allow": [
 			{
 				"name": "abbr",
 				"attributes": ["title"]
+			},
+			{
+				"name": "p",
+				"classes": ["large"]
 			}
 		],
 		"disallow": [

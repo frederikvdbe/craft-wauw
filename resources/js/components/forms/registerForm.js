@@ -1,8 +1,8 @@
 import { submitForm } from "../../common/helpers";
-import { email, lettersOnly, required, validateRules } from "../../common/validators";
+import { email, matches, required, validateRules } from "../../common/validators";
 
 export function registerForm({ successMessage = null } = {}) {
-	return {
+	const component = {
 		form: {},
 		formErrors: {},
 		loading: false,
@@ -10,9 +10,11 @@ export function registerForm({ successMessage = null } = {}) {
 		successMessage,
 
 		fieldValidators: {
-			firstName: [required(), lettersOnly()],
-			lastName: [required(), lettersOnly()],
 			email: [required(), email()],
+			countryCode: [required()],
+			postalCode: [required()],
+			newPassword: [required()],
+			confirmPassword: [required(), matches(() => component.form.newPassword, "Passwords don't match")],
 		},
 
 		validate(name) {
@@ -26,4 +28,6 @@ export function registerForm({ successMessage = null } = {}) {
 			if (redirect) window.location.assign(redirect);
 		},
 	};
+
+	return component;
 }

@@ -1,0 +1,36 @@
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set authImage = memberZone.welcomeImageField.one %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% extends "_base/authLayout" %}
+
+{% block authContent %}
+    <div class="b-auth-content">
+        <button type="button" class="b-product-intro-back-button" @click="history.back()">
+            {% include "_components/icon" with { icon: "circle-chevron-left" } only %}
+
+            {% include "_components/text" with { text: "Go back"|t } only %}
+        </button>
+
+        <div class="b-auth-brand">
+            {% include "_components/icon" with { icon: "wauw-wordmark" } only %}
+
+            <span class="b-auth-brand-label">{{ "Member zone"|t }}</span>
+        </div>
+
+        {% include "_components/richText" with { text: memberZone.welcomeIntroField } only %}
+
+        <div class="b-auth-button-container">
+            {% include "_components/button" with { button: {
+                urlField: {
+                    url: siteUrl(),
+                    label: "Continue shopping"|t,
+                }
+            }} only %}
+        </div>
+    </div>
+{% endblock %}

@@ -47,7 +47,7 @@
 
     {{ hiddenInput("#{namePrefix}[title]", addressTitle) }}
 
-    <div class="c-field-address-row">
+    <div class="c-field-address-row c-field-address-row--equal">
         <div class="c-field-address-row-primary">
             {% include "_components/fields/text" with {
                 id: "#{idPrefix}-firstName",
@@ -93,7 +93,7 @@
         </div>
     </div>
 
-    <div class="c-field-address-row">
+    <div class="c-field-address-row c-field-address-row--equal">
         <div class="c-field-address-row-primary">
             {% embed "_components/fields/field" with {
                 fieldType: "text",
@@ -114,32 +114,34 @@
             {% endembed %}
         </div>
 
-        <div class="c-field-address-row-secondary">
-            {% embed "_components/fields/field" with {
-                fieldType: "text",
-                label: "Number"|t,
-                labelFor: "#{idPrefix}-number",
-            } %}
-                {% block input %}
-                    <input
-                        type="text"
-                        id="{{ idPrefix }}-number"
-                        class="c-field-input"
-                        placeholder="12"
-                        x-model="number"
-                    >
-                {% endblock %}
-            {% endembed %}
-        </div>
+        <div class="c-field-address-row-split">
+            <div class="c-field-address-row-secondary">
+                {% embed "_components/fields/field" with {
+                    fieldType: "text",
+                    label: "Number"|t,
+                    labelFor: "#{idPrefix}-number",
+                } %}
+                    {% block input %}
+                        <input
+                            type="text"
+                            id="{{ idPrefix }}-number"
+                            class="c-field-input"
+                            placeholder="12"
+                            x-model="number"
+                        >
+                    {% endblock %}
+                {% endembed %}
+            </div>
 
-        <div class="c-field-address-row-secondary">
-            {% include "_components/fields/text" with {
-                id: "#{idPrefix}-bus",
-                name: "#{namePrefix}[addressLine2]",
-                label: "Bus"|t,
-                placeholder: "2B"|t,
-                autocomplete: "address-line2",
-            } only %}
+            <div class="c-field-address-row-secondary">
+                {% include "_components/fields/text" with {
+                    id: "#{idPrefix}-bus",
+                    name: "#{namePrefix}[addressLine2]",
+                    label: "Bus"|t,
+                    placeholder: "2B"|t,
+                    autocomplete: "address-line2",
+                } only %}
+            </div>
         </div>
     </div>
 

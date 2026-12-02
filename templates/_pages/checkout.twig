@@ -1,11 +1,17 @@
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
-{% extends "_base/layout" %}
+{% extends "_base/webshopLayout" %}
 
 {% set pageClass = "checkout" %}
 
 {% set cart = craft.commerce.carts.cart %}
+
+{% if cart.lineItems is empty %}
+    {% header "Location: " ~ siteUrl %}
+    {% exit 302 %}
+{% endif %}
+
 {% set shippingAddress = cart.shippingAddress %}
 {% set mollieGateway = craft.commerce.gateways.getGatewayByHandle('mollie') %}
 

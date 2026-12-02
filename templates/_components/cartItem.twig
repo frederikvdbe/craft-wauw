@@ -21,15 +21,13 @@
         } only %}
 
         <div class="c-cart-item-content">
-            <div class="c-cart-item-details">
-                <p class="c-cart-item-title">{{ title }}</p>
-
-                {% if purchasable %}
-                    {% include "_components/removeFromCartButton" with { variant: purchasable, compact: true } only %}
-                {% endif %}
-            </div>
+            <p class="c-cart-item-title">{{ title }}</p>
 
             <p class="c-cart-item-price">{{ lineItem.salePriceAsCurrency }}</p>
+
+            {% if purchasable %}
+                {% include "_components/removeFromCartButton" with { variant: purchasable, compact: true } only %}
+            {% endif %}
         </div>
     </div>
 {% endif %}

@@ -7,7 +7,17 @@
 {# TEMPLATE                #}
 {# ======================= #}
 <div class="c-cart-items">
-    {% for lineItem in cart.lineItems %}
-        {% include "_components/cartItem" with { lineItem } only %}
-    {% endfor %}
+    {% if cart.lineItems is empty %}
+        <div class="c-shipping-calculator-message">
+            <p>{{ "Your cart is empty. Discover our latest pieces and find something you'll love."|t }}</p>
+
+            <a class="c-shipping-calculator-message-link" href="{{ siteUrl() }}">
+                {{ "Browse our arrivals"|t }}
+            </a>
+        </div>
+    {% else %}
+        {% for lineItem in cart.lineItems %}
+            {% include "_components/cartItem" with { lineItem } only %}
+        {% endfor %}
+    {% endif %}
 </div>

@@ -1,3 +1,4 @@
+@use "../base/breakpoints" as *;
 @use "../base/typography" as *;
 
 // Keeps the page from scrolling behind an open dialog —
@@ -76,6 +77,10 @@ html:has(.c-modal[open]) {
 		padding: var(--space-40) var(--space-30);
 		background-color: var(--clr-yellow-500);
 
+		@include styles-below(tablet) {
+			padding: var(--space-20);
+		}
+
 		.c-title {
 			@include typo-body-lg;
 			text-transform: uppercase;
@@ -106,5 +111,9 @@ html:has(.c-modal[open]) {
 		gap: var(--space-15);
 		padding: var(--space-40) var(--space-30);
 		height: 100%;
+
+		@include styles-below(tablet) {
+			padding: var(--space-20);
+		}
 	}
 }

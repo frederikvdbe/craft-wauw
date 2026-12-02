@@ -21,15 +21,15 @@
 	"minimum-stability": "dev",
 	"prefer-stable": true,
 	"require": {
-		"craftcms/ckeditor": "^5.9.0",
-		"craftcms/cms": "^5.12.2",
+		"craftcms/ckeditor": "^5.10.0",
+		"craftcms/cms": "^5.12.4",
 		"craftcms/commerce": "^5.7.9",
 		"craftcms/commerce-mollie": "^4.4.3",
 		"digitalastronaut/craft-core-seo-geo": "*",
-		"fostercommerce/klaviyoconnect": "^7.5.0",
+		"fostercommerce/klaviyoconnect": "^7.5.1",
 		"nystudio107/craft-vite": "^5.0.2",
-		"verbb/formie": "^4.0.11",
-		"verbb/social-login": "^2.0.30",
+		"verbb/formie": "^4.2.1",
+		"verbb/social-login": "^2.1.0",
 		"vlucas/phpdotenv": "^5.4.0"
 	},
 	"require-dev": {

@@ -1,27 +1,31 @@
 .ck-content h2 {
-	font-size: 24px;
-	font-weight: 400;
+	font-size: 28px;
+	font-weight: 700;
+	text-transform: uppercase;
 }
 
 .ck-content h3 {
-	font-size: 20px;
-	font-weight: 400;
+	font-size: 24px;
+	font-weight: 700;
+	text-transform: uppercase;
 }
 
 .ck-content h4 {
-	font-size: 18px;
-	font-weight: 400;
+	font-size: 22px;
+	font-weight: 700;
+	text-transform: uppercase;
 }
 
 .ck-content h5 {
-	font-size: 16px;
-	font-weight: 400;
+	font-size: 18px;
+	font-weight: 700;
+	text-transform: uppercase;
 }
 
 .ck-content h6 {
-	font-size: 14px;
-	text-transform: none;
-	font-weight: 400;
+	font-size: 18px;
+	font-weight: 700;
+	text-transform: uppercase;
 }
 
 .ck-content td,
@@ -30,6 +34,11 @@
 .ck-content li,
 .ck-content p {
 	font-size: 14px;
+}
+
+.ck-content p.large {
+	font-size: 18px;
+	font-weight: 400;
 }
 
 .ck-content figure {

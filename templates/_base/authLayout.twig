@@ -1,0 +1,28 @@
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set pageClass = pageClass|default("auth") %}
+{% set showFooter = false %}
+
+{% set authImage = authImage|default(memberZone.loginImageField.one) %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% extends "_base/webshopLayout" %}
+
+{% block content %}
+    <div class="b-auth-layout container">
+        <div class="b-auth-layout-content">
+            {% include "_components/image" with {
+                image: authImage,
+                targetWidths: [1600, 800],
+                sizes: "(min-width: 1024px) 50vw, 100vw",
+            } only %}
+
+            <div class="b-auth-layout-form">
+                {% block authContent %}{% endblock %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

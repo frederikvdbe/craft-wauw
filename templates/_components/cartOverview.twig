@@ -9,16 +9,16 @@
 {# TEMPLATE                #}
 {# ======================= #}
 <div class="c-cart-overview {{ class }}">
-    <p class="c-cart-overview-title">{{ "Overview"|t }}</p>
+    <p class="c-cart-overview-title" x-show="$store.cart.totalQuantity">{{ "Overview"|t }}</p>
 
     <div class="c-cart-items" x-html="$store.cart.cartHtml"></div>
 
-    <div class="c-cart-overview-summary">
+    <div class="c-cart-overview-summary" x-show="$store.cart.totalQuantity">
         {% if showCosts %}
             <div class="c-cart-overview-line">
                 <p>
                     {{ "Shipping cost"|t }}
-                    <span 
+                    <span
                         x-show="$store.cart.selectedShippingOption"
                         x-text="'  -  ' + ($store.cart.selectedShippingOption?.name ?? '')"
                     ></span>
@@ -45,6 +45,7 @@
             button: {
                 urlField: { url: url("checkout") }
             },
+            attributes: { "x-show": "$store.cart.totalQuantity" },
         } only %}
     {% endif %}
 </div>

@@ -1,0 +1,140 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  d5ac9772-ad2d-4e12-aced-e7f2f4bd5f7f:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-01T20:02:30+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9a80c602-8f9a-47fa-9f77-bec83a7c2418 # Image
+            handle: loginImageField
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 60ac183e-6d83-49ac-b105-c6da321f08e7
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-01T19:54:26+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d1ab0c28-7124-4171-99dd-27b8f9805017 # Rich Text
+            handle: loginIntroField
+            instructions: null
+            label: Intro
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 73682ee6-2463-41a1-ac68-f7b14b710438
+            userCondition: null
+            warning: null
+            width: 75
+        name: 'Login page'
+        uid: b6e2beec-f455-4f73-b014-77755c51325f
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-01T21:00:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9a80c602-8f9a-47fa-9f77-bec83a7c2418 # Image
+            handle: registerImageField
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 35ecf4fc-1ea5-4c43-a686-3f2e7a60b5a2
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-01T21:00:00+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d1ab0c28-7124-4171-99dd-27b8f9805017 # Rich Text
+            handle: registerIntroField
+            instructions: null
+            label: Intro
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4e8f3fbe-e765-4f08-b915-b94963645ebd
+            userCondition: null
+            warning: null
+            width: 75
+        name: 'Register page'
+        uid: 176367e4-2e45-4409-bf80-8786b5b003d6
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-01T20:57:36+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9a80c602-8f9a-47fa-9f77-bec83a7c2418 # Image
+            handle: welcomeImageField
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 1d15b1b0-edd5-4416-98cb-be303c558836
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-01T20:57:36+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d1ab0c28-7124-4171-99dd-27b8f9805017 # Rich Text
+            handle: welcomeIntroField
+            instructions: null
+            label: Intro
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c321a889-560f-464e-bbfe-0caea5e923ab
+            userCondition: null
+            warning: null
+            width: 75
+        name: Welcome
+        uid: e61abbb3-fa6c-4d2b-820b-dd121b4a1ed2
+        userCondition: null
+    thumbFieldKey: null
+handle: memberZone
+hasTitleField: false
+icon: circle-star
+name: 'Member zone'
+showSlugField: false
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

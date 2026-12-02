@@ -1,64 +1,131 @@
 {# ======================= #}
 {# PROPERTIES              #}
 {# ======================= #}
-{% set successMessage = "Bedankt voor je registratie! Check je e-mail om je wachtwoord in te stellen."|t %}
+{% set successMessage = "Thank you for registering! Check your email to set your password."|t %}
+{% set authImage = memberZone.registerImageField.one %}
+
+{% set countryOptions = [] %}
+{% for code, name in craft.app.addresses.getCountryList() %}
+    {% set countryOptions = countryOptions|merge([{ value: code, label: name }]) %}
+{% endfor %}
 
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
-{% extends "_base/layout" %}
+{% extends "_base/authLayout" %}
 
-{% set pageClass = "auth" %}
+{% block authContent %}
+    <div class="b-auth-content" x-data="registerForm({{ { successMessage: successMessage }|json_encode }})">
+        <button type="button" class="b-product-intro-back-button" @click="history.back()">
+            {% include "_components/icon" with { icon: "circle-chevron-left" } only %}
 
-{% block content %}
-    <section class="b-auth container" x-data="registerForm({{ { successMessage: successMessage }|json_encode }})">
-        {% include "_components/title" with { title: "Account aanmaken"|t, tag: "h1" } only %}
+            {% include "_components/text" with { text: "Go back"|t } only %}
+        </button>
+
+        <div class="b-auth-brand">
+            {% include "_components/icon" with { icon: "wauw-wordmark" } only %}
+
+            <span class="b-auth-brand-label">{{ "Member zone"|t }}</span>
+        </div>
+
+        {% include "_components/richText" with { text: memberZone.registerIntroField } only %}
+
+        {% include "_components/title" with { title: "Sign-up with email"|t, tag: "h5" } only %}
 
         {% embed "_components/fields/form" with { id: "register-form" } %}
             {% block fields %}
                 {{ actionInput("users/save-user") }}
+                {{ redirectInput("welcome") }}
                 {{ hiddenInput("sendActivationEmail", "1") }}
-
-                {% include "_components/fields/text" with {
-                    id: "firstName",
-                    namePrefix: "",
-                    label: "Voornaam"|t,
-                    required: true,
-                    autocomplete: "given-name",
-                } only %}
-
-                {% include "_components/fields/text" with {
-                    id: "lastName",
-                    namePrefix: "",
-                    label: "Achternaam"|t,
-                    required: true,
-                    autocomplete: "family-name",
-                } only %}
 
                 {% include "_components/fields/text" with {
                     id: "email",
                     namePrefix: "",
-                    label: "E-mailadres"|t,
+                    label: "Email address"|t,
                     type: "email",
+                    placeholder: "_",
                     required: true,
                     autocomplete: "email",
                 } only %}
 
-                {% include "_components/button" with {
-                    label: "Registreren"|t,
-                    attributes: {
-                        type: "submit",
-                        ":class": "{ 'is-loading': loading }",
-                        ":disabled": "loading",
-                    },
+                <div class="c-field-address-row">
+                    <div class="c-field-address-row-primary">
+                        {% include "_components/fields/autocomplete" with {
+                            id: "countryCode",
+                            label: "Country"|t,
+                            options: countryOptions,
+                            placeholder: "_",
+                            required: true,
+                        } only %}
+                    </div>
+
+                    <div class="c-field-address-row-secondary">
+                        {% include "_components/fields/text" with {
+                            id: "postalCode",
+                            label: "Zip / Postal code"|t,
+                            placeholder: "_",
+                            required: true,
+                            autocomplete: "postal-code",
+                        } only %}
+                    </div>
+                </div>
+
+                {% include "_components/fields/text" with {
+                    id: "newPassword",
+                    namePrefix: "",
+                    label: "Password"|t,
+                    type: "password",
+                    placeholder: "_",
+                    required: true,
+                    autocomplete: "new-password",
                 } only %}
+
+                {% include "_components/fields/text" with {
+                    id: "confirmPassword",
+                    label: "Confirm password"|t,
+                    type: "password",
+                    placeholder: "_",
+                    required: true,
+                    autocomplete: "new-password",
+                } only %}
+
+                <div class="b-auth-button-container">
+                    {% include "_components/button" with {
+                        label: "Create account"|t,
+                        attributes: {
+                            type: "submit",
+                            ":class": "{ 'is-loading': loading }",
+                            ":disabled": "loading",
+                        },
+                    } only %}
+                </div>
             {% endblock %}
         {% endembed %}
 
         <div class="b-auth-links">
             <a href="{{ url(craft.app.config.general.loginPath) }}" class="b-auth-link">
-                {{ "Heb je al een account? Log in"|t }}
+                {{ "Already have an account? Log in"|t }}
             </a>
         </div>
-    </section>
+
+        <div class="b-auth-social">
+            {% include "_components/title" with { title: "Or signup with"|t, tag: "h5" } only %}
+
+            <div class="b-auth-social-buttons">
+                {% include "_components/button" with {
+                    label: "Sign-in with google"|t,
+                    iconBefore: "google",
+                    class: "tertiary",
+                    attributes: { type: "button" },
+                } only %}
+
+                {% include "_components/button" with {
+                    label: "Sign-in with apple"|t,
+                    iconBefore: "apple",
+                    class: "tertiary",
+                    attributes: { type: "button" },
+                } only %}
+            </div>
+        </div>
+    </div>
 {% endblock %}

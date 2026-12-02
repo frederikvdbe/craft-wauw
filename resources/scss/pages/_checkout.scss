@@ -44,6 +44,10 @@
 				border-right: none;
 				border-bottom: 1px solid var(--clr-grey-100);
 			}
+
+			@include styles-below(tablet) {
+				padding-right: 0;
+			}
 		}
 
 		&--payment {
@@ -54,6 +58,10 @@
 			@include styles-below(desktopM) {
 				padding-left: 0;
 				border-right: none;
+			}
+
+			@include styles-below(tablet) {
+				padding-right: 0;
 			}
 		}
 
@@ -76,6 +84,20 @@
 			& > .c-button {
 				width: 100%;
 				margin-top: var(--space-10);
+			}
+
+			@include styles-below(tablet) {
+				padding-left: 0;
+
+				&::before {
+					content: "";
+					position: absolute;
+					top: 0;
+					bottom: 0;
+					right: 100%;
+					width: max(var(--container-bound), calc((100vw - var(--container-width)) / 2));
+					background-color: var(--clr-grey-100);
+				}
 			}
 		}
 	}

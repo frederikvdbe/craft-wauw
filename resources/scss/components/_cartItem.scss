@@ -1,3 +1,4 @@
+@use "../base/breakpoints" as *;
 @use "../base/typography" as *;
 
 .c-cart-items {
@@ -15,7 +16,11 @@
 		flex-shrink: 0;
 		width: auto;
 		height: 90px;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: 1 / 1;
+
+		@include styles-above(tablet) {
+			aspect-ratio: 3 / 2;
+		}
 
 		img {
 			width: 100%;
@@ -25,20 +30,27 @@
 
 	&-content {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-5);
 		flex: 1;
-		gap: var(--space-20);
-	}
 
-	&-details {
-		display: flex;
-		align-items: center;
-		gap: var(--space-10);
+		@include styles-above(tablet) {
+			flex-direction: row;
+			align-items: center;
+			gap: var(--space-20);
+		}
 	}
 
 	&-title,
 	&-price {
 		@include typo-body-md;
+	}
+
+	&-price {
+		@include styles-above(tablet) {
+			order: 3;
+			margin-left: auto;
+		}
 	}
 }

@@ -3,6 +3,7 @@
 return [
     'login' => ['template' => '_pages/login'],
     'register' => ['template' => '_pages/register'],
+    'welcome' => ['template' => '_pages/welcome'],
     'forgot-password' => ['template' => '_pages/forgotPassword'],
     'set-password' => ['template' => '_pages/setPassword'],
     'verify-email' => ['template' => '_pages/verifyEmail'],

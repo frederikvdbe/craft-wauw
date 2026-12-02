@@ -15,33 +15,38 @@
 	}
 
 	h2 {
-		@include typo-h2;
-		margin-block: var(--space-32) var(--space-24);
+		@include typo-h3;
+		margin-block: var(--space-20) var(--space-20);
 	}
 
 	h3 {
-		@include typo-h3;
-		margin-block: var(--space-24) var(--space-20);
+		@include typo-h4;
+		margin-block: var(--space-20) var(--space-15);
 	}
 
 	h4 {
-		@include typo-h4;
-		margin-block: var(--space-20) var(--space-16);
+		@include typo-h5;
+		margin-block: var(--space-15) var(--space-10);
 	}
 
 	h5 {
-		@include typo-h5;
-		margin-block: var(--space-16) var(--space-12);
+		@include typo-h6;
+		margin-block: var(--space-15) var(--space-10);
 	}
 
 	h6 {
 		@include typo-h6;
-		margin-block: var(--space-16) var(--space-12);
+		margin-block: var(--space-15) var(--space-10);
 	}
 
 	p {
 		@include typo-body-sm;
 		margin-block: var(--space-20);
+	}
+
+	p.large {
+		@include typo-body-md;
+		font-size: var(--fs-18);
 	}
 
 	a {
@@ -54,10 +59,10 @@
 	ol {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-8);
+		gap: var(--space-10);
 
-		margin-block: var(--space-16) var(--space-24);
-		padding-left: var(--space-32);
+		margin-block: var(--space-15) var(--space-20);
+		padding-left: var(--space-30);
 	}
 
 	ul {
@@ -69,7 +74,7 @@
 	}
 
 	table {
-		margin-top: var(--space-12);
+		margin-top: var(--space-10);
 		border-collapse: collapse;
 		width: 100%;
 
@@ -78,7 +83,7 @@
 				& > th {
 					text-align: left;
 					border: 1px solid var(--clr-grey-100);
-					padding: var(--space-8) var(--space-12);
+					padding: var(--space-10) var(--space-10);
 
 					@include typo-body-md;
 					font-weight: var(--fw-700);
@@ -90,7 +95,7 @@
 			& > tr {
 				& > td {
 					border: 1px solid var(--clr-grey-100);
-					padding: var(--space-8) var(--space-12);
+					padding: var(--space-10) var(--space-10);
 
 					@include typo-body-md;
 				}
@@ -99,9 +104,9 @@
 	}
 
 	blockquote {
-		margin-block: var(--space-12);
+		margin-block: var(--space-10);
 		border: 1px solid var(--clr-grey-100);
-		padding: var(--space-16) var(--space-20);
+		padding: var(--space-15) var(--space-20);
 		width: fit-content;
 
 		p {
