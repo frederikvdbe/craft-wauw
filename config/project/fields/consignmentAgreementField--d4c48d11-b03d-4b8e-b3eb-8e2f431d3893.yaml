@@ -1,0 +1,40 @@
+columnSuffix: null
+handle: consignmentAgreementField
+instructions: 'Upload de ondertekende consignatieovereenkomst.'
+name: Consignatieovereenkomst
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  allowedKinds:
+    - image
+    - pdf
+    - word
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:aa81478e-752d-4fbd-b670-ea469cfe058c' # Product images
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: 5
+  minRelations: null
+  previewMode: full
+  restrictFiles: true
+  restrictLocation: true
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: 'volume:e62a3747-dbb0-41b3-a4af-32ecdbdb1774' # Consignment documents
+  restrictedLocationSubpath: null
+  selectionLabel: 'Voeg overeenkomst toe'
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources: '*'
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: list
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets
+warning: 'Vertrouwelijk document. Uitsluitend voor intern gebruik.'

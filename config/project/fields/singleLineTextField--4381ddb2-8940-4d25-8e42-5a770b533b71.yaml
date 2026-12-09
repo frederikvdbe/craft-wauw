@@ -5,7 +5,7 @@ name: 'Single line text'
 searchable: false
 settings:
   byteLimit: null
-  charLimit: null
+  charLimit: 120
   code: false
   initialRows: 4
   multiline: false

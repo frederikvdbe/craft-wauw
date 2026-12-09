@@ -1,0 +1,98 @@
+columnSuffix: null
+handle: peppolStatusField
+instructions: "\tInterne opvolging van elektronische facturatie via Peppol."
+name: Peppol-status
+searchable: true
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'Niet van toepassing'
+        -
+          - value
+          - notApplicable
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#d1d1d1'
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - 'Te verzenden'
+        -
+          - value
+          - pending
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#fff152'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Verzonden
+        -
+          - value
+          - sent
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#70baff'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Afgeleverd
+        -
+          - value
+          - delivered
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#45fb13'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Verzendfout
+        -
+          - value
+          - error
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#ff1414'
+        -
+          - default
+          - ''
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: 'Wordt later automatisch bijgewerkt door de Peppol-koppeling.'

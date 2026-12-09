@@ -1,0 +1,41 @@
+fieldLayouts:
+  c6fbc9fb-ec97-44df-b36f-6edf154fb5d9:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-12-03T10:02:30+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\TitleField
+            uid: 01037a10-93df-4bf4-9f20-6f2edaf84ad0
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: 5387f442-c58a-4d12-bb8d-dacdaca7c382
+        userCondition: null
+    thumbFieldKey: null
+handle: designers
+name: Designers

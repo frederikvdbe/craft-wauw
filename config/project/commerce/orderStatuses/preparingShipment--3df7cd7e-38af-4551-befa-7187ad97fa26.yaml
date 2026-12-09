@@ -1,0 +1,7 @@
+color: blue
+default: false
+description: 'Order is being prepared and packed for shipment.'
+handle: preparingShipment
+name: 'Preparing shipment'
+sortOrder: 3
+store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

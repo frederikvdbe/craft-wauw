@@ -2,7 +2,7 @@ columnSuffix: null
 handle: brandField
 instructions: null
 name: Brand
-searchable: false
+searchable: true
 settings:
   allowSelfRelations: false
   branchLimit: null
@@ -10,7 +10,7 @@ settings:
   maintainHierarchy: false
   maxRelations: 1
   minRelations: null
-  selectionLabel: null
+  selectionLabel: 'Voeg een fabrikant toe'
   showSearchInput: true
   showSiteMenu: false
   showUnpermittedEntries: false

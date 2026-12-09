@@ -1,0 +1,132 @@
+columnSuffix: null
+handle: invoiceStatusField
+instructions: 'Interne opvolging van de facturatie van deze bestelling.'
+name: Facturatiestatus
+searchable: true
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'Niet gefactureerd'
+        -
+          - value
+          - notInvoiced
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#bababa'
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - 'Pro forma aangemaakt'
+        -
+          - value
+          - proformaCreated
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#56a6f0'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Facturatie vereist'
+        -
+          - value
+          - invoiceRequired
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#fbd82d'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Gefactureerd
+        -
+          - value
+          - invoiced
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#62e633'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Gedeeltelijk gecrediteerd'
+        -
+          - value
+          - partiallyCredited
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#f78426'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Volledig gecrediteerd'
+        -
+          - value
+          - fullyCredited
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#fa0000'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Geannuleerd zonder factuur'
+        -
+          - value
+          - cancelledWithoutInvoice
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#787878'
+        -
+          - default
+          - ''
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: 'Wordt later automatisch bijgewerkt door het facturatiesysteem.'

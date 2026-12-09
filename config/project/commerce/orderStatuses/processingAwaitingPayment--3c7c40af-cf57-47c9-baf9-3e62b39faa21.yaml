@@ -1,6 +1,6 @@
 color: orange
 default: true
-description: null
+description: 'Order received. Awaiting confirmation of payment.'
 handle: processingAwaitingPayment
 name: 'Awaiting payment'
 sortOrder: 1

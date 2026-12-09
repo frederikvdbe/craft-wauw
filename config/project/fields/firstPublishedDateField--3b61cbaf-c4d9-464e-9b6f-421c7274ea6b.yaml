@@ -1,0 +1,17 @@
+columnSuffix: null
+handle: firstPublishedDateField
+instructions: 'Datum waarop het object voor het eerst online zichtbaar werd voor klanten.'
+name: 'Eerste publicatiedatum'
+searchable: false
+settings:
+  max: null
+  min: null
+  minuteIncrement: 30
+  showDate: true
+  showTime: false
+  showTimeZone: false
+tip: 'Wordt later automatisch ingevuld bij de eerste online publicatie.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Date
+warning: null

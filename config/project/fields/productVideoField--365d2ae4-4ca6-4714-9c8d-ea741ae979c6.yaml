@@ -1,0 +1,38 @@
+columnSuffix: null
+handle: productVideoField
+instructions: 'Upload de verticale productvideo (Instagram Reel).'
+name: 'Reel video'
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  allowedKinds:
+    - video
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:aa81478e-752d-4fbd-b670-ea469cfe058c' # Product images
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  previewMode: thumbs
+  restrictFiles: true
+  restrictLocation: true
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: 'volume:aa81478e-752d-4fbd-b670-ea469cfe058c' # Product images
+  restrictedLocationSubpath: '{{ object.id }}-{{ (object.site.primary ? object : object.getLocalized().site(craft.app.sites.primarySite.handle).status(null).one() ?? object).slug }}'
+  selectionLabel: 'Voeg een productvideo toe'
+  showSearchInput: true
+  showSiteMenu: true
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources: '*'
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: thumbs
+tip: 'Gebruik een MP4-video in 9:16-formaat.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets
+warning: null

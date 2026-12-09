@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: designerMakerField
+instructions: 'Beschrijf de ontwerper, fabrikant of maker en hun betekenis binnen de designwereld.'
+name: 'Designer & fabrikant'
+searchable: true
+settings:
+  byteLimit: null
+  charLimit: 600
+  code: false
+  initialRows: 4
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: 'Vermeld enkel bevestigde toeschrijvingen en relevante achtergrondinformatie.'
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\PlainText
+warning: null

@@ -1,7 +1,7 @@
 columnSuffix: null
 handle: productImagesField
-instructions: null
-name: Images
+instructions: "Voeg de algemene productfoto's toe die groot op de productpagina worden weergegeven."
+name: "Productfoto's"
 searchable: false
 settings:
   allowSelfRelations: false
@@ -32,7 +32,7 @@ settings:
   targetSiteId: null
   validateRelatedElements: false
   viewMode: thumbs
-tip: null
+tip: "Plaats de foto's in de gewenste volgorde. Detailfoto's en sfeerfoto's worden afzonderlijk toegevoegd."
 translationKeyFormat: null
 translationMethod: none
 type: craft\fields\Assets

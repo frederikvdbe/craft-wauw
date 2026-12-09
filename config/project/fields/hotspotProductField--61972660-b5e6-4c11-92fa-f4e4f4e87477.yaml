@@ -1,0 +1,24 @@
+columnSuffix: null
+handle: hotspotProductField
+instructions: 'Selecteer het product waarnaar dit bolletje verwijst.'
+name: 'Gekoppeld product'
+searchable: false
+settings:
+  allowSelfRelations: false
+  branchLimit: null
+  defaultPlacement: end
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: 1
+  selectionLabel: 'Selecteer een product'
+  showSearchInput: true
+  showSiteMenu: false
+  sources: '*'
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: cards
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\commerce\fields\Products
+warning: null

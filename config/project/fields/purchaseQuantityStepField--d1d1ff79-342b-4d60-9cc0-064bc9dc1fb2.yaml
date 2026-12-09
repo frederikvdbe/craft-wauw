@@ -1,0 +1,21 @@
+columnSuffix: null
+handle: purchaseQuantityStepField
+instructions: 'Aantal stuks per aankoopstap.'
+name: Aankoopstap
+searchable: false
+settings:
+  decimals: 0
+  defaultValue: 1
+  max: null
+  min: 1
+  prefix: null
+  previewCurrency: null
+  previewFormat: decimal
+  size: null
+  step: 1
+  suffix: stuks
+tip: 'Leeg of 1 = per stuk, 2 = per paar, 4 = per vier stuks.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Number
+warning: null

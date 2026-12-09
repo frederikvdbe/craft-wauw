@@ -1,0 +1,21 @@
+columnSuffix: null
+handle: purchasePriceField
+instructions: 'De oorspronkelijke aankoopprijs van het object in EUR.'
+name: Aankoopprijs
+searchable: false
+settings:
+  decimals: 2
+  defaultValue: null
+  max: null
+  min: 0
+  prefix: €
+  previewCurrency: null
+  previewFormat: decimal
+  size: 12
+  step: 0.01
+  suffix: null
+tip: 'Gebruik de aankoopprijs zoals vermeld op de aankoopfactuur of het aankoopbewijs.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Number
+warning: 'Vertrouwelijke bedrijfsinformatie. Uitsluitend voor intern gebruik.'

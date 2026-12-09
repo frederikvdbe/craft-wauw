@@ -1,7 +1,7 @@
-color: green
+color: blue
 default: false
-description: null
+description: 'Order has been dispatched and is on its way to the customer.'
 handle: completedShipped
 name: Shipped
-sortOrder: 5
+sortOrder: 4
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

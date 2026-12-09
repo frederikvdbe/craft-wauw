@@ -1,0 +1,21 @@
+columnSuffix: null
+handle: componentQuantityField
+instructions: 'Aantal identieke onderdelen binnen de set.'
+name: Aantal
+searchable: false
+settings:
+  decimals: 0
+  defaultValue: 1
+  max: null
+  min: 1
+  prefix: null
+  previewCurrency: null
+  previewFormat: decimal
+  size: null
+  step: 1
+  suffix: null
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Number
+warning: null

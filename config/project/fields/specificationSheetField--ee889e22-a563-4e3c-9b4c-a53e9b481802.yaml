@@ -1,0 +1,112 @@
+columnSuffix: null
+handle: specificationSheetField
+instructions: 'Uitgebreide productomschrijving, onderverdeeld in vier onderdelen.'
+name: 'Specification Sheet'
+searchable: true
+settings:
+  fieldLayouts:
+    __assoc__:
+      -
+        - 746ffae6-16c5-4c72-8c86-4ae3ec97ea51
+        -
+          __assoc__:
+            0:
+              - tabs
+              -
+                -
+                  __assoc__:
+                    1:
+                      - uid
+                      - e625c5a6-7532-4667-ba26-41249614cf9f
+                    4:
+                      - elements
+                      -
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 50
+                            9:
+                              - dateAdded
+                              - '2026-12-05T10:59:55+00:00'
+                            10:
+                              - uid
+                              - 94500933-2f62-4e47-b7b6-4d826a916221
+                            13:
+                              - fieldUid
+                              - f1c62afc-98bf-42b4-95b8-51b27e3dfbde # Over het object
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 50
+                            9:
+                              - dateAdded
+                              - '2026-12-05T10:59:55+00:00'
+                            10:
+                              - uid
+                              - 62171e3a-8942-4b48-93fc-86d76ca6a7e2
+                            13:
+                              - fieldUid
+                              - 0b55d0ed-a7fa-4de6-91fa-52b9f19709d6 # Design & geschiedenis
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 50
+                            9:
+                              - dateAdded
+                              - '2026-12-05T10:59:55+00:00'
+                            10:
+                              - uid
+                              - 774f2e42-2aa4-4605-bcf9-acd846946b7e
+                            13:
+                              - fieldUid
+                              - 71eb8871-e329-4c13-8ba0-ed061fc068ec # Designer & fabrikant
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 50
+                            9:
+                              - dateAdded
+                              - '2026-12-05T10:59:55+00:00'
+                            10:
+                              - uid
+                              - f27e82f5-0a0e-475c-b747-3d2534457177
+                            13:
+                              - fieldUid
+                              - 94d944a9-839d-4ac8-b5fd-f270ab660b99 # Conditie & patina
+            4:
+              - cardThumbAlignment
+              - end
+  viewMode: grouped
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\ContentBlock
+warning: null

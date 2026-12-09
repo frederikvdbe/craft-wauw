@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: consignmentOwnerField
+instructions: 'Volledige naam of bedrijfsnaam van de eigenaar.'
+name: 'Naam / bedrijfsnaam'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: 150
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

@@ -1,7 +1,7 @@
 color: blue
 default: false
-description: null
+description: 'Order is ready for collection at the WAUW Gallery.'
 handle: processingReadyForPickup
 name: 'Ready for pickup'
-sortOrder: 4
+sortOrder: 7
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

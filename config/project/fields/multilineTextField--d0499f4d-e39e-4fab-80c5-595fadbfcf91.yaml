@@ -10,7 +10,7 @@ settings:
     - download
   availableTransforms: ''
   availableVolumes: '*'
-  characterLimit: null
+  characterLimit: 350
   css: null
   cssFile: MultilineText.css
   defaultTransform: null
@@ -38,7 +38,7 @@ settings:
   purifyHtml: true
   showUnpermittedFiles: false
   showUnpermittedVolumes: false
-  showWordCount: false
+  showWordCount: true
   sourceEditingGroups:
     - __ADMINS__
   toolbar:

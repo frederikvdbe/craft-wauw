@@ -1,0 +1,40 @@
+columnSuffix: null
+handle: heroMediaField
+instructions: 'Selecteer de openingsfoto of video die bovenaan de productpagina wordt weergegeven.'
+name: 'Hero media'
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  allowedKinds:
+    - image
+    - video
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:aa81478e-752d-4fbd-b670-ea469cfe058c' # Product images
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  previewMode: thumbs
+  restrictFiles: true
+  restrictLocation: true
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: 'volume:aa81478e-752d-4fbd-b670-ea469cfe058c' # Product images
+  restrictedLocationSubpath: '{{ object.id }}-{{ (object.site.primary ? object : object.getLocalized().site(craft.app.sites.primarySite.handle).status(null).one() ?? object).slug }}'
+  selectionLabel: 'Voeg een foto of video toe'
+  showSearchInput: true
+  showSiteMenu: true
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources:
+    - 'volume:aa81478e-752d-4fbd-b670-ea469cfe058c' # Product images
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: thumbs
+tip: 'Gebruik een horizontale foto of een korte video.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets
+warning: null

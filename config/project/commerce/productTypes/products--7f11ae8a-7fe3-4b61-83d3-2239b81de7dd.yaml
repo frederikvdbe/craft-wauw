@@ -1,10 +1,10 @@
 defaultPlacement: end
-descriptionFormat: '{product.title} - {title}'
+descriptionFormat: '{{ object.product.title }}{% if object.title != object.product.title %} - {{ object.title }}{% endif %}'
 enableVersioning: false
 handle: products
 hasDimensions: true
 hasProductTitleField: true
-hasVariantTitleField: true
+hasVariantTitleField: false
 isStructure: false
 maxLevels: null
 maxVariants: null
@@ -41,8 +41,8 @@ productFieldLayouts:
             elementCondition: null
             id: null
             inputType: null
-            instructions: null
-            label: null
+            instructions: 'Korte producttitel voor de productoverzichten op de website.'
+            label: Thumbnailtitel
             max: null
             min: null
             name: null
@@ -52,36 +52,53 @@ productFieldLayouts:
             requirable: false
             size: null
             step: null
-            tip: null
+            tip: 'Houd de titel kort, herkenbaar en krachtig.'
             title: null
             type: craft\commerce\fieldlayoutelements\ProductTitleField
             uid: 6bfa4632-a4a0-48df-9807-3dbb0e1a3be9
             userCondition: null
             warning: null
-            width: 100
-          -
-            attribute: variants
-            dateAdded: '2026-11-07T13:39:47+00:00'
-            elementCondition: null
-            id: null
-            instructions: null
-            label: null
-            mandatory: true
-            orientation: null
-            requirable: false
-            required: false
-            tip: null
-            translatable: false
-            type: craft\commerce\fieldlayoutelements\VariantsField
-            uid: 52276937-1865-4de3-8957-c644d7b5ef46
-            userCondition: null
-            warning: null
+            width: 25
           -
             dateAdded: '2026-11-07T13:39:47+00:00'
             editCondition: null
             elementCondition: null
             elementEditCondition: null
-            fieldUid: 4a0a43e5-9908-4d63-9932-ffe768ba759f # Images
+            fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
+            handle: fullTitleField
+            instructions: 'De volledige producttitel zoals weergegeven op de productpagina.'
+            label: 'Volledige producttitel'
+            oldFieldUid: null
+            required: false
+            tip: 'Vermeld indien relevant de modelnaam, designer, fabrikant en periode.'
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8cd6c691-2956-4ae7-835a-3c4950ba7f3b
+            userCondition: null
+            warning: null
+            width: 75
+          -
+            dateAdded: '2026-11-07T13:39:47+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
+            handle: shortDescriptionField
+            instructions: 'Korte introductie van het designobject, weergegeven boven de prijs op de productpagina.'
+            label: 'Korte omschrijving'
+            oldFieldUid: null
+            required: false
+            tip: 'Gebruik 2 à 3 krachtige zinnen die de belangrijkste kenmerken en het unieke karakter van het object benadrukken.'
+            type: craft\fieldlayoutelements\CustomField
+            uid: 660f2ced-6cc0-4021-a61d-f30fcb662d81
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-12-05T11:00:57+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ee889e22-a563-4e3c-9b4c-a53e9b481802 # Specification Sheet
             handle: null
             instructions: null
             label: null
@@ -89,10 +106,34 @@ productFieldLayouts:
             required: false
             tip: null
             type: craft\fieldlayoutelements\CustomField
-            uid: 814c4fa0-9623-4b59-b592-ac45544022fa
+            uid: 263d93fa-ede8-4cd6-8aca-13ebafa76397
             userCondition: null
             warning: null
             width: 100
+          -
+            dateAdded: '2026-12-05T18:19:39+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 28fb50aa-e48c-45b4-b2ad-78a1d6255801 # Products
+            handle: null
+            instructions: 'Selecteer designobjecten die aansluiten bij dit product.'
+            label: 'Gerelateerde producten'
+            oldFieldUid: null
+            required: false
+            tip: 'Optioneel. Selecteer steeds 3, 6, 9 of 12 producten, zodat volledige rijen worden weergegeven.'
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9827271e-5950-4483-98df-f6a6bca7bec1
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-12-05T11:44:13+00:00'
+            elementCondition: null
+            heading: 'Oude gegevens – migratie.'
+            type: craft\fieldlayoutelements\Heading
+            uid: c26f867e-28da-44aa-a74f-a752149c95bf
+            userCondition: null
           -
             dateAdded: '2026-11-07T13:39:47+00:00'
             editCondition: null
@@ -115,78 +156,10 @@ productFieldLayouts:
             editCondition: null
             elementCondition: null
             elementEditCondition: null
-            fieldUid: ba7f6370-bf87-4b80-8ed1-8d53cf300b28 # Brand
-            handle: null
-            instructions: null
-            label: null
-            oldFieldUid: null
-            required: false
-            tip: null
-            type: craft\fieldlayoutelements\CustomField
-            uid: 8c8add5b-34ba-4bfd-8f59-383df2b52660
-            userCondition: null
-            warning: null
-            width: 100
-          -
-            dateAdded: '2026-11-07T13:39:47+00:00'
-            editCondition: null
-            elementCondition: null
-            elementEditCondition: null
-            fieldUid: 505e28a0-aaf1-43d3-bf84-fce0f6aea14b # Lightspeed ID
-            handle: null
-            instructions: null
-            label: null
-            oldFieldUid: null
-            required: false
-            tip: null
-            type: craft\fieldlayoutelements\CustomField
-            uid: adac0e42-862a-4466-8a23-958800cb50eb
-            userCondition: null
-            warning: null
-            width: 100
-          -
-            dateAdded: '2026-11-07T13:39:47+00:00'
-            editCondition: null
-            elementCondition: null
-            elementEditCondition: null
-            fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
-            handle: fullTitleField
-            instructions: null
-            label: 'Full title'
-            oldFieldUid: null
-            required: false
-            tip: null
-            type: craft\fieldlayoutelements\CustomField
-            uid: 8cd6c691-2956-4ae7-835a-3c4950ba7f3b
-            userCondition: null
-            warning: null
-            width: 100
-          -
-            dateAdded: '2026-11-07T13:39:47+00:00'
-            editCondition: null
-            elementCondition: null
-            elementEditCondition: null
-            fieldUid: d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
-            handle: shortDescriptionField
-            instructions: null
-            label: 'Short description'
-            oldFieldUid: null
-            required: false
-            tip: null
-            type: craft\fieldlayoutelements\CustomField
-            uid: 660f2ced-6cc0-4021-a61d-f30fcb662d81
-            userCondition: null
-            warning: null
-            width: 100
-          -
-            dateAdded: '2026-11-07T13:39:47+00:00'
-            editCondition: null
-            elementCondition: null
-            elementEditCondition: null
             fieldUid: d1ab0c28-7124-4171-99dd-27b8f9805017 # Rich Text
             handle: richTextField
-            instructions: null
-            label: Text
+            instructions: 'Tijdelijk behouden voor migratie naar de nieuwe Specification Sheet.'
+            label: 'Oude productomschrijving'
             oldFieldUid: null
             required: false
             tip: null
@@ -195,6 +168,318 @@ productFieldLayouts:
             userCondition: null
             warning: null
             width: 100
+        name: Productinformatie
+        uid: 000642b6-58cf-49cc-b2f7-497b1f620249
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-03T10:22:43+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: edfcfa1e-5b8f-4eaa-bb9d-366030876a4b # Designer
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: bb609391-7593-44f5-bfea-136d6fd0ec7a
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-03T13:21:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e0879c77-ee0b-40d2-bd53-5140df78346f # Ontwerpperiode
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f7a74d18-34ee-4715-9c9f-77fe5ef48539
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-11-07T13:39:47+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ba7f6370-bf87-4b80-8ed1-8d53cf300b28 # Brand
+            handle: null
+            instructions: 'Selecteer de fabrikant of het merk van het designobject.'
+            label: 'Fabrikant / merk'
+            oldFieldUid: null
+            required: false
+            tip: 'Enkel invullen wanneer de fabrikant bekend is.'
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8c8add5b-34ba-4bfd-8f59-383df2b52660
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-03T13:24:42+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b7ce4c27-8e91-44d7-9e57-1efb5d1d606c # Productieperiode
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: becd8dc2-000f-4e33-8c18-7ad152eeea56
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-03T14:33:56+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e10e7586-f87a-4532-a0bf-9df167cc7ebb # Land van herkomst
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 10bc4252-3d4e-4e02-b5d0-40af0133b645
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-03T09:57:49+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: e3e096c8-de21-4d20-8810-614516ad871c # Materialen
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 7a89e9e1-1cac-458b-9715-8b7b81bf99c1
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-12-03T14:33:56+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: c1f6cdd3-f2a1-427f-94f1-43cf0d9bd10b # Conditie
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: d3f956eb-cf30-4e9c-b09b-58b0b162c9eb
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-03T14:33:56+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 28803454-9b41-4266-b96d-033f02c641bc # Conditiedetails
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c0b67df1-f472-4c3c-8d93-0f179a0530f7
+            userCondition: null
+            warning: null
+            width: 75
+        name: Specificaties
+        uid: 9f1a09df-0247-4df2-ae6a-37dc85216703
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-03T17:39:26+00:00'
+            elementCondition: null
+            heading: Hoofdmedia
+            type: craft\fieldlayoutelements\Heading
+            uid: 5ded41ad-bc9d-4e4f-840a-b2daf8396d0c
+            userCondition: null
+          -
+            dateAdded: '2026-11-07T13:39:47+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 29c263bc-c906-4bb4-af23-8671e323dbf5 # Product image
+            handle: featuredImageField
+            instructions: 'Selecteer de hoofdfoto die wordt weergegeven in de productoverzichten op de website.'
+            label: Thumbnail
+            oldFieldUid: null
+            required: false
+            tip: 'Gebruik een representatieve studiofoto waarop het volledige object duidelijk zichtbaar is.'
+            type: craft\fieldlayoutelements\CustomField
+            uid: aff74d73-97af-4c00-8022-0e5471fb5eb3
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-03T15:18:32+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 7239a1d8-7c85-4eb7-b41a-57a5171de2f9 # Hero media
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8d37c599-9155-48fd-9df7-c5f2138322df
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-03T17:07:53+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 365d2ae4-4ca6-4714-9c8d-ea741ae979c6 # Reel video
+            handle: null
+            instructions: 'Upload de verticale productvideo (Instagram Reel).'
+            label: 'Reel video'
+            oldFieldUid: null
+            required: false
+            tip: 'Gebruik een MP4-video in 9:16-formaat.'
+            type: craft\fieldlayoutelements\CustomField
+            uid: 6e4bd906-0fe6-44b4-9014-dde7e696be74
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-03T17:39:26+00:00'
+            elementCondition: null
+            heading: Productfotografie
+            type: craft\fieldlayoutelements\Heading
+            uid: 5bdcc16e-f892-4a42-9ff3-83ba1f3e38aa
+            userCondition: null
+          -
+            dateAdded: '2026-11-07T13:39:47+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4a0a43e5-9908-4d63-9932-ffe768ba759f # Productfoto's
+            handle: null
+            instructions: "Voeg de algemene productfoto's toe die groot op de productpagina worden weergegeven."
+            label: "Productfoto's"
+            oldFieldUid: null
+            required: false
+            tip: "Plaats de foto's in de gewenste volgorde. Detailfoto's en sfeerfoto's worden afzonderlijk toegevoegd."
+            type: craft\fieldlayoutelements\CustomField
+            uid: 814c4fa0-9623-4b59-b592-ac45544022fa
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-03T15:32:19+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5a5822dd-1c68-44a5-aee4-0501b0bd16b1 # Detailfoto's
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 04f0ffd8-5d29-497b-893d-0069d03b1264
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-03T17:39:26+00:00'
+            elementCondition: null
+            heading: 'Interieur & Shop the Look'
+            type: craft\fieldlayoutelements\Heading
+            uid: 3bff0706-14e2-4707-bd9b-cdc287faa5d4
+            userCondition: null
+          -
+            dateAdded: '2026-12-03T17:07:53+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: a9f0271b-a182-4acd-997f-6f6455b30f6c # Sfeerfoto
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 82956f11-b85c-4c4c-8b6d-54a431f5dd36
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-03T17:07:53+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b9849292-1e01-4ace-98dd-798750053e20 # Shop the Look
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 68f5aa07-aaee-49bf-802b-3aea606191c0
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-03T17:07:53+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 16f9ce8d-9874-4424-bb5d-1314d2acbff0 # Shop the Look hotspots
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 4e60f556-ee9c-47d1-9266-7de5f5a0dd27
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-03T17:39:26+00:00'
+            elementCondition: null
+            heading: 'Externe media'
+            type: craft\fieldlayoutelements\Heading
+            uid: 5dcaaba8-636d-484e-83f4-b263b36015e5
+            userCondition: null
           -
             dateAdded: '2026-11-10T19:53:12+00:00'
             editCondition: null
@@ -202,16 +487,16 @@ productFieldLayouts:
             elementEditCondition: null
             fieldUid: f45ac18d-2903-4e31-8db0-5d1658a1c101 # External URL
             handle: videoField
-            instructions: null
-            label: Video
+            instructions: 'Voeg eventueel een externe videolink toe.'
+            label: 'Externe videolink'
             oldFieldUid: null
             required: false
-            tip: null
+            tip: "Enkel gebruiken voor extern gehoste video's, bijvoorbeeld Vimeo."
             type: craft\fieldlayoutelements\CustomField
             uid: 257f37dc-7916-4033-a917-94b00e0e306b
             userCondition: null
             warning: null
-            width: 100
+            width: 50
           -
             dateAdded: '2026-11-10T19:53:12+00:00'
             editCondition: null
@@ -228,43 +513,269 @@ productFieldLayouts:
             uid: 3d6972dd-e399-44d8-ad44-3640f21eb955
             userCondition: null
             warning: null
-            width: 100
+            width: 50
+        name: 'Fotografie & media'
+        uid: 199b8383-1d12-4c62-b9c2-76f6817742c7
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
           -
+            attribute: variants
             dateAdded: '2026-11-07T13:39:47+00:00'
-            editCondition: null
             elementCondition: null
-            elementEditCondition: null
-            fieldUid: 1383796c-c497-4943-94f8-10173287ff1c # Lightswitch
-            handle: priceOnRequestField
-            instructions: 'Hides the price. On import: on when the Lightspeed price was 0, 1 or 2 (also used for sold items). The real price was the old price.'
-            label: 'Price on request'
-            oldFieldUid: null
-            required: false
-            tip: null
-            type: craft\fieldlayoutelements\CustomField
-            uid: 2ab2a208-a551-4269-a20e-0ba57c7601b9
-            userCondition: null
-            warning: null
-            width: 100
-          -
-            dateAdded: '2026-11-07T13:39:47+00:00'
-            editCondition: null
-            elementCondition: null
-            elementEditCondition: null
-            fieldUid: 29c263bc-c906-4bb4-af23-8671e323dbf5 # Product image
-            handle: featuredImageField
+            id: null
             instructions: null
-            label: 'Featured image'
+            label: null
+            mandatory: true
+            orientation: null
+            requirable: false
+            required: false
+            tip: null
+            translatable: false
+            type: craft\commerce\fieldlayoutelements\VariantsField
+            uid: 52276937-1865-4de3-8957-c644d7b5ef46
+            userCondition: null
+            warning: null
+        name: 'Prijzen & voorraad'
+        uid: 0fcd63a3-54b1-4e46-9e50-5ac346c6a1bb
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-05T16:11:42+00:00'
+            elementCondition: null
+            heading: 'Commerciële opvolging'
+            type: craft\fieldlayoutelements\Heading
+            uid: 9789eabf-f5d4-49ed-8f14-34bcfe953c58
+            userCondition: null
+          -
+            dateAdded: '2026-12-05T16:09:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 3b61cbaf-c4d9-464e-9b6f-421c7274ea6b # Eerste publicatiedatum
+            handle: null
+            instructions: 'Datum waarop het object voor het eerst officieel online werd gepubliceerd.'
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: 'Deze datum geldt bij consignatieobjecten ook als startdatum van de consignatieperiode. Wordt later automatisch ingevuld.'
+            type: craft\fieldlayoutelements\CustomField
+            uid: 074a58be-f64f-4a55-ad3a-813454c22b29
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-05T16:09:24+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 08c6825e-986b-4491-9caa-8bcd865439eb # Verkoopdatum
+            handle: null
+            instructions: null
+            label: null
             oldFieldUid: null
             required: false
             tip: null
             type: craft\fieldlayoutelements\CustomField
-            uid: aff74d73-97af-4c00-8022-0e5471fb5eb3
+            uid: 13caa1eb-cc58-4d2f-a71a-5e32b120c998
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-03T09:57:49+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 418f2098-12a5-4eb8-b2d2-dcb1a631058a # Aankoopdatum
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3afbe206-bb09-426d-8e39-860b0955b23a
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-03T09:57:49+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f4d18be7-6467-4229-aced-2935b64db45a # Interne opmerkingen
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5dde1c18-189f-4476-bd8f-4479b6f8a27c
             userCondition: null
             warning: null
             width: 100
-        name: Variants
-        uid: 000642b6-58cf-49cc-b2f7-497b1f620249
+          -
+            dateAdded: '2026-12-05T17:45:22+00:00'
+            elementCondition: null
+            heading: Consignatiebeheer
+            type: craft\fieldlayoutelements\Heading
+            uid: 83b26663-0c11-45e7-8292-a9daa8041e5b
+            userCondition: null
+          -
+            dateAdded: '2026-12-05T16:57:40+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 208dc56b-ecd0-4104-9ac7-0b65a0490f08 # Consignatieobject
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3f51fa0b-c236-4aa3-a429-5b8f14c16ddd
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-12-05T16:57:40+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\commerce\elements\conditions\products\ProductCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\LightswitchFieldConditionRule
+                  fieldUid: 208dc56b-ecd0-4104-9ac7-0b65a0490f08 # Consignatieobject
+                  layoutElementUid: 3f51fa0b-c236-4aa3-a429-5b8f14c16ddd
+                  uid: 17797dce-b567-4b68-97b9-1540ba001376
+                  value: true
+              elementType: craft\commerce\elements\Product
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: 89e75cf9-127a-44c0-b7bc-a6d50c8b27f1 # Contactgegevens eigenaar
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 390bba9d-6102-427e-80b4-828ec0ceb7af
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-12-05T17:45:22+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\commerce\elements\conditions\products\ProductCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\LightswitchFieldConditionRule
+                  fieldUid: 208dc56b-ecd0-4104-9ac7-0b65a0490f08 # Consignatieobject
+                  layoutElementUid: 3f51fa0b-c236-4aa3-a429-5b8f14c16ddd
+                  uid: e9981174-bd77-4d8f-b3f0-42e4ad82fe1d
+                  value: true
+              elementType: craft\commerce\elements\Product
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: 3c39e5ba-9a02-473f-bf26-7819a8b4109d # Consignatiecommissie
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 8f48f029-b99b-4f9b-8936-214f197fe9f2
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-05T17:45:22+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\commerce\elements\conditions\products\ProductCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\LightswitchFieldConditionRule
+                  fieldUid: 208dc56b-ecd0-4104-9ac7-0b65a0490f08 # Consignatieobject
+                  layoutElementUid: 3f51fa0b-c236-4aa3-a429-5b8f14c16ddd
+                  uid: 333b40da-b005-40aa-9a49-51d02bf7ff74
+                  value: true
+              elementType: craft\commerce\elements\Product
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: 37880e8a-5d59-4e70-a8dd-d3aa2baf4042 # Einddatum consignatie
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3e1c5e80-6efe-4e55-8334-acba5a1a4aa5
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-05T17:45:22+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\commerce\elements\conditions\products\ProductCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\LightswitchFieldConditionRule
+                  fieldUid: 208dc56b-ecd0-4104-9ac7-0b65a0490f08 # Consignatieobject
+                  layoutElementUid: 3f51fa0b-c236-4aa3-a429-5b8f14c16ddd
+                  uid: aef72d92-861b-4858-a823-adae727045b2
+                  value: true
+              elementType: craft\commerce\elements\Product
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: d4c48d11-b03d-4b8e-b3eb-8e2f431d3893 # Consignatieovereenkomst
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3d112176-8eb4-4eef-8ac4-0a8e4bb2e1be
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-05T16:11:42+00:00'
+            elementCondition: null
+            heading: 'Oude gegevens – migratie'
+            type: craft\fieldlayoutelements\Heading
+            uid: 71e9c750-8574-4df3-a746-7f82b37f65fe
+            userCondition: null
+          -
+            dateAdded: '2026-11-07T13:39:47+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 505e28a0-aaf1-43d3-bf84-fce0f6aea14b # Lightspeed ID
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: adac0e42-862a-4466-8a23-958800cb50eb
+            userCondition: null
+            warning: null
+            width: 50
+        name: 'Interne administratie'
+        uid: a15b8ab9-522f-4d09-8eb0-fcbeb9d85db4
         userCondition: null
     thumbFieldKey: 'layoutElement:aff74d73-97af-4c00-8022-0e5471fb5eb3'
 productTitleFormat: ''
@@ -298,6 +809,10 @@ variantFieldLayouts:
     cardView:
       - sku
       - priceView
+      - dateCreated
+      - availableForPurchase
+      - promotable
+      - stock
     tabs:
       -
         elementCondition: null
@@ -329,7 +844,7 @@ variantFieldLayouts:
             uid: d2b21820-c35e-4e84-bed3-9a266e929cd2
             userCondition: null
             warning: null
-            width: 100
+            width: 50
           -
             attribute: sku
             dateAdded: '2026-11-07T13:39:47+00:00'
@@ -347,7 +862,14 @@ variantFieldLayouts:
             uid: 6327cf77-3496-4fd7-81bd-1b9be93eefb0
             userCondition: null
             warning: null
-            width: 100
+            width: 50
+          -
+            dateAdded: '2026-12-05T12:22:35+00:00'
+            elementCondition: null
+            heading: Prijzen
+            type: craft\fieldlayoutelements\Heading
+            uid: ceefdf3c-715b-458c-a2b1-5410be27f97f
+            userCondition: null
           -
             attribute: price
             dateAdded: '2026-11-07T13:39:47+00:00'
@@ -365,40 +887,97 @@ variantFieldLayouts:
             uid: 871eb0ae-770f-43d4-9934-82cdaff2f867
             userCondition: null
             warning: null
-            width: 100
+            width: 50
           -
-            attribute: stock
-            dateAdded: '2026-11-07T13:39:47+00:00'
-            defaultAllowOutOfStockPurchases: false
-            defaultInventoryTracked: false
+            dateAdded: '2026-12-03T12:10:51+00:00'
+            editCondition: null
             elementCondition: null
-            id: null
+            elementEditCondition: null
+            fieldUid: 43455149-1d11-4229-af75-f153e4f268c4 # Aankoopprijs
+            handle: null
             instructions: null
             label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 76c95ef5-3467-4266-a2c7-24ae1fa15229
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            attribute: promotable
+            dateAdded: '2026-11-07T13:39:47+00:00'
+            defaultPromotable: false
+            elementCondition: null
+            id: null
+            instructions: 'Bepaalt of dit product in aanmerking komt voor automatische kortingen en kortingscodes.'
+            label: 'Deelname aan promoties'
             mandatory: true
             orientation: null
             requirable: false
             required: false
-            tip: null
+            tip: 'Enkel activeren wanneer kortingen op dit product toegestaan zijn.'
             translatable: false
-            type: craft\commerce\fieldlayoutelements\PurchasableStockField
-            uid: fd0d93ff-5440-4e19-ad99-13fc1c05891d
+            type: craft\commerce\fieldlayoutelements\PurchasablePromotableField
+            uid: 0a02c484-f702-4efd-a9fc-7630bfe1b2e3
             userCondition: null
             warning: null
-            width: 100
+            width: 25
+          -
+            dateAdded: '2026-12-05T12:41:23+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: ea481b2c-3fe9-4359-9e45-577778cff188 # Prijsweergave
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 884ddad1-a1cc-4ea0-82f4-6a4d06face99
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-05T12:55:38+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1383796c-c497-4943-94f8-10173287ff1c # Lightswitch
+            handle: priceOnRequestField
+            instructions: 'Verberg de verkoopprijs en toon prijs op aanvraag.'
+            label: 'Price on request'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 56403920-623c-4473-aaf7-a55f9ffd5cdf
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-05T12:22:35+00:00'
+            elementCondition: null
+            heading: 'Voorraad & beschikbaarheid'
+            type: craft\fieldlayoutelements\Heading
+            uid: f6c7bb53-1050-49a1-b0ed-824552a58b00
+            userCondition: null
           -
             attribute: availableForPurchase
             dateAdded: '2026-11-07T13:39:47+00:00'
             defaultAvailableForPurchase: false
             elementCondition: null
             id: null
-            instructions: null
-            label: null
+            instructions: 'Bepaalt of dit product online aangekocht kan worden.'
+            label: 'Beschikbaar voor aankoop'
             mandatory: true
             orientation: null
             requirable: false
             required: false
-            tip: null
+            tip: 'Enkel activeren wanneer het product klaar is voor verkoop.'
             translatable: false
             type: craft\commerce\fieldlayoutelements\PurchasableAvailableForPurchaseField
             uid: 2bee9bbe-4706-400c-9e6b-f49d0bebde8f
@@ -406,17 +985,37 @@ variantFieldLayouts:
             warning: null
             width: 100
           -
+            attribute: stock
+            dateAdded: '2026-11-07T13:39:47+00:00'
+            defaultAllowOutOfStockPurchases: false
+            defaultInventoryTracked: true
+            elementCondition: null
+            id: null
+            instructions: 'Houdt automatisch de beschikbare voorraad van dit product bij.'
+            label: 'Voorraad bijhouden'
+            mandatory: true
+            orientation: null
+            requirable: false
+            required: false
+            tip: 'Bij unieke objecten de beschikbare voorraad op 1 instellen.'
+            translatable: false
+            type: craft\commerce\fieldlayoutelements\PurchasableStockField
+            uid: fd0d93ff-5440-4e19-ad99-13fc1c05891d
+            userCondition: null
+            warning: 'Laat geen aankopen toe wanneer het product niet meer op voorraad is.'
+            width: 100
+          -
             attribute: allowedQty
             dateAdded: '2026-11-07T13:39:47+00:00'
             elementCondition: null
             id: null
-            instructions: null
+            instructions: 'Bepaalt het minimale en maximale aantal exemplaren dat een klant per bestelling kan aankopen.'
             label: null
             mandatory: true
             orientation: null
             requirable: false
             required: false
-            tip: null
+            tip: 'Enkel invullen wanneer specifieke aankoophoeveelheden van toepassing zijn.'
             translatable: false
             type: craft\commerce\fieldlayoutelements\PurchasableAllowedQtyField
             uid: 00db8442-9c73-4825-81aa-93a102a04eac
@@ -424,49 +1023,69 @@ variantFieldLayouts:
             warning: null
             width: 100
           -
-            attribute: freeShipping
-            dateAdded: '2026-11-07T13:39:47+00:00'
+            dateAdded: '2026-12-06T18:40:53+00:00'
+            editCondition: null
             elementCondition: null
-            id: null
-            instructions: null
-            label: null
-            mandatory: true
-            orientation: null
-            requirable: false
+            elementEditCondition: null
+            fieldUid: d1d1ff79-342b-4d60-9cc0-064bc9dc1fb2 # Aankoopstap
+            handle: null
+            instructions: 'Bepaal per hoeveel stuks het object verkocht wordt.'
+            label: Verkoopeenheid
+            oldFieldUid: d1d1ff79-342b-4d60-9cc0-064bc9dc1fb2 # Aankoopstap
             required: false
-            tip: null
-            translatable: false
-            type: craft\commerce\fieldlayoutelements\PurchasableFreeShippingField
-            uid: 51c69f74-bcd5-453d-9783-e725e6eaff93
+            tip: 'Leeg laten bij normale producten. Vul 2 in bij verkoop per paar, 4 bij verkoop per vier stuks.'
+            type: craft\fieldlayoutelements\CustomField
+            uid: 99fbc4f4-6819-4175-8029-96584ce3d7a1
             userCondition: null
             warning: null
-            width: 100
+            width: 25
+        name: 'Verkoop & voorraad'
+        uid: 53931de6-fe6c-4200-a6cb-eecaef1b0e67
+        userCondition: null
+      -
+        elementCondition: null
+        elements:
           -
-            attribute: promotable
-            dateAdded: '2026-11-07T13:39:47+00:00'
-            defaultPromotable: false
+            dateAdded: '2026-12-05T15:46:04+00:00'
             elementCondition: null
-            id: null
+            heading: Afmetingen
+            type: craft\fieldlayoutelements\Heading
+            uid: cf8fb76c-8259-4337-964f-4547da290348
+            userCondition: null
+          -
+            dateAdded: '2026-12-06T16:15:38+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: b4bb11a3-b4c3-42e2-945e-9fc166a4cb90 # Meerdere onderdelen
+            handle: null
             instructions: null
             label: null
-            mandatory: true
-            orientation: null
-            requirable: false
+            oldFieldUid: null
             required: false
             tip: null
-            translatable: false
-            type: craft\commerce\fieldlayoutelements\PurchasablePromotableField
-            uid: 0a02c484-f702-4efd-a9fc-7630bfe1b2e3
+            type: craft\fieldlayoutelements\CustomField
+            uid: 65ea1ece-567d-4516-b2f7-8d26207c9b3f
             userCondition: null
             warning: null
             width: 100
           -
             attribute: dimensions
             dateAdded: '2026-11-07T13:39:47+00:00'
-            elementCondition: null
+            elementCondition:
+              class: craft\commerce\elements\conditions\variants\VariantCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\LightswitchFieldConditionRule
+                  fieldUid: b4bb11a3-b4c3-42e2-945e-9fc166a4cb90 # Meerdere onderdelen
+                  layoutElementUid: 65ea1ece-567d-4516-b2f7-8d26207c9b3f
+                  uid: 63160df3-bfc0-481b-86db-33e1499777b5
+                  value: false
+              elementType: craft\commerce\elements\Variant
+              fieldContext: global
             id: null
             instructions: null
-            label: null
+            label: __blank__
             mandatory: true
             orientation: null
             requirable: false
@@ -478,6 +1097,94 @@ variantFieldLayouts:
             userCondition: null
             warning: null
             width: 100
+          -
+            dateAdded: '2026-12-03T08:08:00+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\commerce\elements\conditions\variants\VariantCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\LightswitchFieldConditionRule
+                  fieldUid: b4bb11a3-b4c3-42e2-945e-9fc166a4cb90 # Meerdere onderdelen
+                  layoutElementUid: 65ea1ece-567d-4516-b2f7-8d26207c9b3f
+                  uid: 7f02cc13-66f0-4e5c-8a9f-520dc922eb43
+                  value: false
+              elementType: craft\commerce\elements\Variant
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: 93260720-a743-4e22-8a3a-87f323fa9a0c # Diameter
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: f1ba1e40-17a9-4bdd-98d1-4f0fe87450dd
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-03T08:08:00+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\commerce\elements\conditions\variants\VariantCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\LightswitchFieldConditionRule
+                  fieldUid: b4bb11a3-b4c3-42e2-945e-9fc166a4cb90 # Meerdere onderdelen
+                  layoutElementUid: 65ea1ece-567d-4516-b2f7-8d26207c9b3f
+                  uid: 11fb7d10-55e0-4739-a2ce-fc20b3ff3f41
+                  value: false
+              elementType: craft\commerce\elements\Variant
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: de94f96b-3c71-47c0-8915-bbd70a3e13a0 # Zithoogte
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 848359f1-3db0-4fed-b0cf-155a6253d24f
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-06T15:40:00+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\commerce\elements\conditions\variants\VariantCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\LightswitchFieldConditionRule
+                  fieldUid: b4bb11a3-b4c3-42e2-945e-9fc166a4cb90 # Meerdere onderdelen
+                  layoutElementUid: 65ea1ece-567d-4516-b2f7-8d26207c9b3f
+                  uid: 3a32a8d7-8a5e-44df-9a19-d81215f10eae
+                  value: true
+              elementType: craft\commerce\elements\Variant
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: f521a272-ed77-4b42-b0a8-52846739eb00 # Afmetingen per onderdeel
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 97f2ef93-362e-46d2-86df-3eee48da3508
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-12-05T15:46:04+00:00'
+            elementCondition: null
+            heading: Logistiek
+            type: craft\fieldlayoutelements\Heading
+            uid: a3da296b-60d0-41bd-a89e-eaf3ffc491dc
+            userCondition: null
           -
             attribute: weight
             dateAdded: '2026-11-07T13:39:47+00:00'
@@ -495,43 +1202,27 @@ variantFieldLayouts:
             uid: 65e7ce54-af90-4ed0-affe-9d8ea6c0f63e
             userCondition: null
             warning: null
-            width: 100
+            width: 50
           -
+            attribute: freeShipping
             dateAdded: '2026-11-07T13:39:47+00:00'
-            editCondition: null
             elementCondition: null
-            elementEditCondition: null
-            fieldUid: 505e28a0-aaf1-43d3-bf84-fce0f6aea14b # Lightspeed ID
-            handle: null
-            instructions: null
+            id: null
+            instructions: 'Enkel activeren wanneer WAUW bewust gratis transport aanbiedt voor dit product.'
             label: null
-            oldFieldUid: null
+            mandatory: true
+            orientation: null
+            requirable: false
             required: false
-            tip: null
-            type: craft\fieldlayoutelements\CustomField
-            uid: be7feb57-e110-49ea-9674-51e31d558bee
+            tip: 'Standaard uitgeschakeld laten.'
+            translatable: false
+            type: craft\commerce\fieldlayoutelements\PurchasableFreeShippingField
+            uid: 51c69f74-bcd5-453d-9783-e725e6eaff93
             userCondition: null
-            warning: null
+            warning: 'Bij activering kunnen de normale transportkosten voor dit artikel wegvallen.'
             width: 100
-          -
-            dateAdded: '2026-11-07T13:39:47+00:00'
-            editCondition: null
-            elementCondition: null
-            elementEditCondition: null
-            fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
-            handle: eanField
-            instructions: null
-            label: EAN
-            oldFieldUid: null
-            required: false
-            tip: null
-            type: craft\fieldlayoutelements\CustomField
-            uid: ee58b9dd-b837-42f7-94c4-fab45d243fe2
-            userCondition: null
-            warning: null
-            width: 100
-        name: Content
-        uid: 53931de6-fe6c-4200-a6cb-eecaef1b0e67
+        name: 'Afmetingen & logistiek'
+        uid: a8b68c7f-6489-4b9e-9c90-66802e373ca2
         userCondition: null
     thumbFieldKey: null
 variantTitleFormat: '{product.title}'

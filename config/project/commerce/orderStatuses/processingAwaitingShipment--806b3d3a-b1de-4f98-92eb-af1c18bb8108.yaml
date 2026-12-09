@@ -1,6 +1,6 @@
 color: yellow
 default: false
-description: null
+description: 'Payment received. Shipment will be arranged.'
 handle: processingAwaitingShipment
 name: 'Awaiting shipment'
 sortOrder: 2

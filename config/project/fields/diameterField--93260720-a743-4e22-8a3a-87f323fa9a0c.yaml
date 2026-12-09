@@ -1,0 +1,21 @@
+columnSuffix: null
+handle: diameterField
+instructions: 'Diameter van het object in centimeters (cm).'
+name: Diameter
+searchable: false
+settings:
+  decimals: 1
+  defaultValue: null
+  max: null
+  min: 0
+  prefix: null
+  previewCurrency: null
+  previewFormat: decimal
+  size: 6
+  step: 0.1
+  suffix: cm
+tip: 'Enkel invullen bij objecten waarvoor een diameter van toepassing is.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Number
+warning: null

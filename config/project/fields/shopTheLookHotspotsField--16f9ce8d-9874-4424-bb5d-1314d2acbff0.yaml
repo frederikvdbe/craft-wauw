@@ -1,0 +1,31 @@
+columnSuffix: null
+handle: shopTheLookHotspotsField
+instructions: 'Voeg interactieve productpunten toe aan de Shop the Look-foto.'
+name: 'Shop the Look hotspots'
+searchable: false
+settings:
+  createButtonLabel: 'Voeg een hotspot toe'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 3e94ff4a-e375-4739-8f3a-124d593e2e79 # Hotspot
+        -
+          - group
+          - Algemeen
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: 50
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: true
+  viewMode: cards-grid
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

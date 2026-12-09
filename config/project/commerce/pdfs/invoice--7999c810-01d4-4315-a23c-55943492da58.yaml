@@ -1,0 +1,13 @@
+description: 'Officiële verkoopfactuur na bevestiging van de volledige betaling.'
+enabled: false
+fileNameFormat: ''
+handle: invoice
+isDefault: false
+language: orderLanguage
+linkExpiry: 86400
+name: Invoice
+paperOrientation: portrait
+paperSize: a4
+sortOrder: 9999
+store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary
+templatePath: pdf/invoice.twig

@@ -1,0 +1,112 @@
+columnSuffix: null
+handle: consignmentContactField
+instructions: 'Contactgegevens van de eigenaar van het consignatieobject.'
+name: 'Contactgegevens eigenaar'
+searchable: false
+settings:
+  fieldLayouts:
+    __assoc__:
+      -
+        - da72acfe-c148-4bf3-8c7f-f7391af48b74
+        -
+          __assoc__:
+            0:
+              - tabs
+              -
+                -
+                  __assoc__:
+                    1:
+                      - uid
+                      - 654ddd8f-7643-4586-a5d9-bb89eb42044a
+                    4:
+                      - elements
+                      -
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 100
+                            9:
+                              - dateAdded
+                              - '2026-12-05T16:57:23+00:00'
+                            10:
+                              - uid
+                              - 0c57edb5-38aa-4c96-90e5-5faa3d018a86
+                            13:
+                              - fieldUid
+                              - b7acc89e-c616-4c9f-ad1d-9919205488eb # Naam / bedrijfsnaam
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 100
+                            9:
+                              - dateAdded
+                              - '2026-12-05T16:57:23+00:00'
+                            10:
+                              - uid
+                              - 7c66bd8b-e6e3-47e9-9717-8e17222920b9
+                            13:
+                              - fieldUid
+                              - f88a81d1-30b1-4ca5-b5fc-7570f92728e3 # Adres eigenaar
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 50
+                            9:
+                              - dateAdded
+                              - '2026-12-05T16:57:23+00:00'
+                            10:
+                              - uid
+                              - cca71ec7-5a46-4108-8aa3-caab5e987080
+                            13:
+                              - fieldUid
+                              - d24e2e86-15c7-448c-8a7f-efcebeff3a5d # Telefoonnummer
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 50
+                            9:
+                              - dateAdded
+                              - '2026-12-05T16:57:23+00:00'
+                            10:
+                              - uid
+                              - cfd44839-85c7-44bd-b841-4d09c30037d8
+                            13:
+                              - fieldUid
+                              - e54fed0d-fbe7-41fe-bf1b-e19a9778858b # E-mailadres
+            4:
+              - cardThumbAlignment
+              - end
+  viewMode: grouped
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\ContentBlock
+warning: 'Vertrouwelijke informatie. Uitsluitend voor intern gebruik.'

@@ -1,0 +1,10 @@
+columnSuffix: null
+handle: countryOfOriginField
+instructions: 'Selecteer het land waar het designobject geproduceerd werd.'
+name: 'Land van herkomst'
+searchable: true
+tip: 'Enkel invullen wanneer het land van productie bekend is.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Country
+warning: null
