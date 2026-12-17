@@ -1,0 +1,9 @@
+color: pink
+default: false
+description: 'This product is reserved an awaiting manual payment by the customer'
+emails:
+  ec0fd79c-06c8-418c-bc5e-5d4f38764847: ec0fd79c-06c8-418c-bc5e-5d4f38764847 # Payment request
+handle: reserved
+name: Reserved
+sortOrder: 1
+store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

@@ -21,14 +21,15 @@
 	"minimum-stability": "dev",
 	"prefer-stable": true,
 	"require": {
-		"craftcms/ckeditor": "^5.10.0",
-		"craftcms/cms": "^5.12.4",
-		"craftcms/commerce": "^5.7.9",
+		"craftcms/ckeditor": "^5.11.2",
+		"craftcms/cms": "^5.12.5",
+		"craftcms/commerce": "^5.7.11",
 		"craftcms/commerce-mollie": "^4.4.3",
 		"digitalastronaut/craft-core-seo-geo": "*",
 		"fostercommerce/klaviyoconnect": "^7.5.1",
 		"nystudio107/craft-vite": "^5.0.2",
-		"verbb/formie": "^4.2.1",
+		"smhg/sepa-qr-data": "^3.0",
+		"verbb/formie": "^4.4.0",
 		"verbb/social-login": "^2.1.0",
 		"vlucas/phpdotenv": "^5.4.0"
 	},
@@ -49,7 +50,12 @@
 			"yiisoft/yii2-composer": true
 		},
 		"sort-packages": true,
-		"optimize-autoloader": true
+		"optimize-autoloader": true,
+		"audit": {
+			"ignore": [
+				"PKSA-2q83-1815-s24b"
+			]
+		}
 	},
 	"scripts": {
 		"post-update-cmd": [

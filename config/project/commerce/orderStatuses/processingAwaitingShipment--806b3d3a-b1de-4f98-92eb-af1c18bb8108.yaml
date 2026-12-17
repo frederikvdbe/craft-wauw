@@ -1,7 +1,9 @@
 color: yellow
 default: false
 description: 'Payment received. Shipment will be arranged.'
+emails:
+  5e2dbb71-812d-483e-b3ed-a929483b7b73: 5e2dbb71-812d-483e-b3ed-a929483b7b73 # Order confirmed
 handle: processingAwaitingShipment
 name: 'Awaiting shipment'
-sortOrder: 2
+sortOrder: 3
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

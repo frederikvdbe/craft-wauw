@@ -88,6 +88,13 @@
 	line-height: 1.4;
 }
 
+@mixin typo-body-xxs {
+	font-family: var(--font-primary);
+	font-weight: var(--fw-400);
+	font-size: var(--fs-10);
+	line-height: 1.4;
+}
+
 // =======================
 // EXTRA TYPO'S
 // =======================

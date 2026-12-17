@@ -11,8 +11,6 @@
 
 {% import '_includes/forms' as forms %}
 
-{# Zones, categories and base rates stay editable here; anything needing order-value/weight
-   conditions or per-rule overrides still needs this method's own native settings page. #}
 {% set additionalButtons %}
     <a class="btn" href="{{ method.getCpEditUrl() }}">{{ 'Settings'|t('app') }}</a>
 {% endset %}
@@ -39,7 +37,8 @@
     {{ hiddenInput('methodId', method.id) }}
 
     {% if zones|length and categories|length %}
-        <table class="data fullwidth collapsible">
+        <div class="tablepane">
+        <table class="data fullwidth">
             <thead>
                 <tr>
                     <th scope="col">{{ 'Zone'|t('app') }}</th>
@@ -51,7 +50,10 @@
             <tbody>
                 {% for zone in zones %}
                     <tr>
-                        <th scope="row" data-title="{{ 'Zone'|t('app') }}"><a href="{{ ruleUrls[zone.id] }}">{{ zone.name }}</a></th>
+                        <th scope="row" data-title="{{ 'Zone'|t('app') }}" style="white-space: nowrap;">
+                            <span class="status {{ ruleEnabled[zone.id] ? 'enabled' : 'disabled' }}" title="{{ ruleEnabled[zone.id] ? 'Enabled'|t('app') : 'Disabled'|t('app') }}"></span>
+                            <a href="{{ ruleUrls[zone.id] }}">{{ zone.name }}</a>
+                        </th>
                         {% for category in categories %}
                             <td data-title="{{ category.name }}">
                                 {{ forms.moneyField({
@@ -61,8 +63,9 @@
                                     decimals: decimals,
                                     currencyLabel: currency,
                                     showCurrency: true,
-                                    showClear: false,
-                                    size: 8,
+                                    showClear: true,
+                                    placeholder: 'Not offered'|t('app'),
+                                    size: 14,
                                 }) }}
                             </td>
                         {% endfor %}
@@ -70,6 +73,19 @@
                 {% endfor %}
             </tbody>
         </table>
+        </div>
+
+        {# Craft's Money widget only shows its clear button after a `keyup` in the field, never
+           on init — so a prefilled rate hides its “✕” until you type in it. Show it upfront here. #}
+        {% js %}
+            $('.money-container input[type="text"]').each(function () {
+                var $field = $(this);
+                var moneyInput = $field.data('money-input');
+                if (moneyInput && $field.val() !== '') {
+                    moneyInput.showClearBtn();
+                }
+            });
+        {% endjs %}
     {% else %}
         <p class="error">{{ 'Add at least one shipping zone and shipping category first.'|t('app') }}</p>
     {% endif %}

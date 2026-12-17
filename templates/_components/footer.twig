@@ -1,9 +1,8 @@
 {# ======================= #}
 {# PROPERTIES              #}
 {# ======================= #}
-{% set contactInfo = craft.entries().section("contactInfo").one() %}
-{% set headquarters = contactInfo.headquartersField.one() ?? null %}
-{% set vipPreviewForm = craft.formie.forms.handle("vipPreviewEn").one() %}
+{% set headquarters = businessInfo.headquartersField.one() ?? null %}
+{% set callToAction = footer.callToActionField|default("") %}
 
 {# ======================= #}
 {# TEMPLATE                #}
@@ -16,22 +15,42 @@
             {% if headquarters %}
                 <address class="c-footer-address">
                     {{ craft.app.addresses.formatAddress(headquarters)|raw }}
-                    {% include "_components/text" with { 
-                        text: headquarters.organizationTaxId|default("") 
+                    {% include "_components/text" with {
+                        text: headquarters.organizationTaxId|default("")
                     } only %}
                 </address>
             {% endif %}
 
             <div class="c-footer-info-extra">
-                {% include "_components/text" with { text: contactInfo.phoneNumberField|default("") } only %}
-                {% include "_components/text" with { text: contactInfo.emailField|default("") } only %}
+                {% include "_components/text" with { text: businessInfo.phoneNumberField|default("") } only %}
+                {% include "_components/text" with { text: businessInfo.emailField|default("") } only %}
             </div>
+
+            {% if businessInfo.facebookUrlField|default("") or businessInfo.instagramUrlField|default("") %}
+                <div class="c-footer-socials">
+                    {% if businessInfo.facebookUrlField|default("") %}
+                        <a href="{{ businessInfo.facebookUrlField }}" class="c-footer-social-link" target="_blank" rel="noopener">
+                            {% include "_components/icon" with { icon: "facebook" } only %}
+                        </a>
+                    {% endif %}
+
+                    {% if businessInfo.instagramUrlField|default("") %}
+                        <a href="{{ businessInfo.instagramUrlField }}" class="c-footer-social-link" target="_blank" rel="noopener">
+                            {% include "_components/icon" with { icon: "instagram" } only %}
+                        </a>
+                    {% endif %}
+                </div>
+            {% endif %}
         </div>
 
         {% include "_components/footerNavigation" %}
 
-        {{ craft.formie.renderForm(vipPreviewForm) }}
-        
+        {% if callToAction %}
+            <div class="c-footer-cta">
+                {% include "_components/richText" with { text: callToAction } only %}
+            </div>
+        {% endif %}
+
         {% include "_components/legalNavigation" %}
     </div>
 </footer>

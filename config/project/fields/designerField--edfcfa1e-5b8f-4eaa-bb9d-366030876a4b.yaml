@@ -1,6 +1,6 @@
 columnSuffix: null
 handle: designerField
-instructions: 'Selecteer één of meerdere designers die het object ontworpen hebben.'
+instructions: null
 name: Designer
 searchable: true
 settings:
@@ -13,12 +13,15 @@ settings:
   selectionLabel: 'Voeg een designer toe'
   showSearchInput: true
   showSiteMenu: false
-  source: 'taggroup:8a6dce51-3f36-4766-960a-b8e3e5a205cb' # Designers
-  targetSiteId: null
+  showUnpermittedEntries: false
+  showUnpermittedSections: false
+  sources:
+    - 'section:309a1119-6cd5-4b32-b753-d028b656eeb4' # Designers
+  targetSiteId: 0b3110ba-6ae7-4004-9171-46aff8f33209 # English
   validateRelatedElements: true
-  viewMode: list
+  viewMode: list-inline
 tip: 'Zoek eerst naar een bestaande designer voordat je een nieuwe naam toevoegt.'
 translationKeyFormat: null
 translationMethod: none
-type: craft\fields\Tags
+type: craft\fields\Entries
 warning: null

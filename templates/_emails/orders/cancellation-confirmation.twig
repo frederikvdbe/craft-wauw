@@ -1,0 +1,9 @@
+{% set title = "Cancellation confirmation"|t %}
+{% extends "_emails/layout.twig" %}
+
+{% block content %}
+    <h2 style="{{ heading2Style }}">{{ "Your order has been cancelled"|t }}</h2>
+    <p style="{{ textStyle }}">{{ "Your order has been cancelled. If you have any questions, please contact us."|t }}</p>
+
+    {% include "_emails/orders/_summary.twig" %}
+{% endblock %}

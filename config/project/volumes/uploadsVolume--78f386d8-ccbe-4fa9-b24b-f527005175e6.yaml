@@ -60,23 +60,6 @@ fieldLayouts:
             warning: null
             width: 100
           -
-            dateAdded: '2026-10-16T14:16:52+00:00'
-            editCondition: null
-            elementCondition: null
-            elementEditCondition: null
-            fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
-            handle: aspectRatio
-            instructions: null
-            label: 'Aspect ratio'
-            oldFieldUid: null
-            required: false
-            tip: 'Choose an aspect ratio like 4/5 or 21/7 the default is 16/9'
-            type: craft\fieldlayoutelements\CustomField
-            uid: 76a0068a-b387-4732-88f0-322f345b8709
-            userCondition: null
-            warning: null
-            width: 100
-          -
             dateAdded: '2026-10-15T14:13:02+00:00'
             editCondition: null
             elementCondition:

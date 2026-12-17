@@ -1,0 +1,22 @@
+{% set documentTitle = "Order Confirmation"|t %}
+{% set documentNumber = order.reference %}
+{% set documentDate = order.dateOrdered %}
+{% extends "_pdfs/_base.twig" %}
+
+{% block content %}
+    <p style="margin: 0 0 16px;">{{ "Thank you for your order. Here is a summary of what you purchased."|t }}</p>
+
+    {% include "_pdfs/_parties.twig" %}
+
+    {% set paymentMethod = order.gateway.name ?? order.paymentMethodField %}
+    {% if order.shippingMethodName or paymentMethod %}
+        <p style="margin: 0 0 16px;">
+            {% if order.shippingMethodName %}{{ "Shipping method"|t }}: {{ order.shippingMethodName }}{% endif %}
+            {% if order.shippingMethodName and paymentMethod %} &middot; {% endif %}
+            {% if paymentMethod %}{{ "Payment method"|t }}: {{ paymentMethod }}{% endif %}
+        </p>
+    {% endif %}
+
+    {% include "_pdfs/_lineItems.twig" with {showVat: false} %}
+    {% include "_pdfs/_totals.twig" %}
+{% endblock %}

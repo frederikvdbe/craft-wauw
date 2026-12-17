@@ -27,24 +27,24 @@
 {# ======================= #}
 {% block input %}
     <div class="c-field-media-actions">
-        {% include "_components/button" with {
+        {% include "_components/clickable" with {
             label: "Add images"|t,
             attributes: { id: id, type: "button", "@click": "$refs.input.click()" },
         } only %}
 
-        {% include "_components/button" with {
+        {% include "_components/clickable" with {
             label: "Add a video"|t,
             attributes: { type: "button", "@click": "openVideoModal()" },
         } only %}
 
         {% if hasLibrary %}
-            {% include "_components/button" with {
+            {% include "_components/clickable" with {
                 label: "Browse library"|t,
                 attributes: { type: "button", "@click": "openLibraryModal()" },
             } only %}
         {% endif %}
 
-        {% include "_components/button" with {
+        {% include "_components/clickable" with {
             label: "Remove"|t,
             attributes: { type: "button", "x-show": "selectedIds.length > 0", "@click": "removeSelected()" },
         } only %}

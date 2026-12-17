@@ -1,0 +1,16 @@
+bcc: null
+cc: null
+enabled: true
+language: orderLanguage
+name: 'Credit note'
+pdf: 0dcc8f51-d481-40e0-bd00-f20f41ad4a28 # Credit Note
+plainTextTemplatePath: null
+recipientType: customer
+renderSite: null
+replyTo: null
+senderAddress: null
+senderName: null
+store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary
+subject: "{{ 'Credit note for order {reference}'|t('site', {reference: order.reference}) }}"
+templatePath: _emails/orders/credit-note.twig
+to: null

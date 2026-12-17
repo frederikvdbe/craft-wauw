@@ -2,8 +2,11 @@
 @use "../base/typography" as *;
 
 // =======================
-// VIP PREVIEW FORM
+// FORMIE FORMS
 // =======================
+// Base styling for every Formie form on the site, matching the look of
+// our own .c-field components. Form-specific layout (e.g. the inline
+// VIP preview form in the footer) is overridden where that form is used.
 .formie-form {
 	.formie-form-header:empty,
 	.formie-form-navigation:empty,
@@ -13,49 +16,24 @@
 
 	.formie-page {
 		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-20) var(--space-10);
+		flex-direction: column;
 	}
 
-	// unwrap the structural layers so rows + the submit button can share a flex line
-	.formie-page-container,
-	.formie-page-header,
-	.formie-page-body,
-	.formie-rows,
-	.formie-page-footer,
-	.formie-page-buttons,
-	.formie-button-container {
-		display: contents;
+	.formie-rows {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-20);
 	}
 
 	.formie-row {
-		&:has([data-formie-field-type="html"]) {
-			flex-basis: 100%;
-			text-align: right;
-			color: var(--clr-blue-900);
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-20) var(--space-10);
+	}
 
-			h2 {
-				@include typo-h6;
-			}
-
-			h3 {
-				@include typo-body-lg;
-				text-transform: uppercase;
-				font-weight: var(--fw-700);
-			}
-
-			p {
-				@include typo-body-sm;
-				margin-top: var(--space-5);
-			}
-		}
-
-		&:has([data-formie-field-type="email"]) {
-			flex: 1 1 0%;
-			min-width: 200px;
-		}
+	.formie-field {
+		flex: 1 1 0%;
+		min-width: 200px;
 	}
 
 	.formie-field,
@@ -64,51 +42,138 @@
 	.formie-field-control {
 		display: block;
 		width: 100%;
-		height: 100%;
 	}
 
-	.formie-input {
-		@include typo-body-md;
+	.formie-label,
+	.formie-field-label {
+		display: block;
+		margin-block: 0 var(--space-10);
+
+		@include typo-input-label;
+		color: var(--clr-black);
+	}
+
+	.formie-field-required {
+		display: none;
+	}
+
+	.formie-instructions {
+		@include typo-body-sm;
+		color: var(--clr-grey-500);
+		margin-block: 0 var(--space-10);
+	}
+
+	.formie-input,
+	.formie-textarea,
+	.formie-select {
+		@include typo-body-lg;
 		display: block;
 		width: 100%;
-		height: 2.5rem;
-		padding-inline: var(--space-15);
+		padding-inline: var(--space-10);
 		background-color: var(--clr-white);
-		border: 1px solid var(--clr-grey-300);
+		border: 1px solid var(--clr-grey-500);
 		border-radius: var(--border-radius-2);
-		color: var(--clr-blue-900);
+		color: var(--clr-black);
+
+		box-shadow: none;
 
 		&::placeholder {
-			color: var(--clr-grey-500);
+			color: var(--clr-black);
+			opacity: 1;
 		}
+
+		&:focus {
+			box-shadow: none;
+			border-color: var(--clr-grey-500);
+			outline: 2px solid var(--clr-blue-900);
+			outline-offset: 2px;
+		}
+
+		&[readonly] {
+			opacity: 0.4;
+			pointer-events: none;
+		}
+	}
+
+	.formie-input,
+	.formie-select {
+		height: 2.5rem;
+	}
+
+	.formie-textarea {
+		min-height: 120px;
+		padding-block: var(--space-10);
+		resize: vertical;
+	}
+
+	.formie-field-has-error {
+		.formie-input,
+		.formie-textarea,
+		.formie-select {
+			outline: 2px solid var(--clr-red-500);
+			outline-offset: 2px;
+		}
+	}
+
+	.formie-field-errors {
+		margin-block: var(--space-10) 0;
+	}
+
+	.formie-field-error {
+		display: block;
+
+		@include typo-body-sm;
+		color: var(--clr-red-500);
+	}
+
+	.formie-message {
+		border: none;
+		border-radius: 0;
+	}
+
+	.formie-message-success {
+		background-color: var(--clr-green-700);
+		color: var(--clr-white);
+	}
+
+	.formie-message-error {
+		background-color: var(--clr-red-700);
+		color: var(--clr-white);
 	}
 
 	.formie-button-submit {
-		@include typo-button;
-		display: inline-flex;
-		flex: 0 0 auto;
+		@include typo-body-xs;
+		display: flex;
+		width: 100%;
 		align-items: center;
 		justify-content: center;
-		height: 2.5rem;
-		padding-inline: var(--space-30);
-		background-color: var(--clr-blue-900);
+		min-height: 2.5rem;
+		padding-inline: var(--space-20);
+		background-color: var(--clr-green-700);
+		border: 1px solid transparent;
 		border-radius: var(--border-radius-2);
 		color: var(--clr-white);
-		font-weight: var(--fw-700);
-		font-size: var(--fs-14);
 		text-transform: uppercase;
-		letter-spacing: 1px;
-		border: none;
 		cursor: pointer;
-	}
+		box-shadow: none;
 
-	@include styles-below(mobileL) {
-		.formie-row:has([data-formie-field-type="html"]) {
-			text-align: left;
+		// Match .c-clickable: no visual hover change, just the pointer cursor.
+		// Specificity doubled to beat Formie's own bundled `.formie-button:hover`
+		// background/border rule regardless of asset load order.
+		&.formie-button-submit:hover {
+			background-color: var(--clr-green-700);
+			border-color: transparent;
 		}
 
-		.formie-row:has([data-formie-field-type="email"]) {
-			flex: 1 1 100%;
+		&:focus {
+			box-shadow: none;
+			outline: 2px solid var(--clr-blue-900);
+			outline-offset: 2px;
+		}
+
+		&:disabled {
+			background-color: var(--clr-grey-500);
+			color: var(--clr-blue-900);
 		}
 	}
 }

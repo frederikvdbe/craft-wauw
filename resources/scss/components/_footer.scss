@@ -18,7 +18,7 @@
 	&-content {
 		padding-top: var(--space-80);
 		display: grid;
-		grid-template-columns: 1fr 1fr 2fr;
+		grid-template-columns: repeat(3, 1fr);
 
 		@include styles-below(desktopM) {
 			grid-template-columns: 1fr 1fr;
@@ -74,14 +74,47 @@
 		}
 	}
 
-	.formie-form {
+	&-socials {
+		display: flex;
+		gap: var(--space-10);
+	}
+
+	&-social-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		height: 40px;
+		border-radius: 50%;
+		background-color: var(--clr-black);
+		color: var(--clr-yellow-500);
+
+		.c-icon {
+			width: 18px;
+			height: 18px;
+		}
+	}
+
+	&-cta {
 		max-width: 600px;
 		justify-self: flex-end;
+		text-align: right;
 
 		@include styles-below(desktopM) {
 			grid-column: 1 / -1;
 			max-width: 100%;
 			justify-self: stretch;
+			text-align: left;
+		}
+
+		.c-rich-text-buttons {
+			display: flex;
+			justify-content: flex-end;
+			margin-top: var(--space-20);
+
+			@include styles-below(desktopM) {
+				justify-content: flex-start;
+			}
 		}
 	}
 }

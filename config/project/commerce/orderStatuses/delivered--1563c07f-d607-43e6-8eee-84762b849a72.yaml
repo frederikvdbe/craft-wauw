@@ -3,5 +3,5 @@ default: false
 description: 'Order has been successfully delivered to the customer.'
 handle: delivered
 name: Delivered
-sortOrder: 5
+sortOrder: 8
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

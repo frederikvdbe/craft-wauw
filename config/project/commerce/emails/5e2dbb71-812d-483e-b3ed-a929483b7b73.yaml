@@ -1,0 +1,16 @@
+bcc: null
+cc: null
+enabled: true
+language: orderLanguage
+name: 'Order confirmed'
+pdf: 7999c810-01d4-4315-a23c-55943492da58 # Invoice
+plainTextTemplatePath: null
+recipientType: customer
+renderSite: null
+replyTo: null
+senderAddress: null
+senderName: null
+store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary
+subject: "{{ 'Your order {reference} is confirmed'|t('site', {reference: order.reference}) }}"
+templatePath: _emails/orders/order-confirmed.twig
+to: null

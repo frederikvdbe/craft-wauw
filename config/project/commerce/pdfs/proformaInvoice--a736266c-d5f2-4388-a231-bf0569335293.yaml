@@ -1,6 +1,6 @@
 description: 'Pro-formafactuur voor bestellingen vóór ontvangst van betaling. Geen officiële verkoopfactuur.'
-enabled: false
-fileNameFormat: 'Proforma-{reference}'
+enabled: true
+fileNameFormat: 'Proforma-{proformaNumberField|default(reference)}'
 handle: proformaInvoice
 isDefault: false
 language: orderLanguage
@@ -8,6 +8,6 @@ linkExpiry: 86400
 name: 'Proforma Invoice'
 paperOrientation: portrait
 paperSize: a4
-sortOrder: 9999
+sortOrder: 3
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary
-templatePath: pdf/proforma-invoice.twig
+templatePath: _pdfs/proforma-invoice.twig

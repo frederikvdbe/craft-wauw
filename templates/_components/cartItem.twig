@@ -4,7 +4,7 @@
 {% set lineItem = lineItem|default(null) %}
 {% set purchasable = lineItem.purchasable|default(null) %}
 {% set product = purchasable ? purchasable.product : null %}
-{% set image = product ? product.productImagesField.one() : null %}
+{% set image = product ? product.featuredImageField.one() : null %}
 {% set title = product ? product.title %}
 
 {# ======================= #}
@@ -23,7 +23,7 @@
         <div class="c-cart-item-content">
             <p class="c-cart-item-title">{{ title }}</p>
 
-            <p class="c-cart-item-price">{{ lineItem.salePriceAsCurrency }}</p>
+            <p class="c-cart-item-price">{{ lineItem.salePrice|commerceCurrency(currentCurrency(), convert=true) }}</p>
 
             {% if purchasable %}
                 {% include "_components/removeFromCartButton" with { variant: purchasable, compact: true } only %}

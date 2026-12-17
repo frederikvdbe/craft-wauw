@@ -1,44 +1,33 @@
 {# ======================= #}
 {# PROPERTIES              #}
 {# ======================= #}
-{% set data = button.urlField|default("") %}
+{% set button = button|default(null) %}
+{% set link = link|default(button ? button.urlField|default(null) : null) %}
+{% set label = label|default(link ? link.getLabel() : "") %}
+{% set url = url|default(link ? link.getUrl() : "") %}
 
-{% set url = data.url|default("") %}
-{% set label = label|default(data.label|default("")) %}
-{% set target = data.target|default("_self") %}
-{% set download = data.download|default(false) %}
-
-{% set variant = button.buttonVariantConfig|default("primary") %}
+{% set variant = button ? button.buttonVariantConfig|default("primary") : "primary" %}
 {% set tag = url ? "a" : "button" %}
 {% set iconBefore = iconBefore|default("") %}
 {% set iconAfter = iconAfter|default("") %}
 {% set class = class|default("") %}
 {% set attributes = attributes|default({}) %}
 
+{% set defaultAttributes = tag == "a"
+    ? (link ? link.getAttributes()|default({}) : { href: url })
+    : { type: "button" } %}
+
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
 {% if label %}
-    <{{ tag }}
-        {{ attr({
-            class: "c-button #{variant} #{class}"|trim,
-            title: label,
-            href: tag == "a" ? url : null,
-            target: tag == "a" ? target : null,
-            type: tag == "button" ? "button" : null,
-            download: download,
-        }|merge(attributes)) }}
-    >
-        {% if iconBefore %}
-            {% include "_components/icon" with { icon: iconBefore } only %}
-        {% endif %}
+    <{{ tag }} {{ attr(defaultAttributes|merge({ class: "c-clickable #{variant} #{class}"|trim, title: label })|merge(attributes)) }}>
+        {% include "_components/icon" with { icon: iconBefore } only %}
 
         <span>{{ label|raw }}</span>
 
-        {% if iconAfter %}
-            {% include "_components/icon" with { icon: iconAfter } only %}
-        {% endif %}
+        {% include "_components/icon" with { icon: iconAfter } only %}
 
-        <span class="c-button-loader"></span>
+        <span class="c-clickable-loader"></span>
     </{{ tag }}>
 {% endif %}

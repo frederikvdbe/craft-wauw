@@ -1,6 +1,6 @@
 columnSuffix: null
 handle: countryOfOriginField
-instructions: 'Selecteer het land waar het designobject geproduceerd werd.'
+instructions: 'Selecteer het land waar het object geproduceerd werd.'
 name: 'Land van herkomst'
 searchable: true
 tip: 'Enkel invullen wanneer het land van productie bekend is.'

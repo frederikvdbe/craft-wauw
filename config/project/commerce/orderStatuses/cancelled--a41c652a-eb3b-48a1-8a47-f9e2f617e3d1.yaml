@@ -1,7 +1,9 @@
 color: red
 default: false
 description: 'Order has been cancelled.'
+emails:
+  0630ec9c-373a-405c-9859-cdf53aa17b06: 0630ec9c-373a-405c-9859-cdf53aa17b06 # Cancellation confirmation
 handle: cancelled
 name: Cancelled
-sortOrder: 9
+sortOrder: 10
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

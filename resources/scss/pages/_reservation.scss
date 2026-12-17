@@ -1,0 +1,84 @@
+@use "../base/breakpoints" as *;
+@use "../base/typography" as *;
+
+.b-reservation-intro {
+	@include typo-body-sm;
+	margin-block-start: var(--space-10);
+	color: var(--clr-grey-500);
+}
+
+.b-reservation-card {
+	border: 1px solid var(--clr-grey-300);
+	border-radius: var(--border-radius-4);
+	padding: var(--space-30);
+}
+
+.b-reservation-scan {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-30);
+	margin-block-start: var(--space-40);
+
+	@include styles-below(mobileL) {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	&-text p {
+		@include typo-body-sm;
+		margin-block-start: var(--space-10);
+		color: var(--clr-grey-500);
+	}
+
+	&-qr {
+		flex-shrink: 0;
+
+		svg {
+			display: block;
+			width: 140px;
+			height: 140px;
+		}
+	}
+}
+
+.b-reservation-bank {
+	margin-block-start: var(--space-40);
+
+	> p {
+		@include typo-body-sm;
+		margin-block: var(--space-10) var(--space-20);
+		color: var(--clr-grey-500);
+	}
+}
+
+.b-reservation-bank-details {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-20);
+}
+
+.b-reservation-bank-row {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--space-20);
+
+	@include styles-below(mobileL) {
+		flex-direction: column;
+		gap: var(--space-5);
+	}
+
+	span {
+		@include typo-body-sm;
+		color: var(--clr-grey-500);
+	}
+
+	strong {
+		@include typo-body-sm;
+		text-align: right;
+
+		@include styles-below(mobileL) {
+			text-align: left;
+		}
+	}
+}

@@ -42,13 +42,11 @@ settings:
   sourceEditingGroups:
     - __ADMINS__
   toolbar:
+    - createEntry
     - bold
     - italic
-    - strikethrough
     - underline
     - link
-    - '|'
-    - createEntry
     - sourceEditing
   wordLimit: null
 tip: null

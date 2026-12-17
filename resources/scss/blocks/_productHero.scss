@@ -3,14 +3,18 @@
 
 .b-product-hero {
 	pointer-events: none;
+	padding-top: var(--space-15);
+
+	@include styles-above(tablet) {
+		padding-top: var(--space-30);
+	}
 
 	&-content {
 		position: relative;
-		margin-block: var(--space-30);
 		overflow: hidden;
 	}
 
-	.c-image {
+	.c-media {
 		clip-path: inset(0px 0px 0px 0px);
 		will-change: clip-path;
 

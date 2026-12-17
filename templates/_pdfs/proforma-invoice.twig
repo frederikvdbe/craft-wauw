@@ -1,0 +1,15 @@
+{% set documentTitle = "Proforma Invoice"|t %}
+{% set documentNumber = order.proFormanummer ?: order.reference %}
+{% set documentDate = order.dateOrdered %}
+{% extends "_pdfs/_base.twig" %}
+
+{% block content %}
+    <div class="legal-notice" style="margin-top: 0;">
+        {{ "This is a pro forma invoice. It is not an official VAT invoice and no legal payment obligation arises from it."|t }}
+    </div>
+
+    {% include "_pdfs/_parties.twig" %}
+    {% include "_pdfs/_lineItems.twig" %}
+    {% include "_pdfs/_totals.twig" %}
+    {% include "_pdfs/_legalNotice.twig" %}
+{% endblock %}

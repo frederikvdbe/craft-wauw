@@ -5,7 +5,11 @@
 	width: 100%;
 
 	&.small {
-		height: var(--space-32);
+		height: var(--space-30);
+
+		@include styles-below(tablet) {
+			height: var(--space-15);
+		}
 	}
 
 	&.medium {

@@ -1,0 +1,9 @@
+{% set title = "Withdrawal confirmation"|t %}
+{% extends "_emails/layout.twig" %}
+
+{% block content %}
+    <h2 style="{{ heading2Style }}">{{ "Your withdrawal has been confirmed"|t }}</h2>
+    <p style="{{ textStyle }}">{{ "We've registered your withdrawal from this purchase. If you have any questions, please contact us."|t }}</p>
+
+    {% include "_emails/orders/_summary.twig" %}
+{% endblock %}

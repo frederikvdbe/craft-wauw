@@ -14,12 +14,10 @@
         {% include "_components/title" with { title, tag: "h1" } only %}
         {% include "_components/richText" with { text } only %}
 
-        {% include "_components/button" with { button: {
-            urlField: {
-                url: siteUrl,
-                label: "Terug naar de homepagina"|t
-            }
-        }} only %}
+        {% include "_components/clickable" with {
+            url: siteUrl,
+            label: "Terug naar de homepagina"|t,
+        } only %}
     </div>
 </section>
 

@@ -125,6 +125,29 @@ fieldLayouts:
         name: Welcome
         uid: e61abbb3-fa6c-4d2b-820b-dd121b4a1ed2
         userCondition: null
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-15T00:18:53+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9a80c602-8f9a-47fa-9f77-bec83a7c2418 # Image
+            handle: defaultTeaserImageField
+            instructions: null
+            label: 'Default teaser image'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: ba98f4c7-fe60-4fb5-a2f4-2be83ebc4a89
+            userCondition: null
+            warning: null
+            width: 100
+        name: 'VIP Preview'
+        uid: 68943d38-982c-4af9-af7e-eda955845c57
+        userCondition: null
     thumbFieldKey: null
 handle: memberZone
 hasTitleField: false

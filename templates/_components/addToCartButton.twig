@@ -18,7 +18,7 @@
             {{ hiddenInput("purchasables[0][id]", variant.id) }}
             {{ hiddenInput("purchasables[0][qty]", 1) }}
 
-            {% include "_components/button" with {
+            {% include "_components/clickable" with {
                 label: "Add to cart"|t,
                 attributes: {
                     type: "submit",

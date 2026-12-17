@@ -25,7 +25,7 @@
 
                     {% for lineItem in order.lineItems %}
                         {% set product = lineItem.purchasable.owner ?? null %}
-                        {% set image = product ? product.productImagesField.one() : null %}
+                        {% set image = product ? product.featuredImageField.one() : null %}
                         {% set specSheetUrl = product ? specSheetUrl(product) : null %}
 
                         <div class="b-order-history-item">
@@ -45,17 +45,17 @@
 
                         <div class="b-order-history-item-actions">
                             {% if specSheetUrl %}
-                                <a class="c-button secondary" href="{{ specSheetUrl }}" download>
+                                <a class="c-clickable secondary" href="{{ specSheetUrl }}" download>
                                     {{ "Download Specification sheet"|t }}
                                 </a>
                             {% endif %}
 
-                            {% include "_components/button" with {
+                            {% include "_components/clickable" with {
                                 label: "Download invoice"|t,
                                 class: "secondary",
                             } only %}
 
-                            {% include "_components/button" with {
+                            {% include "_components/clickable" with {
                                 label: "Withdraw product"|t,
                                 class: "danger",
                             } only %}

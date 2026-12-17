@@ -96,7 +96,7 @@ fieldLayouts:
             handle: componentHeightField
             instructions: 'Hoogte van het afzonderlijke onderdeel in centimeters.'
             label: null
-            oldFieldUid: 9d7653ac-dd12-46eb-97e7-44d188e32328 # Hoogte
+            oldFieldUid: null
             required: false
             tip: null
             type: craft\fieldlayoutelements\CustomField

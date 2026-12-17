@@ -1,7 +1,10 @@
 color: orange
 default: true
 description: 'Order received. Awaiting confirmation of payment.'
+emails:
+  18376c94-ec9b-4d76-a308-6eba6b5e1290: 18376c94-ec9b-4d76-a308-6eba6b5e1290 # Payment instructions
+  f6fa67b0-7f98-4cbf-83ad-12ae86a8940e: f6fa67b0-7f98-4cbf-83ad-12ae86a8940e # New order (internal)
 handle: processingAwaitingPayment
 name: 'Awaiting payment'
-sortOrder: 1
+sortOrder: 2
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

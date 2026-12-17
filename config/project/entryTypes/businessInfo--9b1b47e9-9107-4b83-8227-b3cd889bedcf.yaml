@@ -31,7 +31,24 @@ fieldLayouts:
             uid: ccc23791-26c7-456e-9971-d8c70deadc07
             userCondition: null
             warning: null
-            width: 100
+            width: 50
+          -
+            dateAdded: '2026-12-15T22:54:17+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 6537c710-35ce-461d-8916-ecdfba5b2687 # Bank
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 0b9e0223-d0d6-4e80-a1ee-495bab892723
+            userCondition: null
+            warning: null
+            width: 50
           -
             dateAdded: '2026-11-08T16:05:35+00:00'
             elementCondition: null
@@ -69,6 +86,63 @@ fieldLayouts:
             tip: null
             type: craft\fieldlayoutelements\CustomField
             uid: 42c9d813-0871-4a16-9dc0-e30d2c491c27
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-15T22:55:25+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
+            handle: beneficiaryField
+            instructions: null
+            label: Beneficiary
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: efaf5d1d-c556-444a-bb7a-e9036a42bc1e
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-15T22:55:25+00:00'
+            elementCondition: null
+            type: craft\fieldlayoutelements\LineBreak
+            uid: 9f66d306-cc2b-4d87-9192-4e59f98f3474
+            userCondition: null
+          -
+            dateAdded: '2026-12-15T22:21:30+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
+            handle: ibanField
+            instructions: null
+            label: IBAN
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 994fea12-3311-4a7d-b827-de124a17dd23
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-15T22:21:30+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
+            handle: bicField
+            instructions: null
+            label: BIC
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 055dfcfc-aa2d-4f63-a316-e453d614ef01
             userCondition: null
             warning: null
             width: 50
@@ -117,10 +191,10 @@ fieldLayouts:
         uid: 2927cf4e-1f89-4d19-9c13-40531f9b8287
         userCondition: null
     thumbFieldKey: null
-handle: contactInfo
+handle: businessInfo
 hasTitleField: false
 icon: address-book
-name: 'Contact info'
+name: 'Business info'
 showSlugField: false
 showStatusField: true
 slugTranslationKeyFormat: null

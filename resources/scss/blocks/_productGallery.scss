@@ -5,15 +5,13 @@
 		display: grid;
 		grid-template-columns: 1fr;
 		gap: var(--space-10);
-		margin-bottom: var(--space-30);
 
 		@include styles-above(tablet) {
 			gap: var(--space-30);
 			grid-template-columns: repeat(2, 1fr);
 		}
 
-		.c-image:nth-child(-n + 2),
-		.c-image:nth-child(3n + 5) {
+		.c-image.is-full-width {
 			grid-column: 1 / -1;
 		}
 

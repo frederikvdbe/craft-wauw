@@ -1,5 +1,6 @@
 import { addToCartButton } from "./addToCartButton";
 import { favorite } from "./favorite";
+import { featuredSlider } from "./featuredSlider";
 import { address } from "./fields/address";
 import { autocomplete } from "./fields/autocomplete";
 import { checkboxGroup } from "./fields/checkboxGroup";
@@ -20,6 +21,7 @@ import { registerForm } from "./forms/registerForm";
 import { setPasswordForm } from "./forms/setPasswordForm";
 import { vipPreviewForm } from "./forms/vipPreviewForm";
 import { modal } from "./modal";
+import { productsFilter } from "./productsFilter";
 import { removeFromCartButton } from "./removeFromCartButton";
 import { search } from "./search";
 import { share } from "./share";
@@ -27,6 +29,7 @@ import { shippingCalculator } from "./shippingCalculator";
 import { site } from "./site";
 import { cart } from "./stores/cart";
 import { tooltip } from "./tooltip";
+import { vipPreviewCountdown } from "./vipPreviewCountdown";
 
 export {
 	address,
@@ -40,12 +43,14 @@ export {
 	datepicker,
 	daterangepicker,
 	favorite,
+	featuredSlider,
 	forgotPasswordForm,
 	invoicingForm,
 	loginForm,
 	media,
 	modal,
 	myDetailsForm,
+	productsFilter,
 	radioGroup,
 	registerForm,
 	removeFromCartButton,
@@ -57,5 +62,6 @@ export {
 	site,
 	tagList,
 	tooltip,
+	vipPreviewCountdown,
 	vipPreviewForm,
 };

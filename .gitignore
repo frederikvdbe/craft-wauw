@@ -17,6 +17,7 @@
 
 # UPLOADS
 /web/uploads/*
+/web/uploads.old/*
 
 # DEVELOPMENT
 .sass-cache

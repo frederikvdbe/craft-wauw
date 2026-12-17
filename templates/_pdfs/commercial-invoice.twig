@@ -1,0 +1,14 @@
+{% set documentTitle = "Commercial Invoice"|t %}
+{% set documentNumber = order.reference %}
+{% set documentDate = order.dateOrdered %}
+{% extends "_pdfs/_base.twig" %}
+
+{% block content %}
+    {% include "_pdfs/_parties.twig" %}
+    {% include "_pdfs/_lineItems.twig" with {showVat: false} %}
+    {% include "_pdfs/_totals.twig" %}
+
+    <p style="clear: both; margin: 16px 0 0; font-size: 9px; color: #555555;">
+        {{ "I declare that the information given in this commercial invoice is true and correct."|t }}
+    </p>
+{% endblock %}

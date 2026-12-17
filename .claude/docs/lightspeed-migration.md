@@ -13,7 +13,8 @@
 - Merged with the boilerplate repo `frederikvdbe/craft-wauw` (2026-11-07): Vite, SCSS, templates, `modules/site`, sections home / pages / header / footer, SEO plugin `core-seo-geo`. Our sites, store, order statuses and user / address layouts kept
 - Module `modules/docs`: client manual (Dutch) in **Utilities → Handleiding**; 1 Markdown file per page in `content/`, menu in `DocsUtility::NAV`. Update it when a feature changes for the client
 - Module `modules/ecom`: Commerce CP changes (subscriptions + donations hidden: nav items, billing detail URL setting)
-- CP: `/launchpad`; volume Uploads = `web/uploads/files` (apart from `brands/`, `products/`)
+- **Utilities → Playground** (`modules/wauw/utilities/PlaygroundUtility.php`): pick a real order, preview one of its PDF documents rendered inline (via Commerce's own `getPdfUrl(..., inline: true)`), no download/throwaway script needed. The place to check anything render-related against real data going forward (e.g. the lifecycle emails Epic I10 will add) - extend this rather than writing a one-off debugging script each time
+- CP: `/cms` (`.env` `CRAFT_CP_TRIGGER`); volume Uploads = `web/uploads/files` (apart from `brands/`, `products/`)
 - Pending users are never purged (`purgePendingUsersDuration` removed: imported customers are pending)
 - Deploy: GitHub Actions `.github/workflows/deploy-staging.yml` (push `staging` → build, rsync to Combell, `craft up`). Production later, at go-live
   - GitHub environment `Staging`: secret `DEPLOY_KEY` (own ed25519 key, **no passphrase**), vars `SSH_TARGET` (`wauwbe@ssh041.webhosting.be`), `DEPLOY_PATH`

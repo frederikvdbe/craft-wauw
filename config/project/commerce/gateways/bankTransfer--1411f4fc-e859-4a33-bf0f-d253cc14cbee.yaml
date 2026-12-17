@@ -11,6 +11,7 @@ orderCondition:
     -
       class: craft\commerce\elements\conditions\orders\CustomerConditionRule
       operator: in
+      requireSignedIn: false
       uid: 52638e96-68be-4c0b-bcf0-78a53278f4aa
       values:
         - '1927'

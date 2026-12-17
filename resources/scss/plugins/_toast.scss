@@ -8,17 +8,16 @@
 .tk-toast {
 	gap: var(--space-10) !important;
 	padding: var(--space-10) var(--space-15) !important;
-	border-color: var(--clr-green-700) !important;
+	border: none !important;
 	border-radius: var(--border-radius-4) !important;
-	background-color: color-mix(in srgb, var(--clr-green-700) 10%, var(--clr-white)) !important;
-	color: var(--clr-green-700) !important;
+	background-color: var(--clr-green-700) !important;
+	color: var(--clr-white) !important;
 
 	@include typo-body-md;
 
 	&[data-kind="error"] {
-		border-color: var(--clr-red-500) !important;
-		background-color: color-mix(in srgb, var(--clr-red-500) 10%, var(--clr-white)) !important;
-		color: var(--clr-red-500) !important;
+		background-color: var(--clr-red-700) !important;
+		color: var(--clr-white) !important;
 	}
 }
 

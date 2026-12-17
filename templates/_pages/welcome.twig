@@ -25,12 +25,10 @@
         {% include "_components/richText" with { text: memberZone.welcomeIntroField } only %}
 
         <div class="b-auth-button-container">
-            {% include "_components/button" with { button: {
-                urlField: {
-                    url: siteUrl(),
-                    label: "Continue shopping"|t,
-                }
-            }} only %}
+            {% include "_components/clickable" with {
+                url: siteUrl(),
+                label: "Continue shopping"|t,
+            } only %}
         </div>
     </div>
 {% endblock %}

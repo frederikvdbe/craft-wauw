@@ -1,6 +1,6 @@
 columnSuffix: null
 handle: detailImagesField
-instructions: "Voeg de detailfoto's van het designobject toe."
+instructions: "Voeg de detailfoto's van het designobject toe. De eerste wordt weergegeven naast het prijs/info blokje."
 name: "Detailfoto's"
 searchable: false
 settings:

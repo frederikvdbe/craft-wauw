@@ -38,8 +38,8 @@ tabs:
         elementEditCondition: null
         fieldUid: 83c8e18f-fe7a-4327-b157-3dca15735bac # Shipment status
         handle: null
-        instructions: 'Geeft de huidige logistieke status van de bestelling weer.'
-        label: Verzendstatus
+        instructions: null
+        label: null
         oldFieldUid: null
         required: false
         tip: 'Actualiseer de verzendstatus tijdens de voorbereiding, verzending en levering.'
@@ -55,8 +55,8 @@ tabs:
         elementEditCondition: null
         fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
         handle: paymentMethodField
-        instructions: 'Geeft de gebruikte betaalmethode van deze bestelling weer.'
-        label: Betaalmethode
+        instructions: null
+        label: 'Payment method'
         oldFieldUid: null
         required: false
         tip: 'Wordt bij voorkeur automatisch ingevuld vanuit de betalingsgegevens.'
@@ -72,8 +72,8 @@ tabs:
         elementEditCondition: null
         fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
         handle: discountCodeField
-        instructions: 'Geeft de geregistreerde kortingscode van deze bestelling weer.'
-        label: Kortingscode
+        instructions: null
+        label: 'Discount code'
         oldFieldUid: null
         required: false
         tip: 'Gebruik voor nieuwe bestellingen het ingebouwde kortingscodesysteem van Craft.'
@@ -89,8 +89,8 @@ tabs:
         elementEditCondition: null
         fieldUid: d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
         handle: customerCommentField
-        instructions: 'Bevat de opmerkingen en specifieke wensen die de klant bij zijn bestelling heeft opgegeven.'
-        label: 'Opmerkingen klant'
+        instructions: null
+        label: 'Customer comment'
         oldFieldUid: null
         required: false
         tip: 'Controleer deze opmerkingen voordat het transport wordt georganiseerd.'
@@ -106,8 +106,8 @@ tabs:
         elementEditCondition: null
         fieldUid: d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
         handle: memoField
-        instructions: 'Interne opmerkingen en afspraken betreffende deze bestelling, uitsluitend bestemd voor medewerkers van WAUW.'
-        label: 'Interne notities'
+        instructions: null
+        label: Memo
         oldFieldUid: null
         required: false
         tip: 'Gebruik dit veld voor commerciële afspraken, klantencontacten en bijzondere aandachtspunten.'
@@ -115,6 +115,57 @@ tabs:
         uid: 04276835-6c63-4e62-8caa-7bd1344976f3
         userCondition: null
         warning: 'Uitsluitend voor intern gebruik. Niet communiceren naar de klant.'
+        width: 100
+      -
+        dateAdded: null
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: b1b9c701-0058-4510-beff-15b249bae8a6 # Tax ID status
+        handle: null
+        instructions: null
+        label: null
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: b398c73b-ba63-419e-9185-c6e47edd4227
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: null
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
+        handle: trackingNumberField
+        instructions: null
+        label: 'Tracking number'
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 942bccdd-b9ab-4654-a623-1f0fb1fbacb0
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: null
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: f45ac18d-2903-4e31-8db0-5d1658a1c101 # External URL
+        handle: trackingUrlField
+        instructions: null
+        label: 'Tracking URL'
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 2b611707-c07a-4240-854c-3f5a7f8bd584
+        userCondition: null
+        warning: null
         width: 100
     name: Content
     uid: 1dd28a9d-8866-469d-9971-b31c58a2b42c
@@ -186,8 +237,8 @@ tabs:
         elementEditCondition: null
         fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
         handle: invoiceNumbersField
-        instructions: 'Bevat de officiële factuurnummers die gekoppeld zijn aan deze bestelling.'
-        label: Factuurnummer(s)
+        instructions: null
+        label: 'Invoice numbers'
         oldFieldUid: null
         required: false
         tip: 'Wordt bij voorkeur automatisch ingevuld vanuit het facturatiesysteem.'
@@ -237,8 +288,8 @@ tabs:
         elementEditCondition: null
         fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
         handle: creditNotesField
-        instructions: 'Bevat de officiële creditnotanummers die gekoppeld zijn aan deze bestelling.'
-        label: "Creditnota('s)"
+        instructions: null
+        label: 'Credit notes'
         oldFieldUid: null
         required: false
         tip: 'Wordt bij voorkeur automatisch ingevuld vanuit het facturatiesysteem.'

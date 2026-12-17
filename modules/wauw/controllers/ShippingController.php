@@ -42,16 +42,23 @@ class ShippingController extends Controller {
         $zones = CommercePlugin::getInstance()->getShippingZones()->getAllShippingZones($store->id);
         $categories = CommercePlugin::getInstance()->getShippingCategories()->getAllShippingCategories($store->id);
 
+        $this->syncRulesForMethod($method->id, $zones, $store->id);
+
         $rates = [];
         $ruleUrls = [];
+        $ruleEnabled = [];
         foreach ($zones as $zone) {
             $rule = $this->findRuleForZone($method->id, $zone->id);
             $ruleUrls[$zone->id] = $rule
                 ? $store->getStoreSettingsUrl("shippingmethods/{$method->id}/shippingrules/{$rule->id}")
                 : $method->getCpEditUrl();
+            $ruleEnabled[$zone->id] = $rule?->enabled ?? false;
 
             foreach ($categories as $category) {
-                $rates[$zone->id][$category->id] = $rule?->getShippingRuleCategories()[$category->id]->perItemRate ?? null;
+                $ruleCategory = $rule?->getShippingRuleCategories()[$category->id] ?? null;
+                $rates[$zone->id][$category->id] = $ruleCategory && $ruleCategory->condition !== ShippingRuleCategoryRecord::CONDITION_DISALLOW
+                    ? $ruleCategory->perItemRate
+                    : null;
             }
         }
 
@@ -65,6 +72,7 @@ class ShippingController extends Controller {
             'categories' => $categories,
             'rates' => $rates,
             'ruleUrls' => $ruleUrls,
+            'ruleEnabled' => $ruleEnabled,
             'currency' => $currency,
             'decimals' => CommercePlugin::getInstance()->getCurrencies()->getSubunitFor($currency),
         ]);
@@ -75,19 +83,33 @@ class ShippingController extends Controller {
 
         $store = CommercePlugin::getInstance()->getStores()->getPrimaryStore();
         $methodId = (int)$this->request->getRequiredBodyParam('methodId');
+        $zones = CommercePlugin::getInstance()->getShippingZones()->getAllShippingZones($store->id);
         $categories = CommercePlugin::getInstance()->getShippingCategories()->getAllShippingCategories($store->id);
         $submitted = $this->request->getBodyParam('rates', []);
 
+        $this->syncRulesForMethod($methodId, $zones, $store->id);
+
         foreach ($submitted as $zoneId => $categoryRates) {
-            $rule = $this->findRuleForZone($methodId, (int)$zoneId) ?? $this->createRule($methodId, (int)$zoneId, $store->id);
+            $rule = $this->findRuleForZone($methodId, (int)$zoneId);
+
+            if (!$rule) {
+                return $this->asFailure(Craft::t('app', 'Couldn’t save shipping prices.'));
+            }
 
             $ruleCategories = [];
             foreach ($categories as $category) {
-                $ruleCategories[$category->id] = new ShippingRuleCategory([
-                    'shippingCategoryId' => $category->id,
-                    'condition' => ShippingRuleCategoryRecord::CONDITION_ALLOW,
-                    'perItemRate' => $this->parseMoney($categoryRates[$category->id] ?? null, $store->getCurrency()),
-                ]);
+                $input = $categoryRates[$category->id] ?? null;
+
+                $ruleCategories[$category->id] = $this->isEmptyMoneyInput($input)
+                    ? new ShippingRuleCategory([
+                        'shippingCategoryId' => $category->id,
+                        'condition' => ShippingRuleCategoryRecord::CONDITION_DISALLOW,
+                    ])
+                    : new ShippingRuleCategory([
+                        'shippingCategoryId' => $category->id,
+                        'condition' => ShippingRuleCategoryRecord::CONDITION_ALLOW,
+                        'perItemRate' => $this->parseMoney($input, $store->getCurrency()),
+                    ]);
             }
             $rule->setShippingRuleCategories($ruleCategories);
 
@@ -99,20 +121,30 @@ class ShippingController extends Controller {
         return $this->asSuccess(Craft::t('app', 'Shipping prices saved.'));
     }
 
-    private function parseMoney(mixed $input, string $currency): float {
-        if (!is_array($input) || trim($input['value'] ?? '') === '') return 0.0;
+    private function isEmptyMoneyInput(mixed $input): bool {
+        return !is_array($input) || trim($input['value'] ?? '') === '';
+    }
 
+    private function parseMoney(array $input, string $currency): float {
         $money = MoneyHelper::toMoney($input + ['currency' => $currency]);
 
         return $money ? (float)MoneyHelper::toDecimal($money) : 0.0;
+    }
+
+    private function syncRulesForMethod(int $methodId, iterable $zones, int $storeId): void {
+        foreach ($zones as $zone) {
+            if ($this->findRuleForZone($methodId, $zone->id)) continue;
+
+            CommercePlugin::getInstance()->getShippingRules()->saveShippingRule($this->createRule($methodId, $zone->id, $storeId));
+        }
     }
 
     private function findRuleForZone(int $methodId, int $zoneId): ?ShippingRule {
         foreach (CommercePlugin::getInstance()->getShippingRules()->getAllShippingRulesByShippingMethodId($methodId) as $rule) {
             foreach ($rule->getOrderCondition()->getConditionRules() as $conditionRule) {
                 if (
-                    $conditionRule instanceof ShippingAddressZoneConditionRule && 
-                    \in_array($zoneId, $conditionRule->getValues(), true)
+                    $conditionRule instanceof ShippingAddressZoneConditionRule &&
+                    \in_array($zoneId, array_map('intval', $conditionRule->getValues()), true)
                 ) {
                     return $rule;
                 }

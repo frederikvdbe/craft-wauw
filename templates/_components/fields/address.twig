@@ -93,6 +93,15 @@
         </div>
     </div>
 
+    <div x-show="form[{{ (idPrefix ~ '-customerType')|json_encode }}] === 'company'" x-cloak>
+        {% include "_components/fields/text" with {
+            id: "#{idPrefix}-organizationTaxId",
+            name: "#{namePrefix}[organizationTaxId]",
+            label: "VAT number"|t,
+            placeholder: "BE0123456789",
+        } only %}
+    </div>
+
     <div class="c-field-address-row c-field-address-row--equal">
         <div class="c-field-address-row-primary">
             {% embed "_components/fields/field" with {

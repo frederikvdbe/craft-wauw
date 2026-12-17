@@ -1,0 +1,34 @@
+{# Twig's |default() filter treats boolean false as "empty" and would silently override an explicit false back to true - so this needs an explicit "is defined" check instead. #}
+{% set showBilling = showBilling is defined ? showBilling : true %}
+{% set showShipping = showShipping is defined ? showShipping : true %}
+{% set billing = order.billingAddress %}
+{% set shipping = order.shippingAddress %}
+{% set displayShipping = showShipping and shipping and (not showBilling or not billing or shipping.id != billing.id) %}
+
+<table class="parties">
+    <tr>
+        <td>
+            {% if showBilling and billing %}
+                <p class="eyebrow">{{ "Billing address"|t }}</p>
+                <p>{{ billing.fullName }}</p>
+                {% if billing.organization %}<p>{{ billing.organization }}</p>{% endif %}
+                <p>{{ billing.addressLine1 }}</p>
+                {% if billing.addressLine2 %}<p>{{ billing.addressLine2 }}</p>{% endif %}
+                <p>{{ billing.postalCode }} {{ billing.locality }}</p>
+                <p>{{ billing.country.name }}</p>
+                {% if billing.organizationTaxId %}<p>{{ "VAT number"|t }}: {{ billing.organizationTaxId }}</p>{% endif %}
+            {% endif %}
+        </td>
+        <td>
+            {% if displayShipping %}
+                <p class="eyebrow">{{ "Shipping address"|t }}</p>
+                <p>{{ shipping.fullName }}</p>
+                {% if shipping.organization %}<p>{{ shipping.organization }}</p>{% endif %}
+                <p>{{ shipping.addressLine1 }}</p>
+                {% if shipping.addressLine2 %}<p>{{ shipping.addressLine2 }}</p>{% endif %}
+                <p>{{ shipping.postalCode }} {{ shipping.locality }}</p>
+                <p>{{ shipping.country.name }}</p>
+            {% endif %}
+        </td>
+    </tr>
+</table>

@@ -2,11 +2,11 @@ defaultPlacement: end
 enableVersioning: true
 entryTypes:
   -
-    uid: 9b1b47e9-9107-4b83-8227-b3cd889bedcf # Contact info
-handle: contactInfo
+    uid: 9cc81f16-8feb-41fa-8c17-361677d00985 # Designer
+handle: designers
 maxAuthors: 1
 minAuthors: 1
-name: 'Contact info'
+name: Designers
 previewTargets:
   -
     label: 'Primary entry page'
@@ -29,4 +29,7 @@ siteSettings:
     hasUrls: false
     template: null
     uriFormat: null
-type: single
+structure:
+  maxLevels: 1
+  uid: b7315f2d-7cc4-42ca-96ec-58c8bee0e9f1
+type: structure

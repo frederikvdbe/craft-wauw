@@ -1,6 +1,6 @@
 description: 'Officiële creditnota voor volledige of gedeeltelijke creditering van een verkoopfactuur.'
-enabled: false
-fileNameFormat: ''
+enabled: true
+fileNameFormat: 'CreditNote-{reference}'
 handle: creditNote
 isDefault: false
 language: orderLanguage
@@ -8,6 +8,6 @@ linkExpiry: 86400
 name: 'Credit Note'
 paperOrientation: portrait
 paperSize: a4
-sortOrder: 9999
+sortOrder: 2
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary
-templatePath: pdf/credit-note.twig
+templatePath: _pdfs/credit-note.twig

@@ -33,8 +33,20 @@
 		border-block: 1px solid var(--clr-grey-300);
 		padding-block: var(--space-10);
 
-		.c-button {
+		.c-clickable {
 			width: 100%;
+		}
+	}
+
+	&-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-10);
+		border-block: 1px solid var(--clr-grey-300);
+		padding-block: var(--space-10);
+
+		.c-clickable {
+			flex: 1 1 0;
 		}
 	}
 
@@ -84,7 +96,7 @@
 		flex-wrap: wrap;
 		gap: var(--space-10);
 
-		.c-button {
+		.c-clickable {
 			flex: 1 1 0;
 		}
 	}

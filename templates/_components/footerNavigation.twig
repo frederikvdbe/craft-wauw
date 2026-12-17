@@ -6,12 +6,18 @@
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
-<nav class="c-footer-navigation">
-    <ul class="c-footer-navigation-links">
-        {% for link in footerNavigation %}
-            <li class="c-footer-navigation-link">
-                {% include "_components/navigationLink" with { link } only %}
-            </li>
-        {% endfor %}
-    </ul>
-</nav>
+<div class="c-footer-navigation">
+    {% for list in footerNavigation %}
+        <nav class="c-footer-navigation-list">
+            <h3 class="c-footer-navigation-list-title">{{ list.title }}</h3>
+
+            <ul class="c-footer-navigation-links">
+                {% for link in list.navigationLinksField.all() %}
+                    <li class="c-footer-navigation-link">
+                        {% include "_components/navigationLink" with { link } only %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    {% endfor %}
+</div>

@@ -1,0 +1,43 @@
+@use "../base/typography" as *;
+
+.b-product-price {
+	margin-top: 50px;
+	padding-block: var(--space-10);
+	border-block: 1px solid var(--clr-grey-300);
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-10);
+
+	@include typo-h6;
+
+	&-sale {
+		display: flex;
+		align-items: center;
+		gap: var(--space-20);
+	}
+
+	&-label {
+		@include typo-body-xs;
+		text-transform: none;
+	}
+
+	&-sale &-current {
+		color: var(--clr-green-700);
+	}
+
+	&-locked {
+		justify-content: flex-start;
+
+		.c-clickable {
+			width: 100%;
+			opacity: 1;
+			cursor: default;
+		}
+	}
+
+	& + .b-product-actions {
+		margin-top: 30px;
+	}
+}

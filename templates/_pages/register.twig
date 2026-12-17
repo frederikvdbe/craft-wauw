@@ -1,7 +1,7 @@
 {# ======================= #}
 {# PROPERTIES              #}
 {# ======================= #}
-{% set successMessage = "Thank you for registering! Check your email to set your password."|t %}
+{% set successMessage = "Thank you for registering! Check your email to confirm your account."|t %}
 {% set authImage = memberZone.registerImageField.one %}
 
 {% set countryOptions = [] %}
@@ -70,8 +70,12 @@
                     </div>
                 </div>
 
+                {# `users/save-user` reads the password for public registration from a
+                   `password` body param, not `newPassword` -- override `name` to match
+                   while keeping `id` for the Alpine model + label association below. #}
                 {% include "_components/fields/text" with {
                     id: "newPassword",
+                    name: "password",
                     namePrefix: "",
                     label: "Password"|t,
                     type: "password",
@@ -90,7 +94,7 @@
                 } only %}
 
                 <div class="b-auth-button-container">
-                    {% include "_components/button" with {
+                    {% include "_components/clickable" with {
                         label: "Create account"|t,
                         attributes: {
                             type: "submit",
@@ -112,14 +116,14 @@
             {% include "_components/title" with { title: "Or signup with"|t, tag: "h5" } only %}
 
             <div class="b-auth-social-buttons">
-                {% include "_components/button" with {
+                {% include "_components/clickable" with {
                     label: "Sign-in with google"|t,
                     iconBefore: "google",
                     class: "tertiary",
                     attributes: { type: "button" },
                 } only %}
 
-                {% include "_components/button" with {
+                {% include "_components/clickable" with {
                     label: "Sign-in with apple"|t,
                     iconBefore: "apple",
                     class: "tertiary",

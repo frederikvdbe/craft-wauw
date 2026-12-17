@@ -1,0 +1,14 @@
+{# Epic I10/I4: scaffolded ahead of Epic I4 (credit notes), which is on hold pending
+   client answers - not attached to any trigger yet (see EmailsSetupController's class
+   docblock). Mirrors order-confirmed.twig's shape; `pdfId` already points at the
+   `creditNote` Pdf config so the PDF attaches automatically once I4 assigns a real
+   credit-note number and this email gets wired to fire. #}
+{% set title = "Credit note"|t %}
+{% extends "_emails/layout.twig" %}
+
+{% block content %}
+    <h2 style="{{ heading2Style }}">{{ "Credit Note"|t }}</h2>
+    <p style="{{ textStyle }}">{{ "A credit note for your order is attached to this email."|t }}</p>
+
+    {% include "_emails/orders/_summary.twig" %}
+{% endblock %}

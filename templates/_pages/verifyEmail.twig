@@ -24,7 +24,7 @@
             {{ hiddenInput("uid", id) }}
 
             <noscript>
-                {% include "_components/button" with {
+                {% include "_components/clickable" with {
                     label: "Bevestig e-mailadres"|t,
                     attributes: { type: "submit" },
                 } only %}

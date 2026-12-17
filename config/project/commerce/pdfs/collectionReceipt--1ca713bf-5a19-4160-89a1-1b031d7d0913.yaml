@@ -1,0 +1,13 @@
+description: null
+enabled: true
+fileNameFormat: 'CollectionReceipt-{reference}'
+handle: collectionReceipt
+isDefault: false
+language: orderLanguage
+linkExpiry: 86400
+name: 'Collection Receipt'
+paperOrientation: portrait
+paperSize: a4
+sortOrder: 6
+store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary
+templatePath: _pdfs/collection-receipt.twig

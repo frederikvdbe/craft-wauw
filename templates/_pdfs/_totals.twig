@@ -1,0 +1,27 @@
+{% set discount = order.getTotalDiscount() %}
+
+<table class="totals">
+    <tr>
+        <td>{{ "Subtotal"|t }}</td>
+        <td class="num">{{ order.getItemSubtotal()|commerceCurrency }}</td>
+    </tr>
+    {% if discount != 0 %}
+        <tr>
+            <td>{{ "Discount"|t }}</td>
+            <td class="num">{{ discount|commerceCurrency }}</td>
+        </tr>
+    {% endif %}
+    <tr>
+        <td>{{ "Shipping"|t }}</td>
+        <td class="num">{{ order.getTotalShippingCost()|commerceCurrency }}</td>
+    </tr>
+    <tr>
+        <td>{{ "VAT"|t }}</td>
+        <td class="num">{{ order.getTotalTax()|commerceCurrency }}</td>
+    </tr>
+    <tr class="grand-total">
+        <td>{{ "Grand total"|t }}</td>
+        <td class="num">{{ order.getTotal()|commerceCurrency }}</td>
+    </tr>
+</table>
+<div style="clear: both;"></div>
