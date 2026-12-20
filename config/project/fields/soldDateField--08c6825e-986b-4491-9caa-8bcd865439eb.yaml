@@ -1,0 +1,17 @@
+columnSuffix: null
+handle: soldDateField
+instructions: 'Datum waarop het object definitief verkocht werd.'
+name: Verkoopdatum
+searchable: false
+settings:
+  max: null
+  min: null
+  minuteIncrement: 30
+  showDate: true
+  showTime: false
+  showTimeZone: false
+tip: 'Wordt later automatisch ingevuld zodra het object definitief verkocht is.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Date
+warning: null

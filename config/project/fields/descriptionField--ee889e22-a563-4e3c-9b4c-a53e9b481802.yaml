@@ -1,0 +1,151 @@
+columnSuffix: null
+handle: descriptionField
+instructions: 'Uitgebreide productomschrijving, onderverdeeld in vier onderdelen.'
+name: 'Product description'
+searchable: true
+settings:
+  fieldLayouts:
+    __assoc__:
+      -
+        - 746ffae6-16c5-4c72-8c86-4ae3ec97ea51
+        -
+          __assoc__:
+            0:
+              - tabs
+              -
+                -
+                  __assoc__:
+                    0:
+                      - name
+                      - Content
+                    1:
+                      - uid
+                      - e625c5a6-7532-4667-ba26-41249614cf9f
+                    4:
+                      - elements
+                      -
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            1:
+                              - handle
+                              - aboutItemField
+                            2:
+                              - oldFieldUid
+                              - d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
+                            3:
+                              - label
+                              - 'About the item'
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 50
+                            9:
+                              - dateAdded
+                              - '2026-12-17T17:55:29+00:00'
+                            10:
+                              - uid
+                              - e25fdf2f-60c1-4c1f-a51a-eb34b8578624
+                            13:
+                              - fieldUid
+                              - d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            1:
+                              - handle
+                              - designHistoryField
+                            2:
+                              - oldFieldUid
+                              - d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
+                            3:
+                              - label
+                              - 'Design & history'
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 50
+                            9:
+                              - dateAdded
+                              - '2026-12-17T17:55:29+00:00'
+                            10:
+                              - uid
+                              - e22f82fe-524b-46cf-9faf-5b288fee3d69
+                            13:
+                              - fieldUid
+                              - d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            1:
+                              - handle
+                              - designerMakerField
+                            2:
+                              - oldFieldUid
+                              - d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
+                            3:
+                              - label
+                              - 'Designer & maker'
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 50
+                            9:
+                              - dateAdded
+                              - '2026-12-17T17:55:29+00:00'
+                            10:
+                              - uid
+                              - 92891d85-8ff6-4279-8b10-87bf4685980e
+                            13:
+                              - fieldUid
+                              - d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            1:
+                              - handle
+                              - conditionPatinaField
+                            2:
+                              - oldFieldUid
+                              - d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
+                            3:
+                              - label
+                              - 'Condition & patina'
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 50
+                            9:
+                              - dateAdded
+                              - '2026-12-17T17:55:29+00:00'
+                            10:
+                              - uid
+                              - 65f97c6d-624a-48f9-8036-ab473c2fb1f6
+                            13:
+                              - fieldUid
+                              - d0499f4d-e39e-4fab-80c5-595fadbfcf91 # Multiline text
+            4:
+              - cardThumbAlignment
+              - end
+  viewMode: pane
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\ContentBlock
+warning: null

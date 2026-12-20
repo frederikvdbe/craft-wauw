@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: internalNotesField
+instructions: 'Interne informatie over het object die niet op de website wordt weergegeven.'
+name: 'Interne opmerkingen'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: null
+  code: false
+  initialRows: 4
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: 'Uitsluitend voor intern gebruik.'

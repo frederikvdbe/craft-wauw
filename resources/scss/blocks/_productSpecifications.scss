@@ -2,8 +2,6 @@
 @use "../base/typography" as *;
 
 .b-product-specifications {
-	margin-bottom: var(--space-30);
-
 	&-content {
 		display: grid;
 		padding: var(--space-20);
@@ -14,43 +12,50 @@
 
 		@include styles-above(desktopS) {
 			padding: var(--space-80);
-			grid-template-columns: 2fr 1fr;
+			grid-template-columns: 1fr 1fr;
+			gap: 0;
 		}
 	}
 
 	&-right {
 		display: flex;
 		flex-direction: column;
+
+		@include styles-above(desktopS) {
+			border-left: 1px solid var(--clr-grey-300);
+			padding-inline: var(--space-96);
+		}
 	}
 
 	&-dimensions-title {
 		margin-top: calc((var(--fs-24) * 1.2) + var(--space-20));
 
-		@include typo-body-sm;
+		@include typo-body-md;
 		font-weight: var(--fw-700);
 	}
 
 	&-left {
 		@include styles-above(desktopS) {
-			border-right: 1px solid var(--clr-grey-300);
-			padding-right: var(--space-80);
+			padding-inline: var(--space-96);
 		}
 
 		.c-title {
 			@include typo-h6;
 		}
 
+		h3.c-title {
+			font-size: var(--fs-16);
+			font-weight: var(--fw-700);
+			text-transform: capitalize;
+			margin-top: var(--space-20);
+		}
+
 		.c-rich-text {
-			margin-top: 20px;
+			margin-top: 5px;
 		}
 
 		.b-product-actions {
 			margin-top: 50px;
-		}
-
-		@include styles-below(tablet) {
-			border-right: 0;
-			padding-right: 0;
 		}
 	}
 
@@ -80,19 +85,24 @@
 
 		dt,
 		dd {
-			margin: 0;
 			@include typo-body-sm;
-			font-size: var(--fs-16);
 		}
 	}
 
-	&-materials {
-		margin-top: var(--space-20);
+	&-spec {
+		margin-top: var(--space-30);
 
-		@include typo-body-sm;
-
-		&-label {
+		&-title {
+			@include typo-body-md;
 			font-weight: var(--fw-700);
+		}
+
+		&-value {
+			margin-top: var(--space-20);
+			padding-bottom: var(--space-15);
+			border-bottom: 1px solid var(--clr-grey-300);
+
+			@include typo-body-sm;
 		}
 	}
 
@@ -113,7 +123,7 @@
 
 		.c-text {
 			@include typo-body-md;
-			font-weight: var(--fw-700);
+			text-decoration: underline;
 		}
 	}
 }

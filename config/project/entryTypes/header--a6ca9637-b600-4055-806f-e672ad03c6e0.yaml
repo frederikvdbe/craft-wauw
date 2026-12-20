@@ -1,3 +1,4 @@
+allowLineBreaksInTitles: false
 color: null
 description: null
 fieldLayouts:
@@ -11,10 +12,12 @@ fieldLayouts:
             dateAdded: '2025-09-19T12:57:49+00:00'
             editCondition: null
             elementCondition: null
+            elementEditCondition: null
             fieldUid: 841b576a-8964-4701-ac7a-8789c2ee20d1 # Primary navigation
             handle: null
             instructions: null
             label: null
+            oldFieldUid: null
             required: false
             tip: null
             type: craft\fieldlayoutelements\CustomField
@@ -25,6 +28,7 @@ fieldLayouts:
         name: Content
         uid: 6134f440-a402-4d5e-8d40-13d8bf89942a
         userCondition: null
+    thumbFieldKey: null
 handle: header
 hasTitleField: false
 icon: border-top
@@ -36,3 +40,4 @@ slugTranslationMethod: site
 titleFormat: null
 titleTranslationKeyFormat: null
 titleTranslationMethod: site
+uiLabelFormat: '{title}'

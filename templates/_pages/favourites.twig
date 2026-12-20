@@ -17,7 +17,7 @@
     {% if products|length %}
         <div class="b-favourites-grid">
             {% for product in products %}
-                {% set image = product.productImagesField.one() %}
+                {% set image = product.featuredImageField.one() %}
 
                 <a class="b-favourites-item" href="{{ product.url }}">
                     {% include "_components/image" with {
@@ -30,6 +30,12 @@
             {% endfor %}
         </div>
     {% else %}
-        <p>{{ "You haven't added any favourites yet."|t }}</p>
+        <div class="c-shipping-calculator-message">
+            <p>{{ "You haven't added any favourites yet. Discover our latest pieces and find something you'll love."|t }}</p>
+
+            <a class="c-shipping-calculator-message-link" href="{{ siteUrl() }}">
+                {{ "Browse our arrivals"|t }}
+            </a>
+        </div>
     {% endif %}
 {% endblock %}

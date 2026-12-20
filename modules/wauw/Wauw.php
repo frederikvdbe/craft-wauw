@@ -16,7 +16,9 @@ class Wauw extends Module {
 
         parent::init();
 
-        $this->controllerNamespace = 'modules\\wauw\\controllers';
+        $this->controllerNamespace = Craft::$app->getRequest()->getIsConsoleRequest()
+            ? 'modules\\wauw\\console\\controllers'
+            : 'modules\\wauw\\controllers';
 
         Event::on(View::class, View::EVENT_REGISTER_CP_TEMPLATE_ROOTS, function(RegisterTemplateRootsEvent $event) {
             $event->roots['wauw'] = __DIR__ . '/templates';

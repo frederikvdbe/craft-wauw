@@ -2,7 +2,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
-ScrollTrigger.normalizeScroll(true);
+ScrollTrigger.normalizeScroll({ allowNestedScroll: true });
 
 const IMAGE_SCALE_START = 1.15;
 const IMAGE_SCALE_END = 1.3;

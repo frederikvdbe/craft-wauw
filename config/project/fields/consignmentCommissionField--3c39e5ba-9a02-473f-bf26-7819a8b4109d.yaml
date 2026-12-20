@@ -1,0 +1,21 @@
+columnSuffix: null
+handle: consignmentCommissionField
+instructions: 'Afgesproken commissie voor WAUW, exclusief btw.'
+name: Consignatiecommissie
+searchable: false
+settings:
+  decimals: 2
+  defaultValue: 30
+  max: 100
+  min: 0
+  prefix: null
+  previewCurrency: null
+  previewFormat: decimal
+  size: null
+  step: 0.5
+  suffix: '% + btw'
+tip: 'Standaard 30% + btw, tenzij anders overeengekomen.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Number
+warning: 'Uitsluitend voor intern gebruik.'

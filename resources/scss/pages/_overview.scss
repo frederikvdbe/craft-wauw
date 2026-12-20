@@ -3,3 +3,99 @@
 
 .b-overview {
 }
+
+.b-overview-welcome {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+
+	.c-title,
+	.c-text {
+		@include typo-body-sm;
+	}
+
+	.c-title {
+		font-weight: var(--fw-700);
+	}
+}
+
+.b-overview-reservation {
+	display: flex;
+	align-items: center;
+	gap: var(--space-30);
+	margin-block-start: var(--space-30);
+	padding: var(--space-30);
+	background-color: color-mix(in srgb, var(--clr-red-500) 10%, var(--clr-white));
+	border-radius: var(--border-radius-4);
+
+	@include styles-below(mobileL) {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+.b-overview-reservation-product {
+	display: flex;
+	flex: 1 1 0;
+	align-items: center;
+	gap: var(--space-20);
+
+	@include styles-below(mobileL) {
+		flex: initial;
+	}
+}
+
+.b-overview-reservation-icon {
+	flex-shrink: 0;
+	width: 56px;
+	height: 56px;
+}
+
+.b-overview-reservation-product-info {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-5);
+}
+
+.b-overview-reservation-label {
+	@include typo-body-sm;
+	font-weight: var(--fw-700);
+	text-transform: uppercase;
+}
+
+.b-overview-reservation-title {
+	@include typo-body-sm;
+	text-transform: uppercase;
+}
+
+.b-overview-reservation-price {
+	@include typo-body-md;
+	font-weight: var(--fw-700);
+}
+
+.b-overview-reservation-divider {
+	align-self: stretch;
+	flex-shrink: 0;
+	width: 1px;
+	background-color: var(--clr-grey-500);
+
+	@include styles-below(mobileL) {
+		display: none;
+	}
+}
+
+.b-overview-reservation-status {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-10);
+
+	@include styles-below(mobileL) {
+		flex: initial;
+	}
+}
+
+.b-overview-reservation-text {
+	@include typo-body-sm;
+}

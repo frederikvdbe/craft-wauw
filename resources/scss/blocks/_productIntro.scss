@@ -2,16 +2,10 @@
 @use "../base/typography" as *;
 
 .b-product-intro {
-	margin-bottom: var(--space-10);
-
-	@include styles-above(tablet) {
-		margin-bottom: var(--space-30);
-	}
-
 	&-content {
 		display: grid;
 		grid-template-columns: 1fr;
-		gap: var(--space-10);
+		gap: var(--space-16);
 		align-items: center;
 
 		@include styles-above(tablet) {
@@ -53,15 +47,6 @@
 		.c-text {
 			@include typo-body-sm;
 		}
-
-		.c-text:nth-child(5) {
-			margin-top: 50px;
-			padding-block: var(--space-15);
-			border-block: 1px solid var(--clr-grey-300);
-			width: 100%;
-
-			@include typo-h6;
-		}
 	}
 
 	.c-image {
@@ -90,28 +75,27 @@
 		}
 	}
 
-	&-links {
-		margin-top: 50px;
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-10);
+}
 
-		.c-button {
-			min-width: min-content;
-		}
-	}
+.b-product-sold-cta {
+	margin-top: var(--space-50);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
 
-	&-sold {
-		margin-top: 50px;
-		padding-block: var(--space-15);
-		border-block: 1px solid var(--clr-grey-300);
-		width: 100%;
+	&-title,
+	&-text {
+		@include typo-body-xs;
 		text-transform: uppercase;
-
-		@include typo-h6;
 	}
 
-	.b-product-actions {
-		margin-top: 30px;
+	&-title {
+		font-weight: var(--fw-700);
+		color: var(--clr-blue-900);
+	}
+
+	.c-clickable {
+		margin-top: var(--space-15);
 	}
 }

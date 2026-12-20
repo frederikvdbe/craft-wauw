@@ -1,0 +1,202 @@
+{% set documentNumber = documentNumber|default(null) %}
+{% set documentDate = documentDate|default(now) %}
+{% set company = craft.app.globals.getSetByHandle('companyDetails') %}
+<!doctype html>
+<html lang="{{ craft.app.language }}">
+<head>
+    <meta charset="utf-8">
+    <title>{{ documentTitle }}</title>
+    <style>
+        @page {
+            margin: 40px 40px 56px;
+        }
+
+        body {
+            /* DejaVu Sans, not Helvetica/Arial: dompdf's base-14 fonts only support Latin-1, and French currency formatting uses a narrow no-break space (U+202F) as the thousands separator that those fonts can't render (shows as "?"). DejaVu Sans is the Unicode-safe font dompdf bundles for exactly this. */
+            font-family: 'DejaVu Sans', sans-serif;
+            font-size: 10px;
+            color: #101434;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        .doc-header {
+            overflow: hidden;
+            border-bottom: 2px solid #101434;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+
+        .doc-header .logo {
+            float: left;
+            max-width: 160px;
+            max-height: 40px;
+        }
+
+        .doc-header .doc-meta {
+            float: right;
+            text-align: right;
+        }
+
+        .doc-header .doc-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 0 0 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .doc-header .doc-meta p {
+            margin: 0;
+            color: #555555;
+        }
+
+        .parties {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .parties td {
+            width: 50%;
+            vertical-align: top;
+            padding-right: 16px;
+        }
+
+        .parties .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-size: 8px;
+            color: #888888;
+            margin: 0 0 4px;
+        }
+
+        .parties p {
+            margin: 0 0 2px;
+            line-height: 1.5;
+        }
+
+        table.lines {
+            width: 100%;
+            margin-bottom: 16px;
+        }
+
+        table.lines th {
+            text-align: left;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #888888;
+            padding: 6px 8px;
+            border-bottom: 1px solid #101434;
+        }
+
+        table.lines td {
+            padding: 8px;
+            border-bottom: 1px solid #e8e8e8;
+            vertical-align: top;
+        }
+
+        table.lines th.num,
+        table.lines td.num {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        table.totals {
+            width: 260px;
+            float: right;
+            margin-bottom: 20px;
+        }
+
+        table.totals td {
+            padding: 4px 8px;
+        }
+
+        table.totals td.num {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        table.totals tr.grand-total td {
+            border-top: 1px solid #101434;
+            font-weight: bold;
+            font-size: 12px;
+            padding-top: 8px;
+        }
+
+        .legal-notice {
+            clear: both;
+            margin: 16px 0;
+            padding: 10px 12px;
+            background-color: #f5f5f5;
+            font-size: 9px;
+            line-height: 1.5;
+            color: #555555;
+        }
+
+        .signature-block {
+            clear: both;
+            margin-top: 40px;
+        }
+
+        .signature-block table {
+            width: 100%;
+        }
+
+        .signature-block td {
+            width: 33%;
+            vertical-align: bottom;
+            padding-top: 40px;
+        }
+
+        .signature-block .line {
+            border-top: 1px solid #101434;
+            padding-top: 4px;
+            font-size: 8px;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .doc-footer {
+            clear: both;
+            margin-top: 32px;
+            padding-top: 10px;
+            border-top: 1px solid #e8e8e8;
+            font-size: 8px;
+            color: #888888;
+            line-height: 1.5;
+        }
+
+        {% block extraStyle %}{% endblock %}
+    </style>
+</head>
+<body>
+    <div class="doc-header">
+        {# dompdf can't fetch a remote HTTP(S) image unless pdfAllowRemoteImages is on - use a local file:// path instead, same trick as _pdfs/productSpecificationSheet.twig's imageSrc(). #}
+        <img class="logo" src="file://{{ alias('@webroot') }}/images/wauw-wordmark-slogan.png" alt="WAUW">
+        <div class="doc-meta">
+            <p class="doc-title">{{ documentTitle }}</p>
+            {% if documentNumber %}<p>{{ "Number"|t }}: {{ documentNumber }}</p>{% endif %}
+            <p>{{ "Date"|t }}: {{ documentDate|date('d/m/Y') }}</p>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+
+    {% block content %}{% endblock %}
+
+    {% if company %}
+        <div class="doc-footer">
+            {% if company.companyNameField %}{{ company.companyNameField }}{% endif %}
+            {% if company.companyAddressField %} &middot; {{ company.companyAddressField|nl2br }}{% endif %}
+            <br>
+            {% if company.companyVatNumberField %}{{ "VAT number"|t }}: {{ company.companyVatNumberField }}{% endif %}
+            {% if company.companyNumberField %} &middot; {{ "Company number"|t }}: {{ company.companyNumberField }}{% endif %}
+            {% if company.companyIbanField %} &middot; IBAN: {{ company.companyIbanField }}{% endif %}
+            {% if company.companyBicField %} &middot; BIC: {{ company.companyBicField }}{% endif %}
+        </div>
+    {% endif %}
+</body>
+</html>

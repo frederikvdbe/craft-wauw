@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="60" viewBox="0 0 50 60">
+    <g id="hourglass-svgrepo-com" transform="translate(-5)">
+        <circle id="Ellipse_45" data-name="Ellipse 45" cx="1" cy="1" r="1" transform="translate(29 25)" />
+        <circle id="Ellipse_46" data-name="Ellipse 46" cx="1" cy="1" r="1" transform="translate(32 23)" />
+        <circle id="Ellipse_47" data-name="Ellipse 47" cx="1" cy="1" r="1" transform="translate(26 23)" />
+        <circle id="Ellipse_48" data-name="Ellipse 48" cx="1" cy="1" r="1" transform="translate(23 21)" />
+        <circle id="Ellipse_49" data-name="Ellipse 49" cx="1" cy="1" r="1" transform="translate(35 21)" />
+        <circle id="Ellipse_50" data-name="Ellipse 50" cx="1" cy="1" r="1" transform="translate(38 19)" />
+        <circle id="Ellipse_51" data-name="Ellipse 51" cx="1" cy="1" r="1" transform="translate(20 19)" />
+        <circle id="Ellipse_52" data-name="Ellipse 52" cx="1" cy="1" r="1" transform="translate(29 21)" />
+        <circle id="Ellipse_53" data-name="Ellipse 53" cx="1" cy="1" r="1" transform="translate(29 33)" />
+        <circle id="Ellipse_54" data-name="Ellipse 54" cx="1" cy="1" r="1" transform="translate(29 36)" />
+        <circle id="Ellipse_55" data-name="Ellipse 55" cx="1" cy="1" r="1" transform="translate(29 39)" />
+        <circle id="Ellipse_56" data-name="Ellipse 56" cx="1" cy="1" r="1" transform="translate(29 42)" />
+        <circle id="Ellipse_57" data-name="Ellipse 57" cx="1" cy="1" r="1" transform="translate(29 45)" />
+        <circle id="Ellipse_58" data-name="Ellipse 58" cx="1" cy="1" r="1" transform="translate(29 48)" />
+        <path id="Path_9992" data-name="Path 9992"
+            d="M54,58H51V54H46V43.778a8.045,8.045,0,0,0-3.589-6.706L31.8,30l10.608-7.072A8.045,8.045,0,0,0,46,16.222V6h5V2h3a1,1,0,0,0,0-2H6A1,1,0,0,0,6,2H9V6h5V16.222a8.045,8.045,0,0,0,3.589,6.706L28.2,30,17.589,37.072A8.045,8.045,0,0,0,14,43.778V54H9v4H6a1,1,0,0,0,0,2H54a1,1,0,0,0,0-2ZM11,4V2H49V4H11Zm7.7,17.264A6.05,6.05,0,0,1,16,16.222V6H44V16.222a6.05,6.05,0,0,1-2.7,5.042L30,28.8ZM16,43.778a6.05,6.05,0,0,1,2.7-5.042L30,31.2l11.3,7.534A6.05,6.05,0,0,1,44,43.778V54H16ZM11,56H49v2H11Z" />
+    </g>
+</svg>

@@ -1,0 +1,51 @@
+altTranslationKeyFormat: null
+altTranslationMethod: none
+fieldLayouts:
+  60cfa09b-078f-42fb-8e9a-aaa32268e56e:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-12-05T17:32:37+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            requirable: false
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\assets\AssetTitleField
+            uid: 01ea4b74-ef10-48f4-97e4-7b1c265ecb7d
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: eca87f6d-79a7-4f3f-a94c-9818be28729e
+        userCondition: null
+    thumbFieldKey: null
+fs: consignmentDocuments
+handle: consignmentDocuments
+name: 'Consignment documents'
+propagationMethod: all
+sortOrder: 4
+subpath: ''
+titleTranslationKeyFormat: null
+titleTranslationMethod: none
+transformFs: ''
+transformSubpath: ''

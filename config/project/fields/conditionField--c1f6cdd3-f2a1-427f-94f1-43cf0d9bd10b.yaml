@@ -1,0 +1,115 @@
+columnSuffix: null
+handle: conditionField
+instructions: 'Selecteer de algemene conditie van het designobject.'
+name: Conditie
+searchable: true
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'Uitstekende staat'
+        -
+          - value
+          - uitstekendeStaat
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Zeer goede staat'
+        -
+          - value
+          - zeerGoedeStaat
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Goede staat'
+        -
+          - value
+          - goedeStaat
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Redelijke staat'
+        -
+          - value
+          - redelijkeStaat
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Gepatineerde staat'
+        -
+          - value
+          - gepatineerdeStaat
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - ''
+        -
+          - value
+          - ''
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+tip: 'Specifieke gebruikssporen, restauraties en bijzonderheden worden afzonderlijk vermeld bij Conditiedetails.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

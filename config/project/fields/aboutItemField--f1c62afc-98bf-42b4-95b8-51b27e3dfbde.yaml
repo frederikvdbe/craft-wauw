@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: aboutItemField
+instructions: 'Beschrijf het object, de vormgeving, materialen en bijzondere kenmerken.'
+name: 'Over het object'
+searchable: true
+settings:
+  byteLimit: null
+  charLimit: 600
+  code: false
+  initialRows: 4
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: 'Leg de nadruk op het unieke karakter van het object.'
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\PlainText
+warning: null

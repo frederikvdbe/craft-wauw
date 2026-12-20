@@ -4,7 +4,6 @@
 {% set src = video.url|default("") %}
 {% set aboveFold = aboveFold|default(false) %}
 {% set background = background|default(false) %}
-{% set aspectRatio = video.aspectRatio|default("16/9") %}
 
 {% set width = video.width|default("") %}
 {% set height = video.height|default("") %}
@@ -24,7 +23,9 @@
 
 {% else %}
 
-{% set posterImage = video.poster.one() %}
+{% set posterRelation = video.poster|default(null) %}
+{% set posterImage = posterRelation ? posterRelation.one() : null %}
+{% set preload = posterImage ? "metadata" : "auto" %}
 
 {% embed "_components/videoPlayer" %}
     {% block media %}
@@ -34,6 +35,7 @@
             height="{{ height }}"
             loading="{{ loading }}"
             fetchpriority="{{ fetchpriority }}"
+            preload="{{ preload }}"
         >
             <source src="{{ src }}" type="{{ video.mimeType|default('video/webm') }}">
         </video>

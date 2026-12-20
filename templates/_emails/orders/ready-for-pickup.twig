@@ -1,0 +1,9 @@
+{% set title = "Ready for pickup"|t %}
+{% extends "_emails/layout.twig" %}
+
+{% block content %}
+    <h2 style="{{ heading2Style }}">{{ "Your order is ready for pickup"|t }}</h2>
+    <p style="{{ textStyle }}">{{ "You can collect your order at the WAUW Gallery."|t }}</p>
+
+    {% include "_emails/orders/_summary.twig" %}
+{% endblock %}

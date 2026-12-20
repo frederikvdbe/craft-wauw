@@ -1,0 +1,129 @@
+@use "../base/breakpoints" as *;
+@use "../base/typography" as *;
+
+.c-clickable {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 40px;
+	min-width: 180px;
+	gap: var(--space-10);
+	padding-inline: var(--space-20);
+	background-color: var(--clr-yellow-500);
+	border-radius: var(--border-radius-2);
+	border: 1px solid transparent;
+
+	@include typo-body-xs;
+	text-transform: uppercase;
+
+	&:hover {
+		cursor: pointer;
+	}
+
+	&-loader {
+		display: none;
+	}
+
+	&.secondary {
+		background-color: var(--clr-blue-900);
+		font-weight: var(--fw-700);
+		color: var(--clr-white);
+	}
+
+	&.tertiary {
+		background-color: transparent;
+		border: 1px solid var(--clr-grey-300);
+	}
+
+	&.outline {
+		background-color: transparent;
+		border: 1px solid var(--clr-grey-300);
+		color: var(--clr-blue-900);
+		font-weight: var(--fw-700);
+	}
+
+	&.plain {
+		background-color: transparent;
+		border: none;
+	}
+
+	&.danger {
+		background: var(--clr-red-700);
+		color: var(--clr-white);
+	}
+
+	&.safe {
+		background-color: var(--clr-green-700);
+		color: var(--clr-white);
+	}
+
+	&.link {
+		min-height: auto;
+		min-width: auto;
+		gap: 0;
+		padding: 0;
+		background: none;
+		border: none;
+		color: var(--clr-blue-900);
+		text-decoration: underline;
+		text-transform: none;
+		opacity: 0.5;
+	}
+
+	&.is-loading {
+		cursor: default;
+		opacity: 0.4;
+
+		> *:not(.c-clickable-loader) {
+			visibility: hidden;
+		}
+
+		.c-clickable-loader {
+			display: block;
+			position: absolute;
+			inset: 0;
+			margin: auto;
+			width: 1rem;
+			height: 1rem;
+			border: 0.15rem solid currentColor;
+			border-left-color: transparent;
+			border-radius: 50%;
+			animation: c-clickable-spin 0.8s linear infinite;
+		}
+	}
+
+	&.small {
+		min-height: 32px;
+		min-width: 130px;
+	}
+
+	&.icon-only {
+		width: 40px;
+		height: 40px;
+		min-height: 40px;
+		min-width: 40px;
+		padding: 0;
+		gap: 0;
+
+		span {
+			display: none;
+		}
+
+		.c-icon {
+			width: 20px;
+			height: 20px;
+		}
+	}
+
+	&.is-favorite .c-icon {
+		fill: currentColor;
+		color: var(--clr-red-500);
+	}
+}
+
+@keyframes c-clickable-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

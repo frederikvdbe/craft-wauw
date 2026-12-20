@@ -7,7 +7,7 @@
 {% set product = craft.products.id(productId).one() %}
 {% set options = product ? shippingCostOptions(product, country, postalCode) : [] %}
 {% set hasLocation = country is not empty %}
-{% set contactEmail = craft.entries().section("contactInfo").one().emailField ?? "" %}
+{% set contactEmail = businessInfo.emailField ?? "" %}
 
 {# ======================= #}
 {# TEMPLATE                #}

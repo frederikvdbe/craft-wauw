@@ -1,0 +1,104 @@
+columnSuffix: null
+handle: contentField
+instructions: null
+name: Content
+searchable: false
+settings:
+  fieldLayouts:
+    __assoc__:
+      -
+        - 463c0f64-bf6d-4ce7-bcab-7bd393380a46
+        -
+          __assoc__:
+            0:
+              - tabs
+              -
+                -
+                  __assoc__:
+                    0:
+                      - name
+                      - Inhoud
+                    1:
+                      - uid
+                      - cbcad975-7099-443b-8ee6-0793c17166c2
+                    4:
+                      - elements
+                      -
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 100
+                            9:
+                              - dateAdded
+                              - '2026-12-14T22:55:31+00:00'
+                            10:
+                              - uid
+                              - d578e585-5ce6-4177-b82e-73cb8f90741a
+                            13:
+                              - fieldUid
+                              - e7f650f0-adf2-4ec9-95af-8db8542b1931 # Title
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            1:
+                              - handle
+                              - textField
+                            2:
+                              - oldFieldUid
+                              - d1ab0c28-7124-4171-99dd-27b8f9805017 # Rich Text
+                            3:
+                              - label
+                              - Text
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 100
+                            9:
+                              - dateAdded
+                              - '2026-12-14T22:55:31+00:00'
+                            10:
+                              - uid
+                              - 5fbae9c6-2c83-4be2-a3aa-fc58381791f3
+                            13:
+                              - fieldUid
+                              - d1ab0c28-7124-4171-99dd-27b8f9805017 # Rich Text
+                        -
+                          __assoc__:
+                            0:
+                              - type
+                              - craft\fieldlayoutelements\CustomField
+                            7:
+                              - required
+                              - false
+                            8:
+                              - width
+                              - 100
+                            9:
+                              - dateAdded
+                              - '2026-12-14T22:55:31+00:00'
+                            10:
+                              - uid
+                              - 68bcdc93-343d-4827-9a91-cfb36f11845f
+                            13:
+                              - fieldUid
+                              - 4873bc46-6c2c-4e5a-8e84-cb8e312f20ad # Buttons
+            4:
+              - cardThumbAlignment
+              - end
+  viewMode: inline
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\ContentBlock
+warning: null

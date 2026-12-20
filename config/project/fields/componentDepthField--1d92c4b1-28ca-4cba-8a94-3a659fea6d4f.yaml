@@ -1,0 +1,21 @@
+columnSuffix: null
+handle: componentDepthField
+instructions: 'Diepte van het afzonderlijke onderdeel in centimeters.'
+name: Diepte
+searchable: false
+settings:
+  decimals: 1
+  defaultValue: null
+  max: null
+  min: 0
+  prefix: null
+  previewCurrency: null
+  previewFormat: decimal
+  size: null
+  step: 0.1
+  suffix: cm
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Number
+warning: null

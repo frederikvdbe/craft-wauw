@@ -1,0 +1,16 @@
+{% extends "_components/modals/baseFullscreen" %}
+
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set video = video|default(null) %}
+{% set aspectRatio = aspectRatio|default(null) %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% block content %}
+    {% if video %}
+        {% include "_components/video" with { video: video, aspectRatio: aspectRatio } only %}
+    {% endif %}
+{% endblock %}

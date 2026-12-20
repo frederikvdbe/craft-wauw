@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: consignmentAddressField
+instructions: 'Volledig adres van de eigenaar.'
+name: 'Adres eigenaar'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: 300
+  code: false
+  initialRows: 3
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: 'Straat, huisnummer, postcode, gemeente en land.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

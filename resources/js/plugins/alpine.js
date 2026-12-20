@@ -23,6 +23,7 @@ Alpine.data("modal", components.modal);
 Alpine.data("favorite", components.favorite);
 Alpine.data("share", components.share);
 Alpine.data("addToCartButton", components.addToCartButton);
+Alpine.data("productsFilter", components.productsFilter);
 Alpine.data("removeFromCartButton", components.removeFromCartButton);
 Alpine.data("autocomplete", components.autocomplete);
 Alpine.data("checkboxGroup", components.checkboxGroup);
@@ -35,6 +36,8 @@ Alpine.data("tagList", components.tagList);
 Alpine.data("media", components.media);
 Alpine.data("shippingCalculator", components.shippingCalculator);
 Alpine.data("tooltip", components.tooltip);
+Alpine.data("featuredSlider", components.featuredSlider);
+Alpine.data("vipPreviewCountdown", components.vipPreviewCountdown);
 
 Alpine.store("cart", components.cart());
 

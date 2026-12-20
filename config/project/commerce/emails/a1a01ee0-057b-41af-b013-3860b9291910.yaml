@@ -1,0 +1,16 @@
+bcc: null
+cc: null
+enabled: true
+language: orderLanguage
+name: 'Delivery confirmation'
+pdf: null
+plainTextTemplatePath: null
+recipientType: customer
+renderSite: null
+replyTo: null
+senderAddress: null
+senderName: null
+store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary
+subject: "{{ 'Order {reference} has been delivered'|t('site', {reference: order.reference}) }}"
+templatePath: _emails/orders/delivery-confirmation.twig
+to: null

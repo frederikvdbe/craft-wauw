@@ -1,0 +1,42 @@
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set teaserImage = vipPreviewTeaserImage(product) %}
+{% set image = teaserImage ?? product.featuredImageField.one() %}
+{% set soldOut = not teaserImage and not product.defaultVariant.hasStock() %}
+{% set tag = teaserImage ? "div" : "a" %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+<{{ tag }}
+    {{ attr({
+        class: "c-product-card#{teaserImage ? ' is-teased' : ''}",
+        href: teaserImage ? null : product.url,
+    }) }}
+>
+    {% include "_components/image" with {
+        image,
+        targetWidths: [1600, 800],
+        sizes: "(min-width: 1024px) 33vw, 100vw",
+        aspectRatio: 3 / 2,
+    } only %}
+
+    {% if teaserImage %}
+        <div class="c-product-card-overlay">
+            <span class="c-product-card-label">{{ "In next VIP preview"|t }}</span>
+
+            {% include "_components/vipPreviewCountdown" with {
+                releaseDate: vipPreviewReleaseDate(product),
+            } only %}
+
+            {% include "_components/clickable" with {
+                label: "Join"|t,
+                button: { buttonVariantConfig: "secondary" },
+                class: "small",
+            } only %}
+        </div>
+    {% elseif soldOut %}
+        <span class="c-product-card-sold-badge">{{ "Sorry, just sold"|t }}</span>
+    {% endif %}
+</{{ tag }}>

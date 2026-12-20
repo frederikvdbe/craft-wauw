@@ -1,0 +1,141 @@
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{# `{% requireLogin %}` also runs in `_base/memberZoneLayout`, but only after this block -
+   a child template's own code (needed here to scope the order to `currentUser` before
+   the 404 check below) runs before `{% extends %}` hands off to the parent. #}
+{% requireLogin %}
+
+{% set order = craft.orders({ reference: reference, customerId: currentUser.id }).one() %}
+
+{% if not order %}
+    {% exit 404 %}
+{% endif %}
+
+{% set discount = order.getTotalDiscount() %}
+{% set qrCode = sepaQrCode(order, businessInfo) %}
+{% set bank = businessInfo.bankField.one() ?? null %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% extends "_base/memberZoneLayout" %}
+
+{% set pageClass = "member-zone-reservation" %}
+
+{% block memberContent %}
+    {% include "_components/title" with { title: "Request payment"|t, tag: "h2" } only %}
+
+    <p class="b-reservation-intro">{{ "Prefer to pay by bank transfer? No problem."|t }} {{ "We’ll provide our bank details so you can complete the payment securely."|t }}</p>
+
+    <div class="b-order-history">
+        <div class="b-order-history-order">
+            <div class="b-order-history-date-row">
+                <span>{{ "Order"|t }}</span>
+                <span>{{ order.reference }}</span>
+            </div>
+
+            {% for lineItem in order.lineItems %}
+                {% set product = lineItem.purchasable.owner ?? null %}
+                {% set image = product ? product.featuredImageField.one() : null %}
+
+                <div class="b-order-history-item">
+                    <div class="b-order-history-item-media">
+                        {% include "_components/image" with {
+                            image,
+                            targetWidths: [800, 400],
+                            sizes: "(min-width: 768px) 25vw, 50vw",
+                            aspectRatio: 3 / 2,
+                        } only %}
+                    </div>
+
+                    <span class="b-order-history-item-title">{{ lineItem.description }} &times; {{ lineItem.qty }}</span>
+
+                    <span class="b-order-history-item-price">{{ lineItem.subtotalAsCurrency }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="c-cart-overview-summary">
+        <div class="c-cart-overview-line">
+            <p>{{ "Subtotal"|t }}</p>
+            <p class="c-cart-overview-line-price">{{ order.getItemSubtotal()|commerceCurrency(currentCurrency(), convert=true) }}</p>
+        </div>
+
+        {% if discount != 0 %}
+            <div class="c-cart-overview-line">
+                <p>{{ "Discount"|t }}</p>
+                <p class="c-cart-overview-line-price">{{ discount|commerceCurrency(currentCurrency(), convert=true) }}</p>
+            </div>
+        {% endif %}
+
+        <div class="c-cart-overview-line">
+            <p>{{ "Shipping cost"|t }}</p>
+            <p class="c-cart-overview-line-price">{{ order.getTotalShippingCost()|commerceCurrency(currentCurrency(), convert=true) }}</p>
+        </div>
+
+        <div class="c-cart-overview-line">
+            <p>{{ "VAT"|t }}</p>
+            <p class="c-cart-overview-line-price">{{ order.getTotalTax()|commerceCurrency(currentCurrency(), convert=true) }}</p>
+        </div>
+
+        <div class="c-cart-overview-total">
+            <p>{{ "Total incl. tax"|t }}</p>
+            <p class="c-cart-overview-total-price">{{ order.getTotal()|commerceCurrency(currentCurrency(), convert=true) }}</p>
+        </div>
+    </div>
+
+    {% if qrCode %}
+        <div class="b-reservation-card b-reservation-scan">
+            <div class="b-reservation-scan-text">
+                {% include "_components/title" with { title: "Scan to pay"|t, tag: "h3" } only %}
+                <p>{{ "Scan the QR code with your banking app to make the payment quickly and securely."|t }}</p>
+            </div>
+
+            <div class="b-reservation-scan-qr">{{ qrCode|raw }}</div>
+        </div>
+    {% endif %}
+
+    {% if businessInfo and (businessInfo.ibanField or businessInfo.beneficiaryField) %}
+        <div class="b-reservation-bank">
+            {% include "_components/title" with { title: "Bank details"|t, tag: "h3" } only %}
+            <p>{{ "Please transfer the total amount to the following bank account using your order number as reference."|t }}</p>
+
+            <div class="b-reservation-card b-reservation-bank-details">
+                {% if businessInfo.beneficiaryField %}
+                    <div class="b-reservation-bank-row">
+                        <span>{{ "Beneficiary"|t }}</span>
+                        <strong>{{ businessInfo.beneficiaryField }}</strong>
+                    </div>
+                {% endif %}
+
+                {% if businessInfo.ibanField %}
+                    <div class="b-reservation-bank-row">
+                        <span>{{ "IBAN"|t }}</span>
+                        <strong>{{ businessInfo.ibanField }}</strong>
+                    </div>
+                {% endif %}
+
+                {% if businessInfo.bicField %}
+                    <div class="b-reservation-bank-row">
+                        <span>{{ "BIC / SWIFT"|t }}</span>
+                        <strong>{{ businessInfo.bicField }}</strong>
+                    </div>
+                {% endif %}
+
+                {% if bank %}
+                    <div class="b-reservation-bank-row">
+                        <span>{{ "Bank"|t }}</span>
+                        <strong>{{ bank.organization }}<br>{{ craft.app.addresses.formatAddress(bank)|raw }}</strong>
+                    </div>
+                {% endif %}
+
+                <div class="b-reservation-bank-row">
+                    <span>{{ "Reference"|t }}</span>
+                    <strong>{{ order.reference }}</strong>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

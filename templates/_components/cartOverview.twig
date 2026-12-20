@@ -9,16 +9,23 @@
 {# TEMPLATE                #}
 {# ======================= #}
 <div class="c-cart-overview {{ class }}">
-    <p class="c-cart-overview-title">{{ "Overview"|t }}</p>
+    <p class="c-cart-overview-title" x-show="$store.cart.totalQuantity">{{ "Overview"|t }}</p>
 
     <div class="c-cart-items" x-html="$store.cart.cartHtml"></div>
 
-    <div class="c-cart-overview-summary">
+    <div class="c-cart-overview-summary" x-show="$store.cart.totalQuantity">
+        <template x-for="discount in $store.cart.discounts" :key="discount.name">
+            <div class="c-cart-overview-line">
+                <p x-text="discount.name"></p>
+                <p class="c-cart-overview-line-price" x-text="discount.amountAsCurrency"></p>
+            </div>
+        </template>
+
         {% if showCosts %}
             <div class="c-cart-overview-line">
                 <p>
                     {{ "Shipping cost"|t }}
-                    <span 
+                    <span
                         x-show="$store.cart.selectedShippingOption"
                         x-text="'  -  ' + ($store.cart.selectedShippingOption?.name ?? '')"
                     ></span>
@@ -39,12 +46,11 @@
     </div>
 
     {% if showCheckoutButton %}
-        {% include "_components/button" with {
+        {% include "_components/clickable" with {
             label: "Go to check out"|t,
+            url: url("checkout"),
             class: "safe",
-            button: {
-                urlField: { url: url("checkout") }
-            },
+            attributes: { "x-show": "$store.cart.totalQuantity" },
         } only %}
     {% endif %}
 </div>

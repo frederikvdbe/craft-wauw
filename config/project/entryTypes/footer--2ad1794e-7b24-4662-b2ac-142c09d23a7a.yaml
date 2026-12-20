@@ -1,3 +1,4 @@
+allowLineBreaksInTitles: false
 color: null
 description: null
 fieldLayouts:
@@ -11,10 +12,12 @@ fieldLayouts:
             dateAdded: '2025-09-19T13:04:22+00:00'
             editCondition: null
             elementCondition: null
+            elementEditCondition: null
             fieldUid: 883ee07a-821a-4772-acaf-e9a78ff34015 # Footer navigation
             handle: null
             instructions: null
             label: null
+            oldFieldUid: null
             required: false
             tip: null
             type: craft\fieldlayoutelements\CustomField
@@ -32,10 +35,12 @@ fieldLayouts:
             dateAdded: '2026-01-13T15:23:03+00:00'
             editCondition: null
             elementCondition: null
+            elementEditCondition: null
             fieldUid: e7c8d162-2de2-4ce8-bf03-5b10772f250b # Legal navigation
             handle: null
             instructions: null
             label: null
+            oldFieldUid: null
             required: false
             tip: null
             type: craft\fieldlayoutelements\CustomField
@@ -43,9 +48,33 @@ fieldLayouts:
             userCondition: null
             warning: null
             width: 100
+          -
+            dateAdded: '2026-12-17T21:16:05+00:00'
+            elementCondition: null
+            type: craft\fieldlayoutelements\HorizontalRule
+            uid: dae034b7-dd63-4d72-b882-10fa4320a5ff
+            userCondition: null
+          -
+            dateAdded: '2026-12-17T21:16:05+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: d1ab0c28-7124-4171-99dd-27b8f9805017 # Rich Text
+            handle: callToActionField
+            instructions: null
+            label: 'Call to action'
+            oldFieldUid: d1ab0c28-7124-4171-99dd-27b8f9805017 # Rich Text
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 833a82af-c8ef-462a-9f4e-32b41199063b
+            userCondition: null
+            warning: null
+            width: 100
         name: Content
         uid: fc0e5bcb-cadf-42dc-9194-612feebb182c
         userCondition: null
+    thumbFieldKey: null
 handle: footer
 hasTitleField: false
 icon: border-bottom
@@ -57,3 +86,4 @@ slugTranslationMethod: site
 titleFormat: null
 titleTranslationKeyFormat: null
 titleTranslationMethod: site
+uiLabelFormat: '{title}'

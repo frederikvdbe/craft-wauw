@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: designHistoryField
+instructions: 'Beschrijf de ontwerpfilosofie, historische context en achtergrond van het object.'
+name: 'Design & geschiedenis'
+searchable: true
+settings:
+  byteLimit: null
+  charLimit: 600
+  code: false
+  initialRows: 4
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: 'Gebruik enkel betrouwbare historische informatie.'
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\PlainText
+warning: null

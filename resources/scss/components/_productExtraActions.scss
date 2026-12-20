@@ -1,0 +1,10 @@
+.b-product-extra-actions {
+	margin-top: 50px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-10);
+
+	.c-clickable {
+		min-width: min-content;
+	}
+}

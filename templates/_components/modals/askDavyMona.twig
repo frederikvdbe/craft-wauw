@@ -1,6 +1,16 @@
-{% extends "_components/modals/modal" %}
+{% extends "_components/modals/baseSlideout" %}
 
 {# ======================= #}
 {# PROPERTIES              #}
 {# ======================= #}
 {% set title = "Ask Davy & Mona"|t %}
+{% set askDavyMonaForm = craft.formie.forms.handle("askDavyAndMonaEn").one() %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% block content %}
+    {% if askDavyMonaForm %}
+        {{ craft.formie.renderForm(askDavyMonaForm) }}
+    {% endif %}
+{% endblock %}

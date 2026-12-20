@@ -1,0 +1,15 @@
+{% set documentTitle = "Credit Note"|t %}
+{% set documentNumber = order.creditNotesField ?: order.reference %}
+{% set documentDate = order.dateUpdated %}
+{% extends "_pdfs/_base.twig" %}
+
+{% block content %}
+    {% if order.invoiceNumbersField %}
+        <p style="margin: 0 0 16px;">{{ "Credit note for invoice"|t }}: {{ order.invoiceNumbersField }}</p>
+    {% endif %}
+
+    {% include "_pdfs/_parties.twig" %}
+    {% include "_pdfs/_lineItems.twig" %}
+    {% include "_pdfs/_totals.twig" %}
+    {% include "_pdfs/_legalNotice.twig" %}
+{% endblock %}

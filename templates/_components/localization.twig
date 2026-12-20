@@ -15,7 +15,7 @@
 } %}
 
 {% set allCurrencies = craft.commerce.paymentCurrencies.getAllPaymentCurrencies() %}
-{% set activeCurrencyIso = craft.commerce.paymentCurrencies.getPrimaryPaymentCurrencyIso() %}
+{% set activeCurrencyIso = currentCurrency() %}
 {% set activeCurrencySymbol = craft.app.locale.getCurrencySymbol(activeCurrencyIso) %}
 
 {# ======================= #}
@@ -53,12 +53,25 @@
                 {% set active = currency.iso == activeCurrencyIso ? "active" : "" %}
                 {% set symbol = craft.app.locale.getCurrencySymbol(currency.iso) %}
 
+                {# A plain form POST (no Alpine/AJAX, unlike the rest of the site) is
+                   deliberate here: switching currency re-renders every price on the
+                   page, server-side, so a full navigation is the actual desired
+                   outcome, not something to work around. csrfInput needs async:false -
+                   the default <craft-csrf-input> custom element only gets a real token
+                   value via JS, which a plain (no-JS) form submission never runs. #}
                 <li class="c-localization-option {{ active }}">
-                    <a class="c-localization-option-link" href="">
-                        {% include "_components/text" with { text: currencyMap[currency.iso] } only %}
-                        {% include "_components/text" with { text: symbol } only %}
-                        <div class="c-localization-option-state"></div>
-                    </a>
+                    <form method="post" class="c-localization-option-form">
+                        {{ actionInput("commerce/cart/update-cart") }}
+                        {{ redirectInput(craft.app.request.absoluteUrl) }}
+                        {{ hiddenInput("paymentCurrency", currency.iso) }}
+                        {{ csrfInput({ async: false }) }}
+
+                        <button type="submit" class="c-localization-option-link">
+                            {% include "_components/text" with { text: currencyMap[currency.iso] } only %}
+                            {% include "_components/text" with { text: symbol } only %}
+                            <div class="c-localization-option-state"></div>
+                        </button>
+                    </form>
                 </li>
             {% endfor %}
         </ul>

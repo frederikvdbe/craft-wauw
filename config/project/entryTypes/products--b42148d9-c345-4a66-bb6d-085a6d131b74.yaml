@@ -7,6 +7,47 @@ fieldLayouts:
     tabs:
       -
         elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-17T23:07:51+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 28fb50aa-e48c-45b4-b2ad-78a1d6255801 # Products
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: 28fb50aa-e48c-45b4-b2ad-78a1d6255801 # Products
+            required: false
+            tip: "Don't select products to show the whole catalogue with the latest products on top."
+            type: craft\fieldlayoutelements\CustomField
+            uid: 5cde31d0-c788-442b-be6e-f889947d65bb
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-12-17T23:07:51+00:00'
+            elementCondition: null
+            type: craft\fieldlayoutelements\HorizontalRule
+            uid: a3d4a153-1445-4c84-b96a-cc5438086ae9
+            userCondition: null
+          -
+            dateAdded: '2026-12-17T23:07:51+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1383796c-c497-4943-94f8-10173287ff1c # Lightswitch
+            handle: showFiltersField
+            instructions: null
+            label: 'Show filters'
+            oldFieldUid: 1383796c-c497-4943-94f8-10173287ff1c # Lightswitch
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 43dcd8b3-e35c-48d4-8454-0896dc00c1c2
+            userCondition: null
+            warning: null
+            width: 100
         name: Content
         uid: 7e6bc1eb-8df0-499f-9b85-8228d2e718b8
         userCondition: null

@@ -1,8 +1,13 @@
 {# ======================= #}
 {# PROPERTIES              #}
 {# ======================= #}
-{% set text = entry.richTextField|default("") %}
+{% set aboutItem = entry.descriptionField.aboutItemField|default("") %}
+{% set designHistory = entry.descriptionField.designHistoryField|default("") %}
+{% set designerMaker = entry.descriptionField.designerMakerField|default("") %}
+{% set condition = entry.descriptionField.conditionPatinaField|default("") %}
+
 {% set variant = entry.defaultVariant %}
+{% set outOfStock = variant and not variant.hasStock() %}
 
 {% set dimensions = [
     { label: "Length"|t, value: variant.length|default(null), unit: "cm", altValue: variant.length|default(null)|inches, altUnit: "in" },
@@ -11,12 +16,15 @@
     { label: "Weight"|t, value: variant.weight|default(null), unit: "kg", altValue: variant.weight|default(null)|pounds, altUnit: "lb" },
 ]|filter(dimension => dimension.value) %}
 
-{# TODO: no materials field yet #}
-{% set materials = [] %}
+{% set specs = [
+    { label: "Materials"|t, value: entry.materialsField|map(option => option.label)|join(", ") },
+    { label: "Period"|t, value: entry.productionPeriodField|map(option => option.label)|join(", ") },
+]|filter(spec => spec.value) %}
 
 {% set specSheetUrl = specSheetUrl(entry) %}
 
 {% set askDavyMonaModalId = "ask-davy-mona-modal" %}
+{% set bookAViewingModalId = "book-a-viewing-modal" %}
 
 {# ======================= #}
 {# TEMPLATE                #}
@@ -26,27 +34,21 @@
         <div class="b-product-specifications-left">
             {% include "_components/title" with { title: "Product specifications"|t, tag: "h2" } only %}
 
-            {% include "_components/richText" with { text } only %}
+            {% include "_components/title" with { title: "About this item", tag: "h3" } only %}
+            {% include "_components/richText" with { text: aboutItem } only %}
+
+            {% include "_components/title" with { title: "Design and history", tag: "h3" } only %}
+            {% include "_components/richText" with { text: designHistory } only %}
+
+            {% include "_components/title" with { title: "Designer / Manufacturer", tag: "h3" } only %}
+            {% include "_components/richText" with { text: designerMaker } only %}
+
+            {% include "_components/title" with { title: "Condition", tag: "h3" } only %}
+            {% include "_components/richText" with { text: condition } only %}
 
             {% include "_components/productActions" with { variant } only %}
 
-            <div class="b-product-specifications-actions">
-                {% include "_components/ctaCard" with {
-                    icon: "staff-circle",
-                    title: "Ask Davy & Mona"|t,
-                    description: "Get personal advice from our Founders on this piece or any other."|t,
-                    linkLabel: "Contact us"|t,
-                    modalId: askDavyMonaModalId,
-                } only %}
-
-                {% include "_components/ctaCard" with {
-                    icon: "calendar-circle",
-                    title: "Book a private viewing"|t,
-                    description: "Visit our gallery in Kuurne by appointment."|t,
-                    linkLabel: "Book now"|t,
-                    linkUrl: "#",
-                } only %}
-            </div>
+            {% include "_components/productSecondaryLinks" with { outOfStock, askDavyMonaModalId, bookAViewingModalId } only %}
         </div>
 
         <div class="b-product-specifications-right">
@@ -61,23 +63,23 @@
                 {% endfor %}
             </dl>
 
-            <p class="b-product-specifications-materials">
-                <span class="b-product-specifications-materials-label">{{ "Materials"|t }}</span>
-
-                {% if materials %}
-                    <span class="b-product-specifications-materials-list">{{ materials|join(", ") }}</span>
-                {% endif %}
-            </p>
+            {% for spec in specs %}
+                <div class="b-product-specifications-spec">
+                    <h3 class="b-product-specifications-spec-title">{{ spec.label }}</h3>
+                    <p class="b-product-specifications-spec-value">{{ spec.value }}</p>
+                </div>
+            {% endfor %}
 
             {% if specSheetUrl %}
                 <a class="b-product-specifications-download" href="{{ specSheetUrl }}" label="{{ "Download specification sheet"|t }}" download>
                     {% include "_components/icon" with { icon: "pdf-file" } only %}
 
-                    {% include "_components/text" with { text: "Download\n specification sheet"|t|nl2br } only %}
+                    {% include "_components/text" with { text: "Download specification sheet"|t|nl2br } only %}
                 </a>
             {% endif %}
         </div>
     </div>
 
     {% include "_components/modals/askDavyMona" with { id: askDavyMonaModalId } only %}
+    {% include "_components/modals/bookAViewing" with { id: bookAViewingModalId } only %}
 </section>

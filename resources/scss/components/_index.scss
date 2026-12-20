@@ -1,9 +1,13 @@
 // =======================
 // COMPONENT MODULES
 // =======================
-@forward "button";
+@forward "clickable";
 @forward "buttons";
 @forward "productActions";
+@forward "productExtraActions";
+@forward "productPrice";
+@forward "productSecondaryLinks";
+@forward "productCard";
 @forward "image";
 @forward "video";
 @forward "audio";
@@ -31,3 +35,4 @@
 @forward "memberZone";
 @forward "tooltip";
 @forward "loader";
+@forward "vipPreviewCountdown";

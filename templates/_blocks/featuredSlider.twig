@@ -1,0 +1,39 @@
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set images = block.mediaFilesField.all()|default([]) %}
+{% set logo = block.logoField.one()|default(null) %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% if images is not empty %}
+    <section class="b-featured-slider container" x-data="featuredSlider()">
+        {% if logo %}
+            {% include "_components/image" with {
+                image: logo,
+                class: "b-featured-slider-logo",
+                targetWidths: [300],
+                sizes: "300px",
+            } only %}
+        {% endif %}
+
+        <div class="b-featured-slider-swiper swiper" x-ref="swiper">
+            <div class="swiper-wrapper">
+                {% for image in images %}
+                    <div class="swiper-slide">
+                        {% include "_components/image" with {
+                            image,
+                            targetWidths: [2400, 1600, 800],
+                            sizes: "100vw",
+                            aspectRatio: 16 / 8,
+                            aboveFold: loop.first,
+                        } only %}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="b-featured-slider-pagination swiper-pagination" x-ref="pagination"></div>
+        </div>
+    </section>
+{% endif %}

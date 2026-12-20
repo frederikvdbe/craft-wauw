@@ -1,11 +1,11 @@
 // =======================
 // CONTROL PANEL STYLES
 // =======================
-table.data tbody td,
-table.data tbody th {
-	max-width: 15vw !important;
+.status-label-text {
+	white-space: nowrap;
 }
 
-.status-label-text {
+td[data-attr="sku"] code,
+td[data-attr="defaultSku"] code {
 	white-space: nowrap;
 }

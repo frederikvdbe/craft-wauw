@@ -24,24 +24,22 @@
 	}
 
 	&-row {
-		display: flex;
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 		gap: var(--space-15);
 
+		&--equal {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+
 		@include styles-below(mobileL) {
-			flex-direction: column;
+			grid-template-columns: 1fr;
 		}
 
-		> .c-field-address-row-primary,
-		> .c-field-address-row-secondary {
-			min-width: 0;
-		}
-
-		> .c-field-address-row-primary {
-			flex: 2 1 0%;
-		}
-
-		> .c-field-address-row-secondary {
-			flex: 1 1 0%;
+		> .c-field-address-row-split {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: var(--space-15);
 		}
 	}
 }

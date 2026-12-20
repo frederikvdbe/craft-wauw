@@ -1,0 +1,156 @@
+allowLineBreaksInTitles: false
+color: null
+description: 'Afzonderlijk onderdeel van een designset met eigen afmetingen.'
+fieldLayouts:
+  84acbfa3-1b27-470b-a750-58d352fa1b44:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-12-06T15:09:46+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: 'Vermeld de naam van het afzonderlijke onderdeel binnen de set.'
+            label: 'Naam onderdeel'
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: 'Gebruik een korte, duidelijke benaming.'
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: c9d7b5ed-037d-4225-b901-f6112575d90b
+            userCondition: null
+            warning: null
+            width: 75
+          -
+            dateAdded: '2026-12-06T15:38:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 8942a681-23a7-4c8c-be02-13d3027e44bd # Aantal
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9b677893-a831-4e02-9758-d11b7f1a033e
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-06T15:38:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 5fc6d5c1-82a4-4206-8b93-d279dd82cfb8 # Breedte
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 260934b1-5383-4fba-b2fb-b2d0f3a4e18f
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-06T15:38:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1d92c4b1-28ca-4cba-8a94-3a659fea6d4f # Diepte
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 2f9daf84-6b69-4f36-b367-b803ce1703ac
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-06T15:38:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 9d7653ac-dd12-46eb-97e7-44d188e32328 # Hoogte
+            handle: componentHeightField
+            instructions: 'Hoogte van het afzonderlijke onderdeel in centimeters.'
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 11949936-d563-4ea0-ba18-2149e39ae12b
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-06T15:38:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: de94f96b-3c71-47c0-8915-bbd70a3e13a0 # Zithoogte
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: b8bb2fb4-0583-418b-b374-ac2852ba1644
+            userCondition: null
+            warning: null
+            width: 25
+          -
+            dateAdded: '2026-12-06T15:38:34+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 93260720-a743-4e22-8a3a-87f323fa9a0c # Diameter
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: a7ac0a5a-3eda-4c7e-8b80-4b44a2cc7b72
+            userCondition: null
+            warning: null
+            width: 25
+        name: Inhoud
+        uid: 16684f5e-8551-403a-851d-674df020b42c
+        userCondition: null
+    thumbFieldKey: null
+handle: dimensionComponent
+hasTitleField: true
+icon: ruler-vertical
+name: Onderdeel
+showSlugField: false
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: companyRegistrationNumberField
+instructions: 'Officieel registratienummer van de onderneming, indien van toepassing.'
+name: Ondernemingsnummer
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: 50
+  code: true
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+tip: 'Voor Belgische ondernemingen met een btw-nummer kan het ondernemingsnummer hieruit worden afgeleid.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

@@ -13,10 +13,12 @@
 		grid-column: 1 / 6;
 		display: grid;
 		grid-template-columns: 1fr 1fr;
+		grid-template-rows: minmax(0, 1fr);
 		height: calc(100vh - var(--header-height));
 
 		@include styles-below(tablet) {
 			grid-template-columns: 1fr;
+			grid-template-rows: none;
 			height: auto;
 		}
 	}

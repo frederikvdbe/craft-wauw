@@ -1,0 +1,17 @@
+columnSuffix: null
+handle: werkelijkeTransportkosten
+instructions: 'De werkelijke transportkosten die WAUW voor deze bestelling betaalt.'
+name: 'Werkelijke transportkosten'
+searchable: false
+settings:
+  currency: EUR
+  defaultValue: null
+  max: null
+  min: 0
+  showCurrency: true
+  size: null
+tip: 'Invullen zodra de definitieve transportkosten bekend zijn, exclusief aftrekbare btw.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Money
+warning: 'Uitsluitend voor intern gebruik.'

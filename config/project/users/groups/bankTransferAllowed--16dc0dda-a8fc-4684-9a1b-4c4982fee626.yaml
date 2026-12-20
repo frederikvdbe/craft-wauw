@@ -1,0 +1,3 @@
+description: 'Geselecteerde klanten die toestemming hebben om bestellingen via rechtstreekse bankoverschrijving te betalen.'
+handle: bankTransferAllowed
+name: 'Klanten overschrijving toestaan'

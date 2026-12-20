@@ -1,0 +1,46 @@
+{# Twig's |default() filter treats boolean false as "empty" and would silently override an explicit false back to true - so this needs an explicit "is defined" check instead. #}
+{% set showPrices = showPrices is defined ? showPrices : true %}
+{% set showVat = (showVat is defined ? showVat : true) and showPrices %}
+{% set taxAdjustments = order.getAdjustmentsByType('tax') %}
+
+<table class="lines">
+    <thead>
+        <tr>
+            <th>{{ "Description"|t }}</th>
+            <th class="num">{{ "Quantity"|t }}</th>
+            {% if showPrices %}
+                <th class="num">{{ "Unit price"|t }}</th>
+                {% if showVat %}<th class="num">{{ "VAT"|t }}</th>{% endif %}
+                <th class="num">{{ "Total"|t }}</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for lineItem in order.lineItems %}
+            {% set isMarginScheme = lineItem.taxCategory and lineItem.taxCategory.handle == 'marginScheme' %}
+            <tr>
+                <td>{{ lineItem.description }}</td>
+                <td class="num">{{ lineItem.qty }}</td>
+                {% if showPrices %}
+                    <td class="num">{{ lineItem.salePrice|commerceCurrency }}</td>
+                    {% if showVat %}
+                        <td class="num">
+                            {%- if isMarginScheme -%}
+                                *
+                            {%- else -%}
+                                {% set lineVat = 0 %}
+                                {% for adjustment in taxAdjustments %}
+                                    {% if adjustment.lineItemId == lineItem.id %}
+                                        {% set lineVat = lineVat + adjustment.amount %}
+                                    {% endif %}
+                                {% endfor %}
+                                {{- lineVat|commerceCurrency -}}
+                            {%- endif -%}
+                        </td>
+                    {% endif %}
+                    <td class="num">{{ lineItem.total|commerceCurrency }}</td>
+                {% endif %}
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

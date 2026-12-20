@@ -55,20 +55,17 @@ settings:
   sourceEditingGroups:
     - __ADMINS__
   toolbar:
+    - createEntry
     - heading
     - style
+    - alignment
     - '|'
     - bold
-    - italic
-    - underline
-    - strikethrough
     - link
     - '|'
     - bulletedList
     - numberedList
-    - insertTable
     - '|'
-    - createEntry
     - sourceEditing
   wordLimit: null
 tip: null

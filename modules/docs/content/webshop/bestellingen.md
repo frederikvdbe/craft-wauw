@@ -9,6 +9,7 @@ Dezelfde statussen als in Lightspeed:
 | Status | Betekenis |
 |---|---|
 | Awaiting payment | Nieuw, nog niet betaald |
+| Reserved | Telefonisch verkocht, wacht op betaling (zie hieronder) |
 | Awaiting shipment | Betaald, moet nog verstuurd worden |
 | Awaiting pickup | Klant komt het ophalen |
 | Ready for pickup | Klaar om op te halen |
@@ -18,6 +19,13 @@ Dezelfde statussen als in Lightspeed:
 | Withdrawn | Ingetrokken door de klant |
 
 Status wijzigen: open de bestelling en kies een andere **Status**.
+
+## Telefonische verkoop (Reserved)
+
+Veel stukken worden telefonisch verkocht. Maak je zelf een bestelling aan in **Commerce → Orders → New order** en rond je die af, dan krijgt ze automatisch de status **Reserved** (in plaats van "Awaiting payment") en krijgt de klant meteen een mail met de betaalgegevens om de aankoop te bevestigen.
+
+- Is de betaling al binnen op het moment dat je de bestelling afrondt? Vink dat dan mee aan - de bestelling krijgt dan gewoon de normale status, zonder betaalverzoek.
+- Zodra een "Reserved"-bestelling betaald is, schuift ze automatisch door naar "Awaiting shipment" of "Awaiting pickup", net als bij "Awaiting payment".
 
 ## Een bestelling
 

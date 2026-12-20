@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: proFormanummer
+instructions: 'Wordt automatisch ingevuld bij het aanmaken van de pro-formafactuur.'
+name: Pro-formanummer
+searchable: true
+settings:
+  byteLimit: null
+  charLimit: 50
+  code: true
+  initialRows: 4
+  multiline: false
+  placeholder: 'Nog niet aangemaakt'
+  uiMode: normal
+tip: 'Voorbeeld: PF-2026-00001'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: 'Niet manueel wijzigen.'

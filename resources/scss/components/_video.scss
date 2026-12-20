@@ -27,24 +27,22 @@
 			height: 100%;
 			object-fit: cover;
 		}
-	}
 
-	&-poster {
-		.c-image {
+		// Dims the raw video frame so the play button keeps contrast even on
+		// light/white footage. Sits above the video but below the play button
+		// (both positioned; this is first in DOM) and fades out once started.
+		&::before {
+			content: "";
 			position: absolute;
 			inset: 0;
+			background-color: rgba(0, 0, 0, 0.25);
+			opacity: 1;
 			pointer-events: none;
-			transition: opacity 0.25s ease;
+			transition: opacity 0.2s ease;
 		}
 
-		&:not([data-visible]) {
+		&:has(.c-video-initial-play[data-started])::before {
 			opacity: 0;
-		}
-
-		img {
-			width: 100%;
-			height: 100%;
-			object-fit: cover;
 		}
 	}
 
@@ -64,12 +62,10 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: var(--space-64);
-		height: var(--space-64);
-		color: var(--clr-white);
+		padding: var(--space-20);
+		color: var(--clr-yellow-500);
 		cursor: pointer;
-		background-color: rgba(0, 0, 0, 0.5);
-		border: none;
+		border: 1px solid var(--clr-yellow-500);
 		border-radius: 50%;
 		transform: translate(-50%, -50%);
 		cursor: pointer;
@@ -79,12 +75,8 @@
 
 		.c-video-icon,
 		.c-video-icon svg {
-			width: 24px;
-			height: 24px;
-		}
-
-		.c-video-container:hover & {
-			background-color: rgba(0, 0, 0, 0.7);
+			width: 52px;
+			height: 52px;
 		}
 
 		&[data-started] {

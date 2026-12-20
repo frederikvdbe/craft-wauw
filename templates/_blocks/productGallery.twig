@@ -1,26 +1,49 @@
 {# ======================= #}
 {# PROPERTIES              #}
 {# ======================= #}
-{% set productImages = productImages|slice(2)|default([]) %}
+{% set fullWidthImages = entry.productImagesField.all() %}
+{% set detailImages = entry.detailImagesField.all() %}
+{% set lifestyleImage = entry.lifestyleImageField.one() %}
+
+{# 1 full-width image, then 2 half-width images, repeating. #}
+{% set rounds = max(fullWidthImages|length, (detailImages|length / 2)|round(0, "ceil")) %}
 
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
 <section class="b-product-gallery container">
     <div class="b-product-gallery-content">
-        {% for image in productImages %}
-            {% set largeImage = loop.index <= 2 or (loop.index >= 5 and (loop.index - 5) % 3 == 0) %}
+        {% if rounds > 0 %}
+            {% for i in 0..rounds - 1 %}
+                {% if fullWidthImages[i] is defined %}
+                    {% include "_components/image" with {
+                        image: fullWidthImages[i],
+                        class: "is-full-width",
+                        targetWidths: [2400, 1600, 800],
+                        sizes: "100vw",
+                        aspectRatio: 16 / 8,
+                    } only %}
+                {% endif %}
 
+                {% for image in detailImages|slice(i * 2, 2) %}
+                    {% include "_components/image" with {
+                        image,
+                        targetWidths: [1600, 1200, 800],
+                        sizes: "(min-width: 1024px) 50vw, 100vw",
+                        aspectRatio: 16 / 8,
+                    } only %}
+                {% endfor %}
+            {% endfor %}
+        {% endif %}
+
+        {% if lifestyleImage %}
             {% include "_components/image" with {
-                image,
-                targetWidths: largeImage ? 
-                    [2400, 1600, 800] : 
-                    [1600, 1200, 800],
-                sizes: largeImage ? 
-                    "100vw" : 
-                    "(min-width: 1024px) 50vw, 100vw",
+                image: lifestyleImage,
+                class: "is-full-width",
+                targetWidths: [2400, 1600, 800],
+                sizes: "100vw",
                 aspectRatio: 16 / 8,
             } only %}
-        {% endfor %}
+        {% endif %}
     </div>
 </section>

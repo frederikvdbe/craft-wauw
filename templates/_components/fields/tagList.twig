@@ -33,7 +33,7 @@
             @keydown.enter.prevent="add()"
         >
 
-        {% include "_components/button" with {
+        {% include "_components/clickable" with {
             label: "Toevoegen"|t,
             attributes: { type: "button", "@click": "add()" },
         } only %}

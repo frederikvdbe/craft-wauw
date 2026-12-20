@@ -1,0 +1,31 @@
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set releaseDate = releaseDate|default(null) %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% if releaseDate %}
+    <div class="c-vip-preview-countdown" x-data="vipPreviewCountdown({{ { target: releaseDate|date('c') }|json_encode }})">
+        <div class="c-vip-preview-countdown-unit">
+            <span class="c-vip-preview-countdown-value" x-text="days"></span>
+            <span class="c-vip-preview-countdown-label">{{ "Days"|t }}</span>
+        </div>
+        <span class="c-vip-preview-countdown-separator">:</span>
+        <div class="c-vip-preview-countdown-unit">
+            <span class="c-vip-preview-countdown-value" x-text="hours"></span>
+            <span class="c-vip-preview-countdown-label">{{ "Hours"|t }}</span>
+        </div>
+        <span class="c-vip-preview-countdown-separator">:</span>
+        <div class="c-vip-preview-countdown-unit">
+            <span class="c-vip-preview-countdown-value" x-text="minutes"></span>
+            <span class="c-vip-preview-countdown-label">{{ "Minutes"|t }}</span>
+        </div>
+        <span class="c-vip-preview-countdown-separator">:</span>
+        <div class="c-vip-preview-countdown-unit">
+            <span class="c-vip-preview-countdown-value" x-text="seconds"></span>
+            <span class="c-vip-preview-countdown-label">{{ "Seconds"|t }}</span>
+        </div>
+    </div>
+{% endif %}

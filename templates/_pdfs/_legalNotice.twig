@@ -1,0 +1,12 @@
+{% set hasMarginSchemeLine = false %}
+{% for lineItem in order.lineItems %}
+    {% if lineItem.taxCategory and lineItem.taxCategory.handle == 'marginScheme' %}
+        {% set hasMarginSchemeLine = true %}
+    {% endif %}
+{% endfor %}
+
+{% if hasMarginSchemeLine %}
+    <div class="legal-notice">
+        *{{ "Margin scheme - Second-hand goods. VAT is included in the price and cannot be deducted separately."|t }}
+    </div>
+{% endif %}

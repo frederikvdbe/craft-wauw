@@ -14,6 +14,7 @@
 | 9 | Craft Pro | Customer accounts need a Craft Pro license (~$299 + yearly updates). OK? | |
 | 8 | Sold items | Keep all 850+ sold items online (archive, SEO) or hide part of them? | |
 | 11 | Product parts | Dimensions per part (e.g. chair + footrest): weight per part too, or only dimensions? | |
+| 12 | Shipping categories | How do dimensions and weight couple to our shipping categories (XS–XXL)? Is this a fixed formula, or manually curated per product? | |
 
 ## Dev backlog
 - [x] Switch importer from API JSON to CSV

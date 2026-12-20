@@ -1,13 +1,10 @@
 {# ======================= #}
 {# PROPERTIES              #}
 {# ======================= #}
-{% set posterImage = posterImage|default(null) %}
 {% set aboveFold = aboveFold|default(false) %}
 {% set loading = loading|default(aboveFold ? "eager" : "lazy") %}
 {% set fetchpriority = fetchpriority|default(aboveFold ? "high" : "auto") %}
 {% set aspectRatio = aspectRatio|default("16/9") %}
-{% set sizes = sizes|default("100vw") %}
-{% set targetWidths = targetWidths|default([]) %}
 
 {# ======================= #}
 {# TEMPLATE                #}
@@ -15,15 +12,6 @@
 <video-player class="c-video c-media">
     <media-container class="c-video-container" style="aspect-ratio: {{ aspectRatio }};">
         {% block media %}{% endblock %}
-
-        <media-poster class="c-video-poster">
-            {% include "_components/image" with {
-                image: posterImage,
-                sizes,
-                targetWidths,
-                aboveFold,
-            } only %}
-        </media-poster>
 
         <media-play-button class="c-video-initial-play">
             <media-icon name="play" class="c-video-icon"></media-icon>

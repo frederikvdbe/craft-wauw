@@ -1,0 +1,33 @@
+{% import '_includes/forms.twig' as forms %}
+
+<p class="light">Pick a real order and preview one of its PDF documents, rendered live, without downloading a file.</p>
+
+<form method="get">
+    {{ forms.elementSelectField({
+        id: 'order',
+        label: 'Order',
+        name: 'orderId',
+        elementType: 'craft\\commerce\\elements\\Order',
+        elements: order ? [order] : null,
+        limit: 1,
+    }) }}
+
+    {{ forms.selectField({
+        id: 'pdf-handle',
+        label: 'Document',
+        name: 'pdfHandle',
+        options: [{label: 'Choose a document type', value: ''}]|merge(pdfOptions),
+        value: pdfHandle,
+    }) }}
+
+    <button type="submit" class="btn submit">Preview</button>
+</form>
+
+{% if previewUrl %}
+    <iframe src="{{ previewUrl }}" style="width: 100%; height: 1100px; border: 1px solid var(--hairline-color); margin-top: 24px; border-radius: var(--medium-border-radius);"></iframe>
+{% elseif order or pdfHandle %}
+    <p class="warning has-icon" style="margin-top: 24px;">
+        <span class="icon" aria-hidden="true"></span>
+        <span>Pick both an order and a document type to preview.</span>
+    </p>
+{% endif %}

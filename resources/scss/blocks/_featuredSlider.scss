@@ -1,0 +1,26 @@
+.b-featured-slider {
+	position: relative;
+
+	&-logo {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		z-index: 2;
+		width: 600px;
+		max-width: 60%;
+		transform: translate(-50%, -50%);
+		pointer-events: none;
+	}
+
+	&-swiper {
+		width: 100%;
+		min-width: 0;
+
+		--swiper-pagination-color: var(--clr-yellow-500);
+		--swiper-pagination-bullet-inactive-color: var(--clr-yellow-500);
+		--swiper-pagination-bullet-inactive-opacity: 0.4;
+		--swiper-pagination-bottom: var(--space-15);
+		--swiper-pagination-bullet-size: 12px;
+		--swiper-pagination-bullet-horizontal-gap: 6px;
+	}
+}
