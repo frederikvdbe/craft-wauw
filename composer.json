@@ -29,8 +29,9 @@
 		"fostercommerce/klaviyoconnect": "^7.5.1",
 		"nystudio107/craft-vite": "^5.0.2",
 		"smhg/sepa-qr-data": "^3.0",
-		"verbb/formie": "^4.4.0",
-		"verbb/social-login": "^2.1.0",
+		"superbig/craft-resend": "^5.0.0",
+		"verbb/formie": "^4.6.0",
+		"verbb/social-login": "^2.1.2",
 		"vlucas/phpdotenv": "^5.4.0"
 	},
 	"require-dev": {

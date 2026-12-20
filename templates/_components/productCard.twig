@@ -38,5 +38,10 @@
         </div>
     {% elseif soldOut %}
         <span class="c-product-card-sold-badge">{{ "Sorry, just sold"|t }}</span>
+    {% else %}
+        <div class="c-product-card-overlay c-product-card-overlay-available">
+            <span class="c-product-card-label">{{ "Available now"|t }}</span>
+            <span class="c-product-card-title">{{ product.title }}</span>
+        </div>
     {% endif %}
 </{{ tag }}>

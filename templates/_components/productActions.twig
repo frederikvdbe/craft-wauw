@@ -2,24 +2,43 @@
 {# PROPERTIES              #}
 {# ======================= #}
 {% set variant = variant|default(null) %}
+{% set outOfStock = outOfStock|default(variant and not variant.hasStock()) %}
 {% set priceOnRequest = variant.priceOnRequestField|default(false) %}
 {% set shippingCalculatorModalId = "shipping-calculator-modal-#{variant.id|default(random())}" %}
 
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
-<div class="b-product-actions">
-    {% if variant and not priceOnRequest %}
-        {% include "_components/addToCartButton" with { variant } only %}
-        {% include "_components/removeFromCartButton" with { variant } only %}
-    {% endif %}
+{% if outOfStock %}
+    <div class="b-product-actions b-product-actions-locked">
+        {% include "_components/clickable" with {
+            label: "Sold"|t,
+            class: "danger",
+            attributes: { disabled: true },
+        } only %}
+    </div>
+{% elseif not currentUser %}
+    <div class="b-product-actions b-product-actions-locked">
+        {% include "_components/clickable" with {
+            label: "Pricing members only"|t,
+            class: "secondary",
+            attributes: { disabled: true },
+        } only %}
+    </div>
+{% else %}
+    <div class="b-product-actions">
+        {% if variant and not priceOnRequest %}
+            {% include "_components/addToCartButton" with { variant } only %}
+            {% include "_components/removeFromCartButton" with { variant } only %}
+        {% endif %}
 
-    {% include "_components/clickable" with {
-        label: "shipping calculator"|t,
-        class: "tertiary",
-        attributes: {
-            type: "button",
-            "@click": "openModal('#{shippingCalculatorModalId}')",
-        },
-    } only %}
-</div>
+        {% include "_components/clickable" with {
+            label: "shipping calculator"|t,
+            class: "tertiary",
+            attributes: {
+                type: "button",
+                "@click": "openModal('#{shippingCalculatorModalId}')",
+            },
+        } only %}
+    </div>
+{% endif %}

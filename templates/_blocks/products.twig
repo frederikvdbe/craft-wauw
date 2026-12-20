@@ -15,7 +15,7 @@
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
-{% if not showFilters %}
+{% if products is not null %}
 
 <section class="b-products container">
     {% if title %}
@@ -23,7 +23,7 @@
     {% endif %}
 
     <div class="b-products-content">
-        {% for product in products|default(craft.products.type("products").all()) %}
+        {% for product in products %}
             {% include "_components/productCard" with { product } only %}
         {% endfor %}
     </div>
@@ -36,27 +36,29 @@
         {% include "_components/title" with { title, tag: "h2" } only %}
     {% endif %}
 
-    <div class="b-products-filters" role="group">
-        <button
-            type="button"
-            class="b-products-filters-button"
-            :class="{ 'is-active': category === '' }"
-            @click="category = ''"
-        >{{ "All products"|t }}</button>
-
-        {% for categoryEntry in categories %}
+    {% if showFilters %}
+        <div class="b-products-filters" role="group">
             <button
                 type="button"
                 class="b-products-filters-button"
-                :class="{ 'is-active': category === {{ categoryEntry.id|json_encode }} }"
-                @click="category = {{ categoryEntry.id|json_encode }}"
-            >{{ categoryEntry.title }}</button>
-        {% endfor %}
-    </div>
+                :class="{ 'is-active': category === '' }"
+                @click="category = ''"
+            >{{ "All products"|t }}</button>
+
+            {% for categoryEntry in categories %}
+                <button
+                    type="button"
+                    class="b-products-filters-button"
+                    :class="{ 'is-active': category === {{ categoryEntry.id|json_encode }} }"
+                    @click="category = {{ categoryEntry.id|json_encode }}"
+                >{{ categoryEntry.title }}</button>
+            {% endfor %}
+        </div>
+    {% endif %}
 
     <template x-if="loading">
         <div class="b-products-content b-products-skeleton" aria-hidden="true">
-            {% for i in 1..6 %}
+            {% for i in 1..18 %}
                 <div class="b-products-skeleton-item"></div>
             {% endfor %}
         </div>

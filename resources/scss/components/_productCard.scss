@@ -4,6 +4,8 @@
 	position: relative;
 	display: block;
 	text-decoration: none;
+	aspect-ratio: 3 / 2;
+	background-color: var(--clr-grey-100);
 
 	&.is-teased {
 		cursor: default;
@@ -22,6 +24,17 @@
 		background: linear-gradient(to bottom, rgba(16, 20, 52, 0.94), transparent);
 	}
 
+	&-overlay-available {
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.2s ease;
+	}
+
+	&:hover &-overlay-available,
+	&:focus-visible &-overlay-available {
+		opacity: 1;
+	}
+
 	&-label {
 		color: var(--clr-yellow-500);
 		font-weight: var(--fw-700);
@@ -29,6 +42,14 @@
 		letter-spacing: 2px;
 
 		@include typo-body-xs;
+	}
+
+	&-title {
+		color: var(--clr-white);
+		text-transform: uppercase;
+
+		@include typo-h5;
+		font-weight: var(--fw-400);
 	}
 
 	&-sold-badge {

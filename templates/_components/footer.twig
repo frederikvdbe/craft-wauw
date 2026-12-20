@@ -7,50 +7,52 @@
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
-<footer class="c-footer container">
-    <div class="c-footer-content">
-        <div class="c-footer-info">
-            {% include "_components/icon" with { icon: "wauw-wordmark" } only %}
+<footer class="c-footer">
+    <div class="c-footer-main container">
+        <div class="c-footer-content">
+            <div class="c-footer-info">
+                {% include "_components/icon" with { icon: "wauw-wordmark" } only %}
 
-            {% if headquarters %}
-                <address class="c-footer-address">
-                    {{ craft.app.addresses.formatAddress(headquarters)|raw }}
-                    {% include "_components/text" with {
-                        text: headquarters.organizationTaxId|default("")
-                    } only %}
-                </address>
-            {% endif %}
+                {% if headquarters %}
+                    <address class="c-footer-address">
+                        {{ craft.app.addresses.formatAddress(headquarters)|raw }}
+                        {% include "_components/text" with {
+                            text: headquarters.organizationTaxId|default("")
+                        } only %}
+                    </address>
+                {% endif %}
 
-            <div class="c-footer-info-extra">
-                {% include "_components/text" with { text: businessInfo.phoneNumberField|default("") } only %}
-                {% include "_components/text" with { text: businessInfo.emailField|default("") } only %}
+                <div class="c-footer-info-extra">
+                    {% include "_components/text" with { text: businessInfo.phoneNumberField|default("") } only %}
+                    {% include "_components/text" with { text: businessInfo.emailField|default("") } only %}
+                </div>
+
+                {% if businessInfo.facebookUrlField|default("") or businessInfo.instagramUrlField|default("") %}
+                    <div class="c-footer-socials">
+                        {% if businessInfo.facebookUrlField|default("") %}
+                            <a href="{{ businessInfo.facebookUrlField }}" class="c-footer-social-link" target="_blank" rel="noopener">
+                                {% include "_components/icon" with { icon: "facebook" } only %}
+                            </a>
+                        {% endif %}
+
+                        {% if businessInfo.instagramUrlField|default("") %}
+                            <a href="{{ businessInfo.instagramUrlField }}" class="c-footer-social-link" target="_blank" rel="noopener">
+                                {% include "_components/icon" with { icon: "instagram" } only %}
+                            </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
             </div>
 
-            {% if businessInfo.facebookUrlField|default("") or businessInfo.instagramUrlField|default("") %}
-                <div class="c-footer-socials">
-                    {% if businessInfo.facebookUrlField|default("") %}
-                        <a href="{{ businessInfo.facebookUrlField }}" class="c-footer-social-link" target="_blank" rel="noopener">
-                            {% include "_components/icon" with { icon: "facebook" } only %}
-                        </a>
-                    {% endif %}
+            {% include "_components/footerNavigation" %}
 
-                    {% if businessInfo.instagramUrlField|default("") %}
-                        <a href="{{ businessInfo.instagramUrlField }}" class="c-footer-social-link" target="_blank" rel="noopener">
-                            {% include "_components/icon" with { icon: "instagram" } only %}
-                        </a>
-                    {% endif %}
+            {% if callToAction %}
+                <div class="c-footer-cta">
+                    {% include "_components/richText" with { text: callToAction } only %}
                 </div>
             {% endif %}
         </div>
-
-        {% include "_components/footerNavigation" %}
-
-        {% if callToAction %}
-            <div class="c-footer-cta">
-                {% include "_components/richText" with { text: callToAction } only %}
-            </div>
-        {% endif %}
-
-        {% include "_components/legalNavigation" %}
     </div>
+
+    {% include "_components/legalNavigation" %}
 </footer>

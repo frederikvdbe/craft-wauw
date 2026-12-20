@@ -12,4 +12,14 @@
 	.c-clickable {
 		width: 100%;
 	}
+
+	&-locked {
+		padding-block: var(--space-10);
+		border-block: 1px solid var(--clr-grey-300);
+
+		.c-clickable {
+			opacity: 1;
+			cursor: default;
+		}
+	}
 }
