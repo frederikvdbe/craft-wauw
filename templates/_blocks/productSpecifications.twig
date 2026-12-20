@@ -46,7 +46,7 @@
             {% include "_components/title" with { title: "Condition", tag: "h3" } only %}
             {% include "_components/richText" with { text: condition } only %}
 
-            {% include "_components/productActions" with { variant } only %}
+            {% include "_components/productActions" with { variant, outOfStock } only %}
 
             {% include "_components/productSecondaryLinks" with { outOfStock, askDavyMonaModalId, bookAViewingModalId } only %}
         </div>

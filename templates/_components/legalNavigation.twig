@@ -6,8 +6,12 @@
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
-<nav class="c-legal-navigation">
+<nav class="c-legal-navigation container">
     <ul class="c-legal-navigation-links">
+        <li class="c-legal-navigation-link c-legal-navigation-copyright">
+            <span>&copy; WAUW.BE BV</span>
+        </li>
+
         {% for link in legalNavigation %}
             <li class="c-legal-navigation-link">
                 {% include "_components/navigationLink" with { link } only %}

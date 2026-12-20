@@ -3,7 +3,7 @@
 {# ======================= #}
 {% set categoryId = craft.app.request.getQueryParam('category')|default('')|trim %}
 {% set page = craft.app.request.getQueryParam('page')|default(1) %}
-{% set perPage = 6 %}
+{% set perPage = 18 %}
 
 {% set productsQuery = craft.products.type('products') %}
 

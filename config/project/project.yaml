@@ -1,4 +1,4 @@
-dateModified: 1797548871
+dateModified: 1797804077
 elementSources:
   craft\commerce\elements\Product:
     -
@@ -508,8 +508,8 @@ email:
   replyToEmail: null
   template: _emails/system.twig
   transportSettings:
-    command: '/usr/local/bin/mailpit sendmail -t --smtp-addr 127.0.0.1:1025'
-  transportType: craft\mail\transportadapters\Sendmail
+    apiKey: $RESEND_API_KEY
+  transportType: superbig\resend\Adapter
 fs:
   brandImages:
     hasUrls: true
@@ -785,7 +785,7 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: E5BFNQOPFUNH3W1LWMRZ20P5
-    schemaVersion: 4.0.121
+    schemaVersion: 4.0.123
     settings:
       ajaxTimeout: 10
       alertEmails: null
@@ -894,11 +894,15 @@ plugins:
     edition: standard
     enabled: true
     schemaVersion: 1.0.0
+  resend:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
   social-login:
     edition: standard
     enabled: true
     licenseKey: STA5WPD48D7FOMX87S0UXPL7
-    schemaVersion: 1.0.4
+    schemaVersion: 1.0.5
     settings:
       cpLoginTemplate: ''
       enableCpLogin: false
