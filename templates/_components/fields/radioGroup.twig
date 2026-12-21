@@ -43,6 +43,7 @@
                 description: "",
                 tooltip: "",
                 price: null,
+                priceAsCurrency: null,
             }|merge(rawOption) %}
 
             {% set optionId = "#{id}-#{loop.index}" %}
@@ -81,7 +82,7 @@
 
                 {% if showPrice %}
                     <span class="c-field-radioGroup-price">
-                        {{ option.price ? "€ #{option.price}" : "Free"|t }}
+                        {{ option.priceAsCurrency ?? (option.price ? option.price|commerceCurrency(currentCurrency(), convert=true) : "Free"|t) }}
                     </span>
                 {% endif %}
             </label>

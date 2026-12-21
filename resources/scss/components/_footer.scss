@@ -2,10 +2,9 @@
 @use "../base/typography" as *;
 
 .c-footer {
-	background-color: var(--clr-yellow-500);
-
 	--container-width: 1600px;
 	--container-bound: 54px;
+	--footer-divider-color: lch(from currentColor l c h / 20%);
 
 	@include styles-below(desktopM) {
 		--container-bound: var(--space-40);
@@ -15,10 +14,15 @@
 		--container-bound: var(--space-20);
 	}
 
+	&-main {
+		position: relative;
+		overflow: hidden;
+		background-color: var(--clr-yellow-500);
+	}
+
 	&-content {
-		padding-top: var(--space-80);
 		display: grid;
-		grid-template-columns: 1fr 1fr 2fr;
+		grid-template-columns: repeat(3, 1fr);
 
 		@include styles-below(desktopM) {
 			grid-template-columns: 1fr 1fr;
@@ -27,16 +31,16 @@
 
 		@include styles-below(tablet) {
 			grid-template-columns: 1fr;
-			padding-top: var(--space-40);
 			row-gap: 0;
 		}
 
 		& > * {
 			padding-inline: var(--space-80);
+			padding-block: var(--space-80);
 
 			&:nth-child(1),
 			&:nth-child(2) {
-				border-right: 1px solid var(--clr-black);
+				border-right: 1px solid var(--footer-divider-color);
 
 				@include styles-below(tablet) {
 					border-right: none;
@@ -49,18 +53,14 @@
 
 			@include styles-below(tablet) {
 				padding-inline: var(--space-20);
-				padding-block: var(--space-30);
-				border-bottom: 1px solid var(--clr-black);
+				padding-block: var(--space-40);
+				border-bottom: 1px solid var(--footer-divider-color);
 
 				&:last-child {
 					border-bottom: none;
 				}
 			}
 		}
-	}
-
-	.c-legal-navigation {
-		grid-column: 1 / -1;
 	}
 
 	&-info {
@@ -74,14 +74,65 @@
 		}
 	}
 
-	.formie-form {
+	&-socials {
+		display: flex;
+		gap: var(--space-10);
+	}
+
+	&-social-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		color: var(--clr-black);
+
+		.c-icon {
+			width: 32px;
+			height: 32px;
+		}
+	}
+
+	&-cta {
+		position: relative;
+		isolation: isolate;
+		align-self: start;
 		max-width: 600px;
 		justify-self: flex-end;
+		text-align: right;
 
 		@include styles-below(desktopM) {
 			grid-column: 1 / -1;
 			max-width: 100%;
 			justify-self: stretch;
+			text-align: left;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			right: -160px;
+			z-index: -1;
+			width: 320px;
+			height: 320px;
+			border-radius: 50%;
+			background-color: var(--clr-white);
+			transform: translateY(-50%);
+
+			@include styles-below(desktopM) {
+				display: none;
+			}
+		}
+
+		.c-rich-text-buttons {
+			display: flex;
+			justify-content: flex-end;
+			margin-top: var(--space-20);
+
+			@include styles-below(desktopM) {
+				justify-content: flex-start;
+			}
 		}
 	}
 }

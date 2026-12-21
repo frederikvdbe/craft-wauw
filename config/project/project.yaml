@@ -1,30 +1,206 @@
-dateModified: 1795353543
+dateModified: 1797804077
 elementSources:
   craft\commerce\elements\Product:
     -
       defaultSort:
-        - postDate
+        - dateCreated
         - desc
-      defaultViewMode: ''
+      defaultViewMode: table
       disabled: false
       key: '*'
       tableAttributes:
-        - uri
-        - defaultPrice
-        - stock
+        - defaultSku
         - status
-        - 'field:2e4cae7a-2d4d-49bb-8f2a-b7ed384b49ef' # SEO/GEO
+        - defaultPrice
+        - defaultPromotionalPrice
+        - stock
+        - variants
+        - 'field:3b61cbaf-c4d9-464e-9b6f-421c7274ea6b' # Eerste publicatiedatum
+        - 'field:08c6825e-986b-4491-9caa-8bcd865439eb' # Verkoopdatum
+        - 'field:208dc56b-ecd0-4104-9ac7-0b65a0490f08' # Consignatieobject
+        - 'field:37880e8a-5d59-4e70-a8dd-d3aa2baf4042' # Einddatum consignatie
       type: native
+    -
+      heading: 'COMMERCIEEL BEHEER'
+      key: 'heading:45a4952c-e538-415b-af06-ad56f4dd884e'
+      type: heading
+    -
+      condition:
+        class: craft\commerce\elements\conditions\products\ProductCondition
+        conditionRules:
+          -
+            class: craft\commerce\elements\conditions\products\ProductVariantStockConditionRule
+            maxValue: ''
+            operator: '>'
+            step: 1
+            uid: 90856bad-47a1-4aa3-99f3-ded11d4d0d07
+            value: '0'
+        elementType: craft\commerce\elements\Product
+        fieldContext: global
+      defaultSort:
+        - 'field:3b61cbaf-c4d9-464e-9b6f-421c7274ea6b' # Eerste publicatiedatum
+        - desc
+      defaultViewMode: ''
+      key: 'custom:61bfe9f6-a915-4a33-a1dd-06701292e0bd'
+      label: 'Available Now'
+      tableAttributes:
+        - defaultSku
+        - status
+        - defaultPrice
+        - defaultPromotionalPrice
+        - stock
+        - 'field:3b61cbaf-c4d9-464e-9b6f-421c7274ea6b' # Eerste publicatiedatum
+        - 'field:208dc56b-ecd0-4104-9ac7-0b65a0490f08' # Consignatieobject
+        - 'field:37880e8a-5d59-4e70-a8dd-d3aa2baf4042' # Einddatum consignatie
+      type: custom
+    -
+      condition:
+        class: craft\commerce\elements\conditions\products\ProductCondition
+        conditionRules:
+          -
+            class: craft\fields\conditions\DateFieldConditionRule
+            endDate: null
+            fieldUid: 08c6825e-986b-4491-9caa-8bcd865439eb # Verkoopdatum
+            layoutElementUid: 13caa1eb-cc58-4d2f-a71a-5e32b120c998
+            periodType: daysAgo
+            periodValue: null
+            rangeType: notempty
+            startDate: null
+            uid: 0d9cd53d-4131-4861-b5c0-60c9c47a1dc7
+        elementType: craft\commerce\elements\Product
+        fieldContext: global
+      defaultSort:
+        - 'field:08c6825e-986b-4491-9caa-8bcd865439eb' # Verkoopdatum
+        - desc
+      defaultViewMode: ''
+      key: 'custom:0192ccac-37dc-413a-8c1a-3047ee693c39'
+      label: Sold
+      tableAttributes:
+        - defaultSku
+        - status
+        - defaultPrice
+        - defaultPromotionalPrice
+        - stock
+        - 'field:3b61cbaf-c4d9-464e-9b6f-421c7274ea6b' # Eerste publicatiedatum
+        - 'field:08c6825e-986b-4491-9caa-8bcd865439eb' # Verkoopdatum
+        - 'field:208dc56b-ecd0-4104-9ac7-0b65a0490f08' # Consignatieobject
+        - 'field:3c39e5ba-9a02-473f-bf26-7819a8b4109d' # Consignatiecommissie
+      type: custom
+    -
+      condition:
+        class: craft\commerce\elements\conditions\products\ProductCondition
+        elementType: craft\commerce\elements\Product
+        fieldContext: global
+      defaultSort:
+        - dateCreated
+        - desc
+      defaultViewMode: ''
+      key: 'custom:cd4a685c-13cb-4d63-8f87-dc091629fac3'
+      label: 'Niet gepubliceerd'
+      tableAttributes:
+        - defaultSku
+        - status
+        - defaultPrice
+        - defaultPromotionalPrice
+        - stock
+        - dateCreated
+        - 'field:3b61cbaf-c4d9-464e-9b6f-421c7274ea6b' # Eerste publicatiedatum
+        - 'field:208dc56b-ecd0-4104-9ac7-0b65a0490f08' # Consignatieobject
+      type: custom
+    -
+      heading: CONSIGNATIEBEHEER
+      key: 'heading:77980808-2d2f-4f56-975b-7a466372f0ca'
+      type: heading
+    -
+      condition:
+        class: craft\commerce\elements\conditions\products\ProductCondition
+        conditionRules:
+          -
+            class: craft\fields\conditions\LightswitchFieldConditionRule
+            fieldUid: 208dc56b-ecd0-4104-9ac7-0b65a0490f08 # Consignatieobject
+            layoutElementUid: 3f51fa0b-c236-4aa3-a429-5b8f14c16ddd
+            uid: d50f0c7f-e50a-4960-9479-37d68eb458af
+            value: true
+        elementType: craft\commerce\elements\Product
+        fieldContext: global
+      defaultSort:
+        - 'field:37880e8a-5d59-4e70-a8dd-d3aa2baf4042' # Einddatum consignatie
+        - asc
+      defaultViewMode: ''
+      key: 'custom:fbea52d7-3073-4097-b4d8-8137a00ccc8b'
+      label: Consignatieobjecten
+      tableAttributes:
+        - defaultSku
+        - status
+        - defaultPrice
+        - defaultPromotionalPrice
+        - stock
+        - 'field:3c39e5ba-9a02-473f-bf26-7819a8b4109d' # Consignatiecommissie
+        - 'field:3b61cbaf-c4d9-464e-9b6f-421c7274ea6b' # Eerste publicatiedatum
+        - 'field:37880e8a-5d59-4e70-a8dd-d3aa2baf4042' # Einddatum consignatie
+        - 'field:08c6825e-986b-4491-9caa-8bcd865439eb' # Verkoopdatum
+        - 'field:d4c48d11-b03d-4b8e-b3eb-8e2f431d3893' # Consignatieovereenkomst
+      type: custom
+    -
+      condition:
+        class: craft\commerce\elements\conditions\products\ProductCondition
+        conditionRules:
+          -
+            class: craft\fields\conditions\LightswitchFieldConditionRule
+            fieldUid: 208dc56b-ecd0-4104-9ac7-0b65a0490f08 # Consignatieobject
+            layoutElementUid: 3f51fa0b-c236-4aa3-a429-5b8f14c16ddd
+            uid: b3b27c28-aa40-470f-aaf3-62e070fa5c1b
+            value: true
+          -
+            class: craft\fields\conditions\DateFieldConditionRule
+            endDate: null
+            fieldUid: 37880e8a-5d59-4e70-a8dd-d3aa2baf4042 # Einddatum consignatie
+            layoutElementUid: 3e1c5e80-6efe-4e55-8334-acba5a1a4aa5
+            periodType: daysAgo
+            periodValue: 1.0
+            rangeType: before
+            startDate: null
+            uid: 4bb8b086-789a-4fa8-9f46-54a66df54353
+          -
+            class: craft\fields\conditions\DateFieldConditionRule
+            endDate: null
+            fieldUid: 08c6825e-986b-4491-9caa-8bcd865439eb # Verkoopdatum
+            layoutElementUid: 13caa1eb-cc58-4d2f-a71a-5e32b120c998
+            periodType: daysAgo
+            periodValue: null
+            rangeType: empty
+            startDate: null
+            uid: 20064fdf-447f-4b80-9553-c945ef2c7101
+        elementType: craft\commerce\elements\Product
+        fieldContext: global
+      defaultSort:
+        - 'field:37880e8a-5d59-4e70-a8dd-d3aa2baf4042' # Einddatum consignatie
+        - asc
+      defaultViewMode: ''
+      key: 'custom:ae603284-8eca-453e-b143-42c95eef07a3'
+      label: 'Consignatie verlopen'
+      tableAttributes:
+        - defaultSku
+        - status
+        - defaultPrice
+        - defaultPromotionalPrice
+        - stock
+        - 'field:3c39e5ba-9a02-473f-bf26-7819a8b4109d' # Consignatiecommissie
+        - 'field:3b61cbaf-c4d9-464e-9b6f-421c7274ea6b' # Eerste publicatiedatum
+        - 'field:37880e8a-5d59-4e70-a8dd-d3aa2baf4042' # Einddatum consignatie
+        - 'field:08c6825e-986b-4491-9caa-8bcd865439eb' # Verkoopdatum
+        - 'field:d4c48d11-b03d-4b8e-b3eb-8e2f431d3893' # Consignatieovereenkomst
+      type: custom
     -
       heading: 'Product Types'
       key: 'heading:5e9b04f2-95f1-45f8-a258-4b3f11914320'
       type: heading
     -
       defaultSort:
-        - structure
+        - id
         - asc
       defaultViewMode: ''
-      disabled: false
+      disabled: true
       key: 'productType:7f11ae8a-7fe3-4b61-83d3-2239b81de7dd' # Products
       tableAttributes:
         - defaultSku
@@ -67,7 +243,7 @@ elementSources:
         - postDate
         - desc
       defaultViewMode: ''
-      disabled: true
+      disabled: false
       key: '*'
       page: Entries
       tableAttributes:
@@ -134,6 +310,21 @@ elementSources:
         - status
       type: native
     -
+      defaultSort:
+        - postDate
+        - desc
+      defaultViewMode: ''
+      disabled: false
+      key: 'section:4fbea5f3-6b3d-4f99-a00f-23f86a389701' # VIP previews
+      page: Entries
+      tableAttributes:
+        - 'field:67b1cdd0-c001-4140-93f1-ff43c67116b5' # Products
+        - postDate
+        - revisionCreator
+        - status
+        - link
+      type: native
+    -
       heading: Categories
       key: 'heading:0c087d6b-31f8-4a14-871e-79d774b1b506'
       page: Entries
@@ -154,6 +345,10 @@ elementSources:
         - link
       type: native
     -
+      key: 'section:309a1119-6cd5-4b32-b753-d028b656eeb4' # Designers
+      page: Entries
+      type: native
+    -
       defaultSort:
         - structure
         - asc
@@ -169,10 +364,77 @@ elementSources:
         - link
       type: native
     -
-      heading: Globals
-      key: 'heading:ce82854a-18c8-433b-ac41-f6fd1bb5556c'
-      page: Globals
-      type: heading
+      condition:
+        class: craft\elements\conditions\entries\EntryCondition
+        conditionRules:
+          -
+            class: craft\elements\conditions\entries\SectionConditionRule
+            operator: in
+            uid: 144de9e5-c57c-4b07-9d09-d072ac06ce0e
+            values:
+              - 7f085aa7-fb79-446f-a770-c39893f01147 # Member zone
+        elementType: craft\elements\Entry
+        fieldContext: global
+      defaultSort:
+        - id
+        - asc
+      defaultViewMode: ''
+      key: 'custom:37fd0197-0b2d-4954-9efa-9e249276d284'
+      label: 'Member zone'
+      page: Global
+      tableAttributes:
+        - dateUpdated
+        - revisionCreator
+        - status
+      type: custom
+    -
+      condition:
+        class: craft\elements\conditions\entries\EntryCondition
+        conditionRules:
+          -
+            class: craft\elements\conditions\entries\SectionConditionRule
+            operator: in
+            uid: ab025b69-aa2d-4430-aef7-31d46fa2a0af
+            values:
+              - 06a64c4c-c4ec-498f-a14b-4bedf161e58a # Book a viewing
+        elementType: craft\elements\Entry
+        fieldContext: global
+      defaultSort:
+        - id
+        - asc
+      defaultViewMode: ''
+      key: 'custom:6a8473d1-5f50-431f-8113-a768cbeed77b'
+      label: 'Book a viewing'
+      page: Global
+      tableAttributes:
+        - dateUpdated
+        - revisionCreator
+        - status
+      type: custom
+    -
+      condition:
+        class: craft\elements\conditions\entries\EntryCondition
+        conditionRules:
+          -
+            class: craft\elements\conditions\entries\SectionConditionRule
+            operator: in
+            uid: ec94a4d9-6f4d-4249-85f1-2f381f1d14b3
+            values:
+              - 6c1c617c-d723-42a8-8ea0-bec2d8291f1d # Business info
+        elementType: craft\elements\Entry
+        fieldContext: global
+      defaultSort:
+        - id
+        - asc
+      defaultViewMode: ''
+      key: 'custom:c3730f6d-e2b3-4b53-b4b4-653520617eac'
+      label: 'Business info'
+      page: Global
+      tableAttributes:
+        - dateUpdated
+        - revisionCreator
+        - status
+      type: custom
     -
       condition:
         class: craft\elements\conditions\entries\EntryCondition
@@ -191,9 +453,10 @@ elementSources:
       defaultViewMode: ''
       key: 'custom:2ef794d2-0755-4c56-ba85-b92988723ad6'
       label: Header
-      page: Globals
+      page: Global
       tableAttributes:
         - dateUpdated
+        - revisionCreator
         - status
       type: custom
     -
@@ -214,35 +477,30 @@ elementSources:
       defaultViewMode: ''
       key: 'custom:b1c91a22-d74b-496b-8340-3b6978a85467'
       label: Footer
-      page: Globals
+      page: Global
       tableAttributes:
         - dateUpdated
+        - revisionCreator
         - status
       type: custom
+  verbb\formie\elements\Form:
     -
-      condition:
-        class: craft\elements\conditions\entries\EntryCondition
-        conditionRules:
-          -
-            class: craft\elements\conditions\entries\SectionConditionRule
-            operator: in
-            uid: ec94a4d9-6f4d-4249-85f1-2f381f1d14b3
-            values:
-              - 6c1c617c-d723-42a8-8ea0-bec2d8291f1d # Contact info
-        elementType: craft\elements\Entry
-        fieldContext: global
       defaultSort:
-        - id
-        - asc
+        - title
+        - desc
       defaultViewMode: ''
-      key: 'custom:c3730f6d-e2b3-4b53-b4b4-653520617eac'
-      label: 'Contact info'
-      page: Globals
-      tableAttributes: '-'
-      type: custom
+      disabled: false
+      key: '*'
+      tableAttributes:
+        - handle
+        - usageCount
+        - dateUpdated
+        - updatedBy
+        - status
+      type: native
 elementSourcesPages:
   craft\elements\Entry:
-    Globals:
+    Global:
       icon: earth-europe
 email:
   fromEmail: hello@frederikvd.be
@@ -250,8 +508,8 @@ email:
   replyToEmail: null
   template: _emails/system.twig
   transportSettings:
-    command: '/usr/local/bin/mailpit sendmail -t --smtp-addr 127.0.0.1:1025'
-  transportType: craft\mail\transportadapters\Sendmail
+    apiKey: $RESEND_API_KEY
+  transportType: superbig\resend\Adapter
 fs:
   brandImages:
     hasUrls: true
@@ -260,6 +518,13 @@ fs:
       path: '@webroot/uploads/brands'
     type: craft\fs\Local
     url: '@web/uploads/brands'
+  consignmentDocuments:
+    hasUrls: false
+    name: 'Consignment documents'
+    settings:
+      path: '@root/private/consignment-documents'
+    type: craft\fs\Local
+    url: null
   productImages:
     hasUrls: true
     name: 'Product images'
@@ -292,103 +557,192 @@ mcp:
   route: /cms/mcp
 meta:
   __names__:
+    0b55d0ed-a7fa-4de6-91fa-52b9f19709d6: 'Design & geschiedenis' # Design & geschiedenis
     0b3110ba-6ae7-4004-9171-46aff8f33209: English # English
+    0ce809af-bf19-449a-9009-7f877bb2dc2f: Ondernemingsnummer # Ondernemingsnummer
+    0dcc8f51-d481-40e0-bd00-f20f41ad4a28: 'Credit Note' # Credit Note
     00e1d9bb-51b9-4ebf-847e-a089feaef726: 'Public Schema' # Public Schema
+    1a1f5365-0c11-42c9-b7db-80bc36afc96c: Factuurdatum # Factuurdatum
+    1ca713bf-5a19-4160-89a1-1b031d7d0913: 'Collection Receipt' # Collection Receipt
+    1d92c4b1-28ca-4cba-8a94-3a659fea6d4f: Diepte # Diepte
     2ad1794e-7b24-4662-b2ac-142c09d23a7a: Footer # Footer
     2b8c096e-8810-4a19-8e7d-f66703ed0052: Buttons # Buttons
     2c09a066-2d09-4894-9cf7-1922b6e62972: Architecten # Architecten
     2e4cae7a-2d4d-49bb-8f2a-b7ed384b49ef: SEO/GEO # SEO/GEO
+    2ebfc3d3-270a-40f3-afe5-029c2eed36f9: 'Date & time' # Date & time
     3a4636ce-ae5f-41b6-a380-04d42765f6a7: Customers # Customers
+    3b61cbaf-c4d9-464e-9b6f-421c7274ea6b: 'Eerste publicatiedatum' # Eerste publicatiedatum
     3c7c40af-cf57-47c9-baf9-3e62b39faa21: 'Awaiting payment' # Awaiting payment
+    3c39e5ba-9a02-473f-bf26-7819a8b4109d: Consignatiecommissie # Consignatiecommissie
+    3d6f40c2-81b2-40c1-bf68-d7b49e84ee6c: 'Order Confirmation' # Order Confirmation
+    3df7cd7e-38af-4551-befa-7187ad97fa26: 'Preparing shipment' # Preparing shipment
     3e23ed5e-c5f7-4239-8231-35dae44d6660: Dummy # Dummy
+    3e94ff4a-e375-4739-8f3a-124d593e2e79: Hotspot # Hotspot
     3fc8091f-6100-4e21-9772-9aa96d4b73c0: 'Product key' # Product key
-    4a0a43e5-9908-4d63-9932-ffe768ba759f: Images # Images
+    4a0a43e5-9908-4d63-9932-ffe768ba759f: "Productfoto's" # Productfoto's
     4aad4683-55c2-4afb-93f2-868861a351c4: 'Ready for pickup' # Ready for pickup
     4af771ab-834f-4cc3-9a60-b4fdbdbce401: Header # Header
     4d4e98c2-fca0-4fdd-8ce1-2279af868c67: Brand # Brand
     4ec8e2d1-be47-4353-a111-6528444a3b5d: Shipped # Shipped
+    4fbea5f3-6b3d-4f99-a00f-23f86a389701: 'VIP previews' # VIP previews
+    5a5822dd-1c68-44a5-aee4-0501b0bd16b1: "Detailfoto's" # Detailfoto's
+    5b9c8271-3216-4764-b287-24c4bb4d19d2: 'Book a viewing' # Book a viewing
     5b185af0-6204-4ae7-8d25-bf9ef8208ad0: 'Home page' # Home page
     5da1261c-a4aa-4c7a-b935-e6b11559a8d3: 'Gewaardeerde klanten' # Gewaardeerde klanten
+    5e2dbb71-812d-483e-b3ed-a929483b7b73: 'Order confirmed' # Order confirmed
+    5fc6d5c1-82a4-4206-8b93-d279dd82cfb8: Breedte # Breedte
+    06a64c4c-c4ec-498f-a14b-4bedf161e58a: 'Book a viewing' # Book a viewing
     6a670d1f-08c6-4670-a8d8-30615c588e2f: Button # Button
-    6c1c617c-d723-42a8-8ea0-bec2d8291f1d: 'Contact info' # Contact info
+    6c1c617c-d723-42a8-8ea0-bec2d8291f1d: 'Business info' # Business info
     6c2300c1-04d5-457d-8dbb-63028864215f: 'Awaiting pickup' # Awaiting pickup
     6e5bf3fd-5e1c-4a52-8612-8a9c82be728d: Nederlands # Nederlands
+    6f38cb1a-f8f9-4b9b-9a73-83055aa30800: 'Navigation link list' # Navigation link list
     7af71e61-e230-4285-b866-ec48801856d5: Français # Français
+    7bd67a8e-c793-4aa9-85e5-df6b4e5b0dc9: 'Credit note' # Credit note
     7eabb132-a190-4ec0-8eb5-43613fe902ed: 'Navigation links' # Navigation links
+    7f085aa7-fb79-446f-a770-c39893f01147: 'Member zone' # Member zone
     7f11ae8a-7fe3-4b61-83d3-2239b81de7dd: Products # Products
     7f1122a8-64c1-450d-9ac3-63cfad4e623d: Category # Category
     8a1b756e-f3c4-458d-a955-f955bc88b4d8: Draft # Draft
+    8a6dce51-3f36-4766-960a-b8e3e5a205cb: Designers # Designers
+    08c6825e-986b-4491-9caa-8bcd865439eb: Verkoopdatum # Verkoopdatum
     8c994610-9c3a-4b18-8ab5-8e1e5334089b: Lightspeed # Lightspeed
     8da35481-725f-47fa-8876-76c117309522: 'Product categories' # Product categories
+    8f7c15ec-dc48-4fd3-9061-28994b1235fa: Onderdeel # Onderdeel
     9a80c602-8f9a-47fa-9f77-bec83a7c2418: Image # Image
     9a73018d-125f-47b1-9afa-e08cbc48a6ac: Anchor # Anchor
-    9b1b47e9-9107-4b83-8227-b3cd889bedcf: 'Contact info' # Contact info
-    9da47733-7d57-41a1-a8d2-21647c21bf1d: 'Company number' # Company number
+    9b1b47e9-9107-4b83-8227-b3cd889bedcf: 'Business info' # Business info
+    9cc81f16-8feb-41fa-8c17-361677d00985: Designer # Designer
+    9d7653ac-dd12-46eb-97e7-44d188e32328: Hoogte # Hoogte
     12f1523e-de84-4e0f-9c1a-c47fdc071991: 'Contact Form' # Contact Form
+    16dc0dda-a8fc-4684-9a1b-4c4982fee626: 'Klanten overschrijving toestaan' # Klanten overschrijving toestaan
+    16f9ce8d-9874-4424-bb5d-1314d2acbff0: 'Shop the Look hotspots' # Shop the Look hotspots
     23bc0810-e9d7-499e-8398-83de3788b62c: Blocks # Blocks
+    28a16e0a-0f1a-48de-b22f-2801419c879c: Content # Content
     28fb50aa-e48c-45b4-b2ad-78a1d6255801: Products # Products
     29c263bc-c906-4bb4-af23-8671e323dbf5: 'Product image' # Product image
-    33d8854e-fe4a-4f83-a6b1-57cc2f3125a0: Birthdate # Birthdate
     39dae8e0-9ae7-4d95-9088-aa5a0af11cbe: Images # Images
     48a3d45e-b4f5-49f2-a960-94adcb851007: Spacing # Spacing
     48db8f35-32dc-4acd-985d-1895e5dc6eaa: Guests # Guests
+    60d7e787-f75a-4d35-9e51-76a52df58275: 'Shipping confirmation' # Shipping confirmation
+    67b1cdd0-c001-4140-93f1-ff43c67116b5: Products # Products
+    67cb6e44-2616-45cd-be69-60842ffe28f0: 'Klantreferentie / PO-nummer' # Klantreferentie / PO-nummer
+    71eb8871-e329-4c13-8ba0-ed061fc068ec: 'Designer & fabrikant' # Designer & fabrikant
     78f386d8-ccbe-4fa9-b24b-f527005175e6: Uploads # Uploads
     83c8e18f-fe7a-4327-b157-3dca15735bac: 'Shipment status' # Shipment status
-    86ac5424-b08e-4c43-b203-dda2ce4318e3: 'Short description' # Short description
     87f0b4b9-5ec2-4af6-8060-1add2afd3e01: 'External URL' # External URL
+    89e75cf9-127a-44c0-b7bc-a6d50c8b27f1: 'Contactgegevens eigenaar' # Contactgegevens eigenaar
+    94d944a9-839d-4ac8-b5fd-f270ab660b99: 'Conditie & patina' # Conditie & patina
+    208dc56b-ecd0-4104-9ac7-0b65a0490f08: Consignatieobject # Consignatieobject
     263a5658-820c-41a2-9395-b554e4953bce: 'Customer type' # Customer type
     280aeab8-8a93-4580-a007-3eb8823f9513: Image # Image
+    309a1119-6cd5-4b32-b753-d028b656eeb4: Designers # Designers
     325e4201-c4d6-48f3-9d0c-86102d4741e3: 'Navigation link' # Navigation link
     361e9e04-285d-424f-b461-fef61b5765b2: 'Brand images' # Brand images
+    365d2ae4-4ca6-4714-9c8d-ea741ae979c6: 'Reel video' # Reel video
+    418f2098-12a5-4eb8-b2d2-dcb1a631058a: Aankoopdatum # Aankoopdatum
     505e28a0-aaf1-43d3-bf84-fce0f6aea14b: 'Lightspeed ID' # Lightspeed ID
+    0630ec9c-373a-405c-9859-cdf53aa17b06: 'Cancellation confirmation' # Cancellation confirmation
     806b3d3a-b1de-4f98-92eb-af1c18bb8108: 'Awaiting shipment' # Awaiting shipment
     841b576a-8964-4701-ac7a-8789c2ee20d1: 'Primary navigation' # Primary navigation
     883ee07a-821a-4772-acaf-e9a78ff34015: 'Footer navigation' # Footer navigation
     900c896d-0e56-4089-93bf-b658cff2b95f: Brands # Brands
+    918c7251-5153-4894-84a8-4228dfc29dfa: 'Ready for pickup' # Ready for pickup
     1375ad16-04b6-4c7f-97fb-8a8d24d288a1: 'Media bestanden' # Media bestanden
+    1411f4fc-e859-4a33-bf0f-d253cc14cbee: 'Bank Transfer' # Bank Transfer
+    1563c07f-d607-43e6-8eee-84762b849a72: Delivered # Delivered
     4381ddb2-8940-4d25-8e42-5a770b533b71: 'Single line text' # Single line text
     4873bc46-6c2c-4e5a-8e84-cb8e312f20ad: Buttons # Buttons
+    6537c710-35ce-461d-8916-ecdfba5b2687: Bank # Bank
+    7239a1d8-7c85-4eb7-b41a-57a5171de2f9: 'Hero media' # Hero media
     7947a42a-167a-4d11-a4c2-dcf9fa46eb65: 'Button variant' # Button variant
+    7999c810-01d4-4315-a23c-55943492da58: Invoice # Invoice
     8694ab8e-0843-4dd6-a487-9c714713b5fa: WAUW # WAUW
+    8942a681-23a7-4c8c-be02-13d3027e44bd: Aantal # Aantal
     09747a1d-81b5-43e9-9217-a3b2e06beb89: Categories # Categories
-    52649fa3-85e6-4725-9f40-699b1f061dd4: 'Navigation links list' # Navigation links list
-    72688bf2-9dcf-4032-9899-7d39ab1986f0: 'Navigation link + menu' # Navigation link + menu
-    75069bbd-1332-4c8e-ac47-28324d336d36: 'Invoice numbers' # Invoice numbers
+    18376c94-ec9b-4d76-a308-6eba6b5e1290: 'Payment instructions' # Payment instructions
+    32030f5c-c8af-40cc-a3ff-4eb435c29c33: 'Featured slider' # Featured slider
+    37880e8a-5d59-4e70-a8dd-d3aa2baf4042: 'Einddatum consignatie' # Einddatum consignatie
+    52826d4a-c17a-4f72-a8f1-b40ba8cfedbe: 'Teaser image' # Teaser image
     92591f88-9d22-4b46-8cea-aaaee89e8549: Archived # Archived
-    96747e9b-bba0-4c0b-bf51-99c294068b93: Video # Video
     704846e3-cfa0-4a1f-8f8f-f65b73c9de47: Text # Text
     1383796c-c497-4943-94f8-10173287ff1c: Lightswitch # Lightswitch
+    9636923e-7c12-4a7c-81af-8f3848c8c248: 'Packing List' # Packing List
     12957444-6e55-49bf-acc1-494d6c90f761: Primary # Primary
+    28803454-9b41-4266-b96d-033f02c641bc: Conditiedetails # Conditiedetails
     41893669-183e-4f95-9dd9-254bf1342b1f: Date # Date
+    43455149-1d11-4229-af75-f153e4f268c4: Aankoopprijs # Aankoopprijs
+    61972660-b5e6-4c11-92fa-f4e4f4e87477: 'Gekoppeld product' # Gekoppeld product
     89865385-579d-42d4-a578-48a011a9342a: 'Picked up' # Picked up
+    93260720-a743-4e22-8a3a-87f323fa9a0c: Diameter # Diameter
+    a1a01ee0-057b-41af-b013-3860b9291910: 'Delivery confirmation' # Delivery confirmation
     a6ca9637-b600-4055-806f-e672ad03c6e0: Header # Header
+    a9f0271b-a182-4acd-997f-6f6455b30f6c: Sfeerfoto # Sfeerfoto
     a39dbc9c-b032-49c9-a591-538a0363dee5: 'Specification sheets' # Specification sheets
     a41c652a-eb3b-48a1-8a47-f9e2f617e3d1: Cancelled # Cancelled
+    a736266c-d5f2-4388-a231-bf0569335293: 'Proforma Invoice' # Proforma Invoice
     a3045613-418c-483e-a666-fb4269b18c80: URL # URL
     aa95f819-8179-4afd-8972-f3d4b77f3056: Button # Button
     aa81478e-752d-4fbd-b670-ea469cfe058c: 'Product images' # Product images
+    b0490b41-40e5-42cc-84bf-b95c9a44292a: 'Withdrawal confirmation' # Withdrawal confirmation
+    b1b9c701-0058-4510-beff-15b249bae8a6: 'Tax ID status' # Tax ID status
+    b4bb11a3-b4c3-42e2-945e-9fc166a4cb90: 'Meerdere onderdelen' # Meerdere onderdelen
     b6eaa061-d417-41eb-8ec0-acc8c19d1378: Media # Media
+    b7acc89e-c616-4c9f-ad1d-9919205488eb: 'Naam / bedrijfsnaam' # Naam / bedrijfsnaam
+    b7ce4c27-8e91-44d7-9e57-1efb5d1d606c: Productieperiode # Productieperiode
     b42148d9-c345-4a66-bb6d-085a6d131b74: Products # Products
+    b9849292-1e01-4ace-98dd-798750053e20: 'Shop the Look' # Shop the Look
     ba7f6370-bf87-4b80-8ed1-8d53cf300b28: Brand # Brand
+    bcd0f51d-3e92-4db8-a477-8f9d939e1cc4: Reserved # Reserved
     bdbaeeef-48be-47ec-b4a5-9e20ff4972fa: Address # Address
+    be4bd8d6-59f3-43df-8a09-e7c7cf6f4160: 'Commercial Invoice' # Commercial Invoice
+    bee34393-040f-4845-9bac-ab82b83b9598: 'Werkelijke transportkosten' # Werkelijke transportkosten
     bf0dd2be-2cfa-4d53-b743-74d5a8243443: Active # Active
+    c1f6cdd3-f2a1-427f-94f1-43cf0d9bd10b: Conditie # Conditie
     c4e7dc45-ce6e-46dd-9299-2929fcf3c89d: 'Media bestand' # Media bestand
     c49989a6-437b-4760-bf96-1a5f55ec3ce3: Gender # Gender
     ca6f639a-12fb-4ecd-8e43-1c9b5e863711: Spacing # Spacing
+    ce1c10ef-c659-4aa8-9388-a027460f9fc6: 'VIP preview' # VIP preview
+    cf4b347c-0bd2-4a35-8d9f-ea3c75458f8c: Pro-formanummer # Pro-formanummer
     d0499f4d-e39e-4fab-80c5-595fadbfcf91: 'Multiline text' # Multiline text
     d1ab0c28-7124-4171-99dd-27b8f9805017: 'Rich Text' # Rich Text
+    d1d1ff79-342b-4d60-9cc0-064bc9dc1fb2: Aankoopstap # Aankoopstap
+    d4c48d11-b03d-4b8e-b3eb-8e2f431d3893: Consignatieovereenkomst # Consignatieovereenkomst
     d7e8d0bc-8052-499d-99b8-d622687dfee7: 'Extra page' # Extra page
+    d24e2e86-15c7-448c-8a7f-efcebeff3a5d: Telefoonnummer # Telefoonnummer
     dadd71bc-7f88-40e2-9d64-d59c8af94500: Withdrawn # Withdrawn
     dba87475-a4e6-4b5e-9b21-5cb3156adbe0: Footer # Footer
     dddd81ec-01f4-4458-b05e-1aefd414cd66: Media # Media
+    de94f96b-3c71-47c0-8915-bbd70a3e13a0: Zithoogte # Zithoogte
+    deb7e912-d1d6-47ad-929b-2a5a9cf068ad: Availability # Availability
+    e0879c77-ee0b-40d2-bd53-5140df78346f: Ontwerpperiode # Ontwerpperiode
+    e3a4f394-a9dc-4bc6-a8e2-1aa6b5f6380d: Facturatiestatus # Facturatiestatus
+    e3e096c8-de21-4d20-8810-614516ad871c: Materialen # Materialen
     e7c8d162-2de2-4ce8-bf03-5b10772f250b: 'Legal navigation' # Legal navigation
     e7f650f0-adf2-4ec9-95af-8db8542b1931: Title # Title
+    e10e7586-f87a-4532-a0bf-9df167cc7ebb: 'Land van herkomst' # Land van herkomst
+    e54fed0d-fbe7-41fe-bf1b-e19a9778858b: E-mailadres # E-mailadres
+    e62a3747-dbb0-41b3-a4af-32ecdbdb1774: 'Consignment documents' # Consignment documents
+    e75cd866-dd72-4fdf-ad14-9ad27e1f96a1: 'Startdatum consignatie' # Startdatum consignatie
     e669b53c-0b3d-4e93-ad38-5a452a101978: Mollie # Mollie
+    e68374dc-d8a2-49a6-94ea-19e9a9b2d75e: 'Member zone' # Member zone
+    ea481b2c-3fe9-4359-9e45-577778cff188: Prijsweergave # Prijsweergave
     eb0d0935-3bc1-4cf1-86d9-275a753716de: 'Extra pages' # Extra pages
-    f00a70c6-aa1e-4071-8916-4d0c690c5c66: 'Customer comment' # Customer comment
+    ec0fd79c-06c8-418c-bc5e-5d4f38764847: 'Payment request' # Payment request
+    edfcfa1e-5b8f-4eaa-bb9d-366030876a4b: Designer # Designer
+    ee889e22-a563-4e3c-9b4c-a53e9b481802: 'Product description' # Product description
     f1b1f216-76e4-4246-a0ca-5c1545903517: New # New
+    f1c62afc-98bf-42b4-95b8-51b27e3dfbde: 'Over het object' # Over het object
+    f4d18be7-6467-4229-aced-2935b64db45a: 'Interne opmerkingen' # Interne opmerkingen
+    f6c6c65b-52d7-46fc-96eb-eeabac76ac63: Yuki-status # Yuki-status
+    f6fa67b0-7f98-4cbf-83ad-12ae86a8940e: 'New order (internal)' # New order (internal)
     f45ac18d-2903-4e31-8db0-5d1658a1c101: 'External URL' # External URL
+    f62c638f-a62b-400c-8e6d-e679db245020: Icoon # Icoon
+    f88a81d1-30b1-4ca5-b5fc-7570f92728e3: 'Adres eigenaar' # Adres eigenaar
+    f521a272-ed77-4b42-b0a8-52846739eb00: 'Afmetingen per onderdeel' # Afmetingen per onderdeel
     f3996e6e-c0b1-4e36-87e5-a7102b6061b6: 'Home page' # Home page
+    f9939487-86a7-4e99-a4e9-e43d2a69f515: Peppol-status # Peppol-status
+    fd659446-1f90-40b0-ab35-5dacfcdcd633: 'Delivery Note' # Delivery Note
     fff6fb9b-173c-4adf-a139-9bc40669780d: 'VIP Members' # VIP Members
 plugins:
   ckeditor:
@@ -399,7 +753,7 @@ plugins:
     edition: pro
     enabled: true
     licenseKey: FFYYQS5JS7LR8T0HO965MUBR
-    schemaVersion: 5.7.0.0
+    schemaVersion: 5.7.0.2
   commerce-mollie:
     edition: standard
     enabled: true
@@ -431,7 +785,7 @@ plugins:
     edition: standard
     enabled: true
     licenseKey: E5BFNQOPFUNH3W1LWMRZ20P5
-    schemaVersion: 4.0.113
+    schemaVersion: 4.0.123
     settings:
       ajaxTimeout: 10
       alertEmails: null
@@ -540,11 +894,15 @@ plugins:
     edition: standard
     enabled: true
     schemaVersion: 1.0.0
+  resend:
+    edition: standard
+    enabled: true
+    schemaVersion: 1.0.0
   social-login:
     edition: standard
     enabled: true
     licenseKey: STA5WPD48D7FOMX87S0UXPL7
-    schemaVersion: 1.0.3
+    schemaVersion: 1.0.5
     settings:
       cpLoginTemplate: ''
       enableCpLogin: false

@@ -1,0 +1,98 @@
+columnSuffix: null
+handle: yukiStatusField
+instructions: 'Interne opvolging van de boekhoudkundige synchronisatie met Yuki.'
+name: Yuki-status
+searchable: true
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'Niet van toepassing'
+        -
+          - value
+          - notApplicable
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#c2c2c2'
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - 'Te synchroniseren'
+        -
+          - value
+          - pending
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#fcff33'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Doorgestuurd
+        -
+          - value
+          - sent
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#26b9f7'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Verwerkt in Yuki'
+        -
+          - value
+          - processed
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#77f83f'
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Synchronisatiefout
+        -
+          - value
+          - error
+        -
+          - icon
+          - ''
+        -
+          - color
+          - '#fd2b2b'
+        -
+          - default
+          - ''
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: 'Wordt later automatisch bijgewerkt door de Yuki-koppeling.'

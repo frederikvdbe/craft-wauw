@@ -1,0 +1,11 @@
+{% set documentTitle = "Delivery Note"|t %}
+{% set documentNumber = order.reference %}
+{% set documentDate = now %}
+{% extends "_pdfs/_base.twig" %}
+
+{% block content %}
+    {% include "_pdfs/_parties.twig" with {showBilling: false, showShipping: true} %}
+    {% include "_pdfs/_lineItems.twig" with {showPrices: false} %}
+
+    <div class="legal-notice">{{ "This document does not show sale prices."|t }}</div>
+{% endblock %}

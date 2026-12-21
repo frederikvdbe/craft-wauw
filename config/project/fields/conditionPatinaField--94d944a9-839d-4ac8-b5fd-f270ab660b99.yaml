@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: conditionPatinaField
+instructions: 'Beschrijf de huidige staat, originaliteit, patina en eventuele restauraties of beschadigingen.'
+name: 'Conditie & patina'
+searchable: true
+settings:
+  byteLimit: null
+  charLimit: 600
+  code: false
+  initialRows: 4
+  multiline: true
+  placeholder: null
+  uiMode: normal
+tip: 'Geef een eerlijke en duidelijke beschrijving van de conditie van het object.'
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\PlainText
+warning: null

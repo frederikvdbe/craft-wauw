@@ -5,6 +5,7 @@ namespace modules\lightspeed\console\controllers;
 use Craft;
 use craft\base\FieldInterface;
 use craft\commerce\elements\Order;
+use craft\commerce\fields\Products as ProductsField;
 use craft\commerce\gateways\Manual;
 use craft\commerce\models\OrderStatus;
 use craft\commerce\models\ProductType;
@@ -99,20 +100,24 @@ class SetupController extends Controller
         $productImage = $this->field(AssetsField::class, 'productImageField', 'Product image', ['maxRelations' => 1] + $productImageSettings);
         $featuredImage = new CustomField($productImage, ['handle' => 'featuredImageField', 'label' => 'Featured image']);
         $productImages = $this->field(AssetsField::class, 'productImagesField', 'Images', $productImageSettings);
+        $teaserImage = $this->field(AssetsField::class, 'teaserImageField', 'Teaser image', ['maxRelations' => 1] + $productImageSettings);
 
         $priceOnRequest = $this->instance('lightswitchField', 'priceOnRequestField', 'Price on request',
             'Hides the price. On import: on when the Lightspeed price was 0, 1 or 2 (also used for sold items). The real price was the old price.');
+        $excludePriceReductions = $this->instance('lightswitchField', 'excludePriceReductionsField', 'Exclude from automatic price reductions',
+            'When on, this product is skipped by every automatic catalog price rule (e.g. the architect discount) and every cart discount, regardless of their own conditions. Separate from "Promotable" on the variant, which governs discount-code eligibility.');
         $video = $this->instance('externalUrlField', 'videoField', 'Video');
         $viewerUrl = $this->instance('externalUrlField', 'viewerUrlField', '3D / interactive viewer');
         $ean = $this->instance('singleLineTextField', 'eanField', 'EAN');
 
         $this->productType(
-            [$fullTitle, $shortDescription, $richText, $featuredImage, $productImages, $video, $viewerUrl, $productCategories, $brand, $priceOnRequest, $lightspeedId],
+            [$fullTitle, $shortDescription, $richText, $featuredImage, $productImages, $teaserImage, $video, $viewerUrl, $productCategories, $brand, $priceOnRequest, $excludePriceReductions, $lightspeedId],
             [$ean, $lightspeedId],
         );
 
         $this->setupCustomers($lightspeedId);
         $this->setupOrders($lightspeedId);
+        $this->setupVipPreviews();
 
         $this->stdout("Setup done\n");
         return ExitCode::OK;
@@ -125,6 +130,7 @@ class SetupController extends Controller
     {
         $this->field(Lightswitch::class, 'lightswitchField', 'Lightswitch');
         $this->field(Date::class, 'dateField', 'Date', ['showDate' => true, 'showTime' => false]);
+        $this->field(Date::class, 'dateTimeField', 'Date & time', ['showDate' => true, 'showTime' => true]);
         $this->field(Link::class, 'externalUrlField', 'External URL', ['types' => ['url'], 'showLabelField' => false]);
     }
 
@@ -213,6 +219,14 @@ class SetupController extends Controller
             $this->field(Dropdown::class, 'shipmentStatusField', 'Shipment status', [
                 'options' => $this->dropdownOptions(['' => '', ...OrderImporter::SHIPMENT_STATUSES]),
             ]),
+            $this->field(Dropdown::class, 'taxIdStatusField', 'Tax ID status', [
+                'options' => $this->dropdownOptions([
+                    '' => '',
+                    'eu' => 'EU VAT ID (VIES)',
+                    'other' => 'Other tax ID (format only)',
+                    'invalid' => 'Present, not validated',
+                ]),
+            ]),
             $this->instance('singleLineTextField', 'invoiceNumbersField', 'Invoice numbers'),
             $this->instance('singleLineTextField', 'creditNotesField', 'Credit notes'),
             $this->instance('singleLineTextField', 'paymentMethodField', 'Payment method'),
@@ -225,6 +239,20 @@ class SetupController extends Controller
         $this->addToLayout($layout, $fields);
         $layout->uid ??= StringHelper::UUID();
         Craft::$app->getProjectConfig()->set(Orders::CONFIG_FIELDLAYOUT_KEY, [$layout->uid => $layout->getConfig()]);
+    }
+
+    /**
+     * Weekly VIP preview releases: a handful of products, reachable early through an unguessable
+     * link (the entry's `uid`) until their release date, when they also turn up in the normal
+     * catalog with their real image instead of `teaserImageField`.
+     */
+    private function setupVipPreviews(): void
+    {
+        $releaseDate = $this->instance('dateTimeField', 'releaseDateField', 'Release date',
+            'When these products become visible in the normal catalog (with their real image instead of the teaser image). The entry itself is reachable at its URL from the moment it is saved.');
+        $products = $this->field(ProductsField::class, 'vipPreviewProductsField', 'Products');
+
+        $this->section('vipPreviews', 'VIP previews', 'vipPreview', Section::TYPE_CHANNEL, 'vip-preview/{uid}', [$releaseDate, $products]);
     }
 
     /**

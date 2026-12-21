@@ -1,11 +1,17 @@
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
-{% extends "_base/layout" %}
+{% extends "_base/webshopLayout" %}
 
 {% set pageClass = "checkout" %}
 
 {% set cart = craft.commerce.carts.cart %}
+
+{% if cart.lineItems is empty %}
+    {% header "Location: " ~ siteUrl %}
+    {% exit 302 %}
+{% endif %}
+
 {% set shippingAddress = cart.shippingAddress %}
 {% set mollieGateway = craft.commerce.gateways.getGatewayByHandle('mollie') %}
 
@@ -17,13 +23,14 @@
         tooltip: option.tooltip,
         description: option.description,
         price: option.price,
+        priceAsCurrency: option.priceAsCurrency,
     }]) %}
 {% endfor %}
 
 {% set paymentOptions = [
     { title: "Bancontact", value: "bancontact", image: "bancontact" },
     { title: "Ideal / Wero", value: "ideal", image: "wero" },
-    { title: "Creditcard", value: "creditcard", image: "creditcard", price: 108 },
+    { title: "Creditcard", value: "creditcard", image: "creditcard", price: 108, priceAsCurrency: 108|commerceCurrency(currentCurrency(), convert=true) },
     { title: "Wire transfer", value: "wire", image: "banktransfer" },
 ] %}
 
@@ -31,6 +38,7 @@
     "shippingAddress-firstName": shippingAddress.firstName ?? "",
     "shippingAddress-lastName": shippingAddress.lastName ?? "",
     "shippingAddress-email": cart.email ?? "",
+    "shippingAddress-organizationTaxId": shippingAddress.organizationTaxId ?? "",
     "shippingAddress-bus": shippingAddress.addressLine2 ?? "",
     "shippingAddress-locality": shippingAddress.locality ?? "",
     "shippingAddress-postalCode": shippingAddress.postalCode ?? "",
@@ -44,9 +52,11 @@
             {% embed "_components/fields/form" with { id: "checkout-form", showMessages: false } %}
                 {% block fields %}
                     {{ actionInput('commerce/cart/update-cart') }}
-                    {{ redirectInput(siteUrl) }}
+                    {{ redirectInput(url('checkout/thank-you')) }}
                     {{ hiddenInput('cancelUrl', url('checkout')|hash) }}
                     {{ hiddenInput('gatewayId', mollieGateway.id) }}
+                    {{ hiddenInput('clearNotices', '1') }}
+                    {{ hiddenInput('billingAddressSameAsShipping', '1') }}
 
                     <div class="b-checkout-column b-checkout-column--address">
                         {% include "_components/checkoutSectionTitle" with { index: 1, title: "Shipping address"|t } only %}
@@ -95,7 +105,7 @@
                     showCosts: true,
                 } only %}
 
-                {% include "_components/button" with {
+                {% include "_components/clickable" with {
                     label: "Place order"|t,
                     class: "safe",
                     attributes: {

@@ -1,7 +1,9 @@
 color: yellow
 default: false
-description: null
+description: 'Payment received. Collection will be arranged.'
+emails:
+  5e2dbb71-812d-483e-b3ed-a929483b7b73: 5e2dbb71-812d-483e-b3ed-a929483b7b73 # Order confirmed
 handle: processingAwaitingPickup
 name: 'Awaiting pickup'
-sortOrder: 3
+sortOrder: 4
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

@@ -1,0 +1,217 @@
+columnSuffix: null
+handle: productionPeriodField
+instructions: 'Selecteer de periode waarin het specifieke designobject geproduceerd werd.'
+name: Productieperiode
+searchable: true
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'Vóór 1900'
+        -
+          - value
+          - voor1900
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 1900s
+        -
+          - value
+          - 1900s
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 1910s
+        -
+          - value
+          - 1910s
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 1920s
+        -
+          - value
+          - 1920s
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 1930s
+        -
+          - value
+          - 1930s
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 1940s
+        -
+          - value
+          - 1940s
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 1950s
+        -
+          - value
+          - 1950s
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 1960s
+        -
+          - value
+          - 1960s
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 1970s
+        -
+          - value
+          - 1970s
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 1980s
+        -
+          - value
+          - 1980s
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 1990s
+        -
+          - value
+          - 1990s
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Vanaf 2000'
+        -
+          - value
+          - vanaf2000
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+tip: 'Niet verwarren met de oorspronkelijke ontwerpperiode. Bij twijfel kunnen meerdere periodes geselecteerd worden.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\MultiSelect
+warning: null

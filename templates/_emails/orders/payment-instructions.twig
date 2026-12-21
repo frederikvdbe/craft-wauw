@@ -1,0 +1,30 @@
+{# Epic I10: sent when an order lands on "Awaiting payment" and needs the customer to
+   actually do something (e.g. a bank transfer) - not sent when the order is already
+   paid by the time this status is recorded, see ModuleTrait::registerOrderEmails().
+
+   `businessInfo` is the single section's entry, auto-preloaded by Craft (`preloadSingles`
+   in config/general.php) just from this bare variable name appearing in the template -
+   no fetch needed. (This used to read a `companyDetails` global set that was never
+   actually defined in project config, so the bank-details block below had silently
+   never rendered until this was fixed to use the real section.) #}
+{% set title = "Payment instructions"|t %}
+{% extends "_emails/layout.twig" %}
+
+{% block content %}
+    <h2 style="{{ heading2Style }}">{{ "Thank you for your order"|t }}</h2>
+    <p style="{{ textStyle }}">{{ "To complete your order, please transfer the total amount using the details below."|t }}</p>
+
+    {% include "_emails/orders/_summary.twig" %}
+
+    {% if businessInfo and (businessInfo.ibanField or businessInfo.beneficiaryField) %}
+        <h3 style="{{ heading3Style }} margin-top: 24px;">{{ "Bank transfer details"|t }}</h3>
+        {% if businessInfo.beneficiaryField %}<p style="{{ textStyle }}"><span style="{{ labelStyle }}">{{ "Beneficiary"|t }}</span>{{ businessInfo.beneficiaryField }}</p>{% endif %}
+        {% if businessInfo.ibanField %}<p style="{{ textStyle }}"><span style="{{ labelStyle }}">IBAN</span>{{ businessInfo.ibanField }}</p>{% endif %}
+        {% if businessInfo.bicField %}<p style="{{ textStyle }}"><span style="{{ labelStyle }}">BIC</span>{{ businessInfo.bicField }}</p>{% endif %}
+        {% set bank = businessInfo.bankField.one() ?? null %}
+        {% if bank %}
+            <p style="{{ textStyle }}"><span style="{{ labelStyle }}">{{ "Bank"|t }}</span>{{ bank.organization }}<br>{{ craft.app.addresses.formatAddress(bank)|raw }}</p>
+        {% endif %}
+        <p style="{{ textStyle }}"><span style="{{ labelStyle }}">{{ "Payment reference"|t }}</span>{{ order.reference }}</p>
+    {% endif %}
+{% endblock %}

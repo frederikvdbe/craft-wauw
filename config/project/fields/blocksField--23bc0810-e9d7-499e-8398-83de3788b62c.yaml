@@ -12,6 +12,14 @@ settings:
       __assoc__:
         -
           - uid
+          - 32030f5c-c8af-40cc-a3ff-4eb435c29c33 # Featured slider
+        -
+          - group
+          - Basic
+    -
+      __assoc__:
+        -
+          - uid
           - 704846e3-cfa0-4a1f-8f8f-f65b73c9de47 # Text
         -
           - group

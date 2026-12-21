@@ -1,116 +1,21 @@
 cardThumbAlignment: end
 cardView:
-  - reference
   - orderStatus
   - totalPrice
+  - billingOrganizationName
+  - dateOrdered
+  - 'layoutElement:560070c1-30ce-4e88-8f5d-52e375473900'
+  - 'layoutElement:ef68a069-65ff-4b8c-b542-5e4e36204f6a'
+  - paidStatus
+  - 'layoutElement:bcd3edf1-39ae-42c4-8b72-82fcba3a95da'
+  - billingFullName
+  - 'layoutElement:63df1547-d578-458f-98f3-5829960df51b'
 tabs:
   -
     elementCondition: null
     elements:
       -
-        dateAdded: null
-        editCondition: null
-        elementCondition: null
-        elementEditCondition: null
-        fieldUid: 75069bbd-1332-4c8e-ac47-28324d336d36 # Invoice numbers
-        handle: null
-        instructions: null
-        label: null
-        oldFieldUid: null
-        required: false
-        tip: null
-        type: craft\fieldlayoutelements\CustomField
-        uid: 8dde05f1-2f4a-4d41-937a-e6acce58111c
-        userCondition: null
-        warning: null
-        width: 100
-      -
-        dateAdded: null
-        editCondition: null
-        elementCondition: null
-        elementEditCondition: null
-        fieldUid: a297f69a-7938-4b9d-8142-16f72d8e05bf
-        handle: null
-        instructions: null
-        label: null
-        oldFieldUid: null
-        required: false
-        tip: null
-        type: craft\fieldlayoutelements\CustomField
-        uid: 82291da7-ab3d-43dc-ac55-886f67def41a
-        userCondition: null
-        warning: null
-        width: 100
-      -
-        dateAdded: null
-        editCondition: null
-        elementCondition: null
-        elementEditCondition: null
-        fieldUid: fc61cd9e-3c29-43ee-a4d0-ebbdab8cd7e5
-        handle: null
-        instructions: null
-        label: null
-        oldFieldUid: null
-        required: false
-        tip: null
-        type: craft\fieldlayoutelements\CustomField
-        uid: 42fc1fb4-6d6d-4a43-be10-911551175e2f
-        userCondition: null
-        warning: null
-        width: 100
-      -
-        dateAdded: null
-        editCondition: null
-        elementCondition: null
-        elementEditCondition: null
-        fieldUid: a5a2f1d3-acc2-4a33-a038-a46d733df2d3
-        handle: null
-        instructions: null
-        label: null
-        oldFieldUid: null
-        required: false
-        tip: null
-        type: craft\fieldlayoutelements\CustomField
-        uid: 0fda7e7b-8407-4bcc-9737-6a87bed88948
-        userCondition: null
-        warning: null
-        width: 100
-      -
-        dateAdded: null
-        editCondition: null
-        elementCondition: null
-        elementEditCondition: null
-        fieldUid: f00a70c6-aa1e-4071-8916-4d0c690c5c66 # Customer comment
-        handle: null
-        instructions: null
-        label: null
-        oldFieldUid: null
-        required: false
-        tip: null
-        type: craft\fieldlayoutelements\CustomField
-        uid: 2a1f0dc3-6050-4a0d-87c5-a14c823f1d3e
-        userCondition: null
-        warning: null
-        width: 100
-      -
-        dateAdded: null
-        editCondition: null
-        elementCondition: null
-        elementEditCondition: null
-        fieldUid: 0bc16e16-73a2-43b3-9929-9c7b600b2b62
-        handle: null
-        instructions: null
-        label: null
-        oldFieldUid: null
-        required: false
-        tip: null
-        type: craft\fieldlayoutelements\CustomField
-        uid: aebda7aa-26d0-405c-b038-c2fe95c6c527
-        userCondition: null
-        warning: null
-        width: 100
-      -
-        dateAdded: null
+        dateAdded: '2026-11-29T12:52:48+00:00'
         editCondition: null
         elementCondition: null
         elementEditCondition: null
@@ -127,7 +32,7 @@ tabs:
         warning: null
         width: 100
       -
-        dateAdded: null
+        dateAdded: '2026-11-29T12:52:48+00:00'
         editCondition: null
         elementCondition: null
         elementEditCondition: null
@@ -137,48 +42,14 @@ tabs:
         label: null
         oldFieldUid: null
         required: false
-        tip: null
+        tip: 'Actualiseer de verzendstatus tijdens de voorbereiding, verzending en levering.'
         type: craft\fieldlayoutelements\CustomField
         uid: bcd3edf1-39ae-42c4-8b72-82fcba3a95da
         userCondition: null
         warning: null
         width: 100
       -
-        dateAdded: null
-        editCondition: null
-        elementCondition: null
-        elementEditCondition: null
-        fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
-        handle: invoiceNumbersField
-        instructions: null
-        label: 'Invoice numbers'
-        oldFieldUid: null
-        required: false
-        tip: null
-        type: craft\fieldlayoutelements\CustomField
-        uid: d7bfab58-3e6e-4be9-8af5-148c5141bf4c
-        userCondition: null
-        warning: null
-        width: 100
-      -
-        dateAdded: null
-        editCondition: null
-        elementCondition: null
-        elementEditCondition: null
-        fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
-        handle: creditNotesField
-        instructions: null
-        label: 'Credit notes'
-        oldFieldUid: null
-        required: false
-        tip: null
-        type: craft\fieldlayoutelements\CustomField
-        uid: 9c7e7b59-93c0-4910-868e-02060f9c1d0e
-        userCondition: null
-        warning: null
-        width: 100
-      -
-        dateAdded: null
+        dateAdded: '2026-11-29T12:52:48+00:00'
         editCondition: null
         elementCondition: null
         elementEditCondition: null
@@ -188,14 +59,14 @@ tabs:
         label: 'Payment method'
         oldFieldUid: null
         required: false
-        tip: null
+        tip: 'Wordt bij voorkeur automatisch ingevuld vanuit de betalingsgegevens.'
         type: craft\fieldlayoutelements\CustomField
         uid: 2945cca5-8295-4477-b4fd-2b179ef37863
         userCondition: null
-        warning: null
+        warning: 'Het wijzigen van dit veld verandert de effectieve betaling niet.'
         width: 100
       -
-        dateAdded: null
+        dateAdded: '2026-11-29T12:52:48+00:00'
         editCondition: null
         elementCondition: null
         elementEditCondition: null
@@ -205,14 +76,14 @@ tabs:
         label: 'Discount code'
         oldFieldUid: null
         required: false
-        tip: null
+        tip: 'Gebruik voor nieuwe bestellingen het ingebouwde kortingscodesysteem van Craft.'
         type: craft\fieldlayoutelements\CustomField
         uid: ec3a0d29-6f12-4300-b2cb-04dc133b1576
         userCondition: null
-        warning: null
+        warning: 'Het invullen van dit veld past op zichzelf geen korting toe.'
         width: 100
       -
-        dateAdded: null
+        dateAdded: '2026-11-29T12:52:48+00:00'
         editCondition: null
         elementCondition: null
         elementEditCondition: null
@@ -222,14 +93,14 @@ tabs:
         label: 'Customer comment'
         oldFieldUid: null
         required: false
-        tip: null
+        tip: 'Controleer deze opmerkingen voordat het transport wordt georganiseerd.'
         type: craft\fieldlayoutelements\CustomField
         uid: f4c0e39b-7b6e-490b-b866-315b8fb72007
         userCondition: null
         warning: null
         width: 100
       -
-        dateAdded: null
+        dateAdded: '2026-11-29T12:52:48+00:00'
         editCondition: null
         elementCondition: null
         elementEditCondition: null
@@ -239,13 +110,229 @@ tabs:
         label: Memo
         oldFieldUid: null
         required: false
-        tip: null
+        tip: 'Gebruik dit veld voor commerciële afspraken, klantencontacten en bijzondere aandachtspunten.'
         type: craft\fieldlayoutelements\CustomField
         uid: 04276835-6c63-4e62-8caa-7bd1344976f3
+        userCondition: null
+        warning: 'Uitsluitend voor intern gebruik. Niet communiceren naar de klant.'
+        width: 100
+      -
+        dateAdded: null
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: b1b9c701-0058-4510-beff-15b249bae8a6 # Tax ID status
+        handle: null
+        instructions: null
+        label: null
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: b398c73b-ba63-419e-9185-c6e47edd4227
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: null
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
+        handle: trackingNumberField
+        instructions: null
+        label: 'Tracking number'
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 942bccdd-b9ab-4654-a623-1f0fb1fbacb0
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: null
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: f45ac18d-2903-4e31-8db0-5d1658a1c101 # External URL
+        handle: trackingUrlField
+        instructions: null
+        label: 'Tracking URL'
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 2b611707-c07a-4240-854c-3f5a7f8bd584
         userCondition: null
         warning: null
         width: 100
     name: Content
     uid: 1dd28a9d-8866-469d-9971-b31c58a2b42c
+    userCondition: null
+  -
+    elementCondition: null
+    elements:
+      -
+        dateAdded: '2026-11-29T17:25:00+00:00'
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: bee34393-040f-4845-9bac-ab82b83b9598 # Werkelijke transportkosten
+        handle: null
+        instructions: null
+        label: null
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: d6e23e0a-b8bf-4c81-9115-e36f00da7109
+        userCondition: null
+        warning: null
+        width: 100
+    name: Logistics
+    uid: 451e1768-9003-483d-a0da-9dbaade87fc8
+    userCondition: null
+  -
+    elementCondition: null
+    elements:
+      -
+        dateAdded: '2026-12-02T17:22:02+00:00'
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: e3a4f394-a9dc-4bc6-a8e2-1aa6b5f6380d # Facturatiestatus
+        handle: null
+        instructions: null
+        label: null
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 560070c1-30ce-4e88-8f5d-52e375473900
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: '2026-12-02T17:22:02+00:00'
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: cf4b347c-0bd2-4a35-8d9f-ea3c75458f8c # Pro-formanummer
+        handle: proformaNumberField
+        instructions: null
+        label: null
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: c7e35ceb-3311-4aa9-a9be-dead0e50eb4f
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: '2026-11-29T12:52:48+00:00'
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
+        handle: invoiceNumbersField
+        instructions: null
+        label: 'Invoice numbers'
+        oldFieldUid: null
+        required: false
+        tip: 'Wordt bij voorkeur automatisch ingevuld vanuit het facturatiesysteem.'
+        type: craft\fieldlayoutelements\CustomField
+        uid: d7bfab58-3e6e-4be9-8af5-148c5141bf4c
+        userCondition: null
+        warning: 'Wijzig nooit een reeds officieel toegekend factuurnummer.'
+        width: 100
+      -
+        dateAdded: '2026-12-02T17:22:02+00:00'
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: 1a1f5365-0c11-42c9-b7db-80bc36afc96c # Factuurdatum
+        handle: null
+        instructions: null
+        label: null
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 4b477e52-8e3d-4bbf-b433-a0d8fb1abbde
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: '2026-12-02T18:12:27+00:00'
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: 67cb6e44-2616-45cd-be69-60842ffe28f0 # Klantreferentie / PO-nummer
+        handle: null
+        instructions: null
+        label: null
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 97d43f78-d06a-4663-9ae2-3b148d41145d
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: '2026-11-29T12:52:48+00:00'
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: 4381ddb2-8940-4d25-8e42-5a770b533b71 # Single line text
+        handle: creditNotesField
+        instructions: null
+        label: 'Credit notes'
+        oldFieldUid: null
+        required: false
+        tip: 'Wordt bij voorkeur automatisch ingevuld vanuit het facturatiesysteem.'
+        type: craft\fieldlayoutelements\CustomField
+        uid: 9c7e7b59-93c0-4910-868e-02060f9c1d0e
+        userCondition: null
+        warning: 'Wijzig nooit een reeds officieel toegekend creditnotanummer.'
+        width: 100
+      -
+        dateAdded: '2026-12-02T17:22:02+00:00'
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: f6c6c65b-52d7-46fc-96eb-eeabac76ac63 # Yuki-status
+        handle: null
+        instructions: null
+        label: null
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: 63df1547-d578-458f-98f3-5829960df51b
+        userCondition: null
+        warning: null
+        width: 100
+      -
+        dateAdded: '2026-12-02T17:22:02+00:00'
+        editCondition: null
+        elementCondition: null
+        elementEditCondition: null
+        fieldUid: f9939487-86a7-4e99-a4e9-e43d2a69f515 # Peppol-status
+        handle: null
+        instructions: null
+        label: null
+        oldFieldUid: null
+        required: false
+        tip: null
+        type: craft\fieldlayoutelements\CustomField
+        uid: ef68a069-65ff-4b8c-b542-5e4e36204f6a
+        userCondition: null
+        warning: null
+        width: 100
+    name: Facturatie
+    uid: 10c8ee71-0e09-41b6-967d-42ee4c2fe4ec
     userCondition: null
 thumbFieldKey: null

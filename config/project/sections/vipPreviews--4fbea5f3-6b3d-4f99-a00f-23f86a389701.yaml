@@ -1,0 +1,31 @@
+defaultPlacement: end
+enableVersioning: true
+entryTypes:
+  -
+    uid: ce1c10ef-c659-4aa8-9388-a027460f9fc6 # VIP preview
+handle: vipPreviews
+maxAuthors: 1
+minAuthors: 1
+name: 'VIP previews'
+previewTargets:
+  -
+    label: 'Primary entry page'
+    urlFormat: '{url}'
+propagationMethod: all
+siteSettings:
+  0b3110ba-6ae7-4004-9171-46aff8f33209: # English
+    enabledByDefault: true
+    hasUrls: true
+    template: vipPreviews/_entry
+    uriFormat: 'vip-preview/{uid}'
+  6e5bf3fd-5e1c-4a52-8612-8a9c82be728d: # Nederlands
+    enabledByDefault: true
+    hasUrls: true
+    template: vipPreviews/_entry
+    uriFormat: 'vip-preview/{uid}'
+  7af71e61-e230-4285-b866-ec48801856d5: # Français
+    enabledByDefault: true
+    hasUrls: true
+    template: vipPreviews/_entry
+    uriFormat: 'vip-preview/{uid}'
+type: channel

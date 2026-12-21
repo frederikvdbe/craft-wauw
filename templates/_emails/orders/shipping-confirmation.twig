@@ -1,0 +1,24 @@
+{# Epic I10: "tracking number + link when available" - trackingNumberField/
+   trackingUrlField are filled in by hand by staff (see EmailsSetupController), so
+   both are optional here. #}
+{% set title = "Shipping confirmation"|t %}
+{% extends "_emails/layout.twig" %}
+
+{% block content %}
+    <h2 style="{{ heading2Style }}">{{ "Your order is on its way"|t }}</h2>
+    <p style="{{ textStyle }}">{{ "Your order has been shipped."|t }}</p>
+
+    {% include "_emails/orders/_summary.twig" %}
+
+    {% if order.shippingMethodName or order.trackingNumberField %}
+        <div style="margin-top: 16px;">
+            {% if order.shippingMethodName %}<p style="{{ textStyle }}"><span style="{{ labelStyle }}">{{ "Shipping method"|t }}</span>{{ order.shippingMethodName }}</p>{% endif %}
+            {% if order.trackingNumberField %}
+                <p style="{{ textStyle }}">
+                    <span style="{{ labelStyle }}">{{ "Tracking number"|t }}</span>
+                    {% if order.trackingUrlField %}<a href="{{ order.trackingUrlField }}">{{ order.trackingNumberField }}</a>{% else %}{{ order.trackingNumberField }}{% endif %}
+                </p>
+            {% endif %}
+        </div>
+    {% endif %}
+{% endblock %}

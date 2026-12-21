@@ -1,0 +1,81 @@
+columnSuffix: null
+handle: priceVisibilityField
+instructions: 'Bepaal wie de verkoopprijs van het designobject mag zien.'
+name: Prijsweergave
+searchable: false
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - Iedereen
+        -
+          - value
+          - iedereen
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - '1'
+    -
+      __assoc__:
+        -
+          - label
+          - 'Enkel members'
+        -
+          - value
+          - enkelMembers
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Prijs op aanvraag'
+        -
+          - value
+          - prijsOpAanvraag
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - ''
+        -
+          - value
+          - ''
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+tip: 'Gebruik Prijs op aanvraag uitsluitend voor uitzonderlijke collectiestukken.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Dropdown
+warning: null

@@ -1,0 +1,96 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  5c8e94e9-071f-4f62-b2f4-3ef1b31cc5e4:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-14T22:56:02+00:00'
+            dismissible: false
+            elementCondition: null
+            style: tip
+            tip: 'Meerdere media bestanden worden automatisch een carousel'
+            type: craft\fieldlayoutelements\Tip
+            uid: d40845d3-04ba-455a-8eca-d1ea4fa394c6
+            userCondition: null
+          -
+            dateAdded: '2026-12-14T19:57:27+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 1375ad16-04b6-4c7f-97fb-8a8d24d288a1 # Media bestanden
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 9688f5f5-3cf0-4d49-b00a-3a3ecbabbfc9
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-14T22:56:02+00:00'
+            editCondition: null
+            elementCondition:
+              class: craft\elements\conditions\entries\EntryCondition
+              conditionRules:
+                -
+                  class: craft\fields\conditions\RelationalFieldConditionRule
+                  fieldUid: f62c638f-a62b-400c-8e6d-e679db245020 # Icoon
+                  layoutElementUid: a15c9c2c-4071-4d45-bfd2-917c19c555e7
+                  operator: empty
+                  uid: f1c3e304-686c-4049-869b-71579e2a9c55
+              elementType: craft\elements\Entry
+              fieldContext: global
+            elementEditCondition: null
+            fieldUid: 28a16e0a-0f1a-48de-b22f-2801419c879c # Content
+            handle: null
+            instructions: null
+            label: __blank__
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 876489b8-2c3e-4045-921b-14c3e20da19b
+            userCondition: null
+            warning: null
+            width: 50
+          -
+            dateAdded: '2026-12-14T22:56:02+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: f62c638f-a62b-400c-8e6d-e679db245020 # Icoon
+            handle: logoField
+            instructions: null
+            label: Logo
+            oldFieldUid: null
+            required: false
+            tip: 'Een logo vervangt de andere inhoud in dit blok'
+            type: craft\fieldlayoutelements\CustomField
+            uid: a15c9c2c-4071-4d45-bfd2-917c19c555e7
+            userCondition: null
+            warning: null
+            width: 50
+        name: Content
+        uid: ef8cb581-2775-41d9-a2f7-35633556c094
+        userCondition: null
+    thumbFieldKey: null
+handle: featuredSlider
+hasTitleField: false
+icon: gallery-thumbnails
+name: 'Featured slider'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

@@ -1,0 +1,122 @@
+columnSuffix: null
+handle: availabilityField
+instructions: null
+name: Availability
+searchable: false
+settings:
+  addRowLabel: 'Add a row'
+  columns:
+    __assoc__:
+      -
+        - col1
+        -
+          __assoc__:
+            -
+              - heading
+              - Day
+            -
+              - handle
+              - day
+            -
+              - width
+              - ''
+            -
+              - type
+              - singleline
+      -
+        - col2
+        -
+          __assoc__:
+            -
+              - heading
+              - Start
+            -
+              - handle
+              - start
+            -
+              - width
+              - ''
+            -
+              - type
+              - time
+      -
+        - col3
+        -
+          __assoc__:
+            -
+              - heading
+              - End
+            -
+              - handle
+              - end
+            -
+              - width
+              - ''
+            -
+              - type
+              - time
+  defaults:
+    -
+      __assoc__:
+        -
+          - col1
+          - Monday
+        -
+          - rowId
+          - a35172f8-8a54-4c0e-8a3d-1c7ae55979e5
+    -
+      __assoc__:
+        -
+          - col1
+          - Tuesday
+        -
+          - rowId
+          - 0462b4da-4cb7-48b1-8ad3-89f91ba44c69
+    -
+      __assoc__:
+        -
+          - col1
+          - Wednesdag
+        -
+          - rowId
+          - 4da9abb9-adc2-40e7-91f6-8d54573c1b52
+    -
+      __assoc__:
+        -
+          - col1
+          - Thursday
+        -
+          - rowId
+          - bd44d1f6-6aa7-463b-a255-ee5ae777e5bc
+    -
+      __assoc__:
+        -
+          - col1
+          - Friday
+        -
+          - rowId
+          - 187b8734-4cfa-4f0c-82a7-b39e383b961f
+    -
+      __assoc__:
+        -
+          - col1
+          - Saturday
+        -
+          - rowId
+          - e3bb771d-746e-448f-a960-fdac24ea162d
+    -
+      __assoc__:
+        -
+          - col1
+          - Sunday
+        -
+          - rowId
+          - b0b767d7-4f50-47ef-add3-164e1430fd45
+  maxRows: null
+  minRows: null
+  staticRows: true
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Table
+warning: null

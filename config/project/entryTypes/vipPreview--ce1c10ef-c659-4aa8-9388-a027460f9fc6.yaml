@@ -1,0 +1,88 @@
+allowLineBreaksInTitles: false
+color: null
+description: null
+fieldLayouts:
+  de9ad343-033a-4cfa-b39c-bd4b4f856524:
+    cardThumbAlignment: end
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            autocapitalize: true
+            autocomplete: false
+            autocorrect: true
+            class: null
+            dateAdded: '2026-12-15T15:53:36+00:00'
+            disabled: false
+            elementCondition: null
+            id: null
+            inputType: null
+            instructions: null
+            label: null
+            max: null
+            min: null
+            name: null
+            orientation: null
+            placeholder: null
+            readonly: false
+            required: true
+            size: null
+            step: null
+            tip: null
+            title: null
+            type: craft\fieldlayoutelements\entries\EntryTitleField
+            uid: 2b3ba0e2-eb75-410d-b55b-8e3ac3640eba
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-12-15T15:53:36+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 2ebfc3d3-270a-40f3-afe5-029c2eed36f9 # Date & time
+            handle: releaseDateField
+            instructions: 'When these products become visible in the normal catalog (with their real image instead of the teaser image). The entry itself is reachable at its URL from the moment it is saved.'
+            label: 'Release date'
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: c2b4b33b-2b40-4a07-a555-a2da84aa9469
+            userCondition: null
+            warning: null
+            width: 100
+          -
+            dateAdded: '2026-12-15T15:53:36+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 67b1cdd0-c001-4140-93f1-ff43c67116b5 # Products
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: false
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: 3ca7356d-8c63-4364-b902-c62910950da9
+            userCondition: null
+            warning: null
+            width: 100
+        name: Content
+        uid: 6950e45b-9241-458c-9874-d63b7f1f1256
+        userCondition: null
+    thumbFieldKey: null
+handle: vipPreview
+hasTitleField: true
+icon: crown
+name: 'VIP preview'
+showSlugField: true
+showStatusField: true
+slugTranslationKeyFormat: null
+slugTranslationMethod: site
+titleFormat: null
+titleTranslationKeyFormat: null
+titleTranslationMethod: site
+uiLabelFormat: '{title}'

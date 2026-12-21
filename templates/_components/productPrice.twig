@@ -1,0 +1,52 @@
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set outOfStock = outOfStock|default(variant and not variant.hasStock()) %}
+{% set priceOnRequest = variant.priceOnRequestField|default(false) %}
+{% set onSale = variant and not priceOnRequest and variant.price != variant.salePrice %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% if outOfStock %}
+    <div class="b-product-price b-product-price-locked">
+        {% include "_components/clickable" with {
+            label: "Sold"|t,
+            class: "danger",
+            attributes: { disabled: true },
+        } only %}
+    </div>
+{% elseif currentUser %}
+    <div class="b-product-price">
+        {% if priceOnRequest %}
+            <span class="b-product-price-current">{{ "Price on request"|t }}</span>
+        {% elseif onSale %}
+            <span class="b-product-price-original">
+                {{ variant.price|commerceCurrency(currentCurrency(), convert=true) }}
+            </span>
+
+            <span class="b-product-price-sale">
+                <span class="b-product-price-label">
+                    {{ "Your Price"|t }}
+                </span>
+                <span class="b-product-price-current">
+                    {{ variant.salePrice|commerceCurrency(currentCurrency(), convert=true) }}
+                </span>
+            </span>
+        {% else %}
+            <span class="b-product-price-current">
+                {{ variant.salePrice|commerceCurrency(currentCurrency(), convert=true) }}
+            </span>
+        {% endif %}
+    </div>
+
+    {% include "_components/productActions" with { variant } only %}
+{% else %}
+    <div class="b-product-price b-product-price-locked">
+        {% include "_components/clickable" with {
+            label: "Pricing members only"|t,
+            class: "secondary",
+            attributes: { disabled: true },
+        } only %}
+    </div>
+{% endif %}

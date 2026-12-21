@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: purchaseOrderReferenceField
+instructions: 'Eigen aankoopreferentie van de klant, indien van toepassing. Wordt vermeld op de factuur.'
+name: 'Klantreferentie / PO-nummer'
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: 100
+  code: true
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+tip: 'Optioneel voor professionele klanten.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

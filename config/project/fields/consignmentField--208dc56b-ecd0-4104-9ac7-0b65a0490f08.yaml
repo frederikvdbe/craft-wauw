@@ -1,0 +1,15 @@
+columnSuffix: null
+handle: consignmentField
+instructions: 'Activeer wanneer het object in consignatie wordt verkocht.'
+name: Consignatieobject
+searchable: false
+settings:
+  default: false
+  offLabel: 'Eigen goederen'
+  onLabel: 'Consignatie goederen'
+  showLabelsInCards: true
+tip: 'Enkel voor objecten die eigendom zijn van derden.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch
+warning: null

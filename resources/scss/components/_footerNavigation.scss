@@ -2,20 +2,33 @@
 @use "../base/typography" as *;
 
 .c-footer-navigation {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--space-40);
 	padding-block: var(--space-20) var(--space-40);
+	text-align: center;
+
+	&-list {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-15);
+	}
+
+	&-list-title {
+		@include typo-body-lg;
+		font-weight: var(--fw-700);
+		text-transform: uppercase;
+	}
 
 	&-links {
 		display: flex;
 		flex-direction: column;
+		gap: var(--space-10);
 	}
 
 	.c-navigation-link {
-		min-height: 50px;
-		padding-block: var(--space-10);
-		border-bottom: 1px solid var(--clr-black);
-		display: flex;
-		align-items: center;
-
 		@include typo-body-md;
 	}
 }

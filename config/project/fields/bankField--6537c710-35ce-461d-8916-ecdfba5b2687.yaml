@@ -1,0 +1,14 @@
+columnSuffix: null
+handle: bankField
+instructions: null
+name: Bank
+searchable: false
+settings:
+  maxAddresses: 1
+  minAddresses: null
+  viewMode: cards
+tip: null
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Addresses
+warning: null

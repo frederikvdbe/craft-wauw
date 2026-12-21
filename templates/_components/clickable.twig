@@ -1,0 +1,33 @@
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set button = button|default(null) %}
+{% set link = link|default(button ? button.urlField|default(null) : null) %}
+{% set label = label|default(link ? link.getLabel() : "") %}
+{% set url = url|default(link ? link.getUrl() : "") %}
+
+{% set variant = button ? button.buttonVariantConfig|default("primary") : "primary" %}
+{% set tag = url ? "a" : "button" %}
+{% set iconBefore = iconBefore|default("") %}
+{% set iconAfter = iconAfter|default("") %}
+{% set class = class|default("") %}
+{% set attributes = attributes|default({}) %}
+
+{% set defaultAttributes = tag == "a"
+    ? (link ? link.getAttributes()|default({}) : { href: url })
+    : { type: "button" } %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% if label %}
+    <{{ tag }} {{ attr(defaultAttributes|merge({ class: "c-clickable #{variant} #{class}"|trim, title: label })|merge(attributes)) }}>
+        {% include "_components/icon" with { icon: iconBefore } only %}
+
+        <span>{{ label|raw }}</span>
+
+        {% include "_components/icon" with { icon: iconAfter } only %}
+
+        <span class="c-clickable-loader"></span>
+    </{{ tag }}>
+{% endif %}

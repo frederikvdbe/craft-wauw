@@ -1,0 +1,17 @@
+columnSuffix: null
+handle: consignmentStartDateField
+instructions: 'Datum waarop de consignatieovereenkomst ingaat.'
+name: 'Startdatum consignatie'
+searchable: false
+settings:
+  max: null
+  min: null
+  minuteIncrement: 30
+  showDate: true
+  showTime: false
+  showTimeZone: false
+tip: 'Gebruik de afgesproken startdatum uit de consignatieovereenkomst.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Date
+warning: null

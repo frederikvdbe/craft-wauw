@@ -1,0 +1,38 @@
+columnSuffix: null
+handle: lifestyleImageField
+instructions: 'Selecteer een sfeerfoto van het designobject in een interieur of architecturale omgeving.'
+name: Sfeerfoto
+searchable: false
+settings:
+  allowSelfRelations: false
+  allowSubfolders: false
+  allowUploads: true
+  allowedKinds:
+    - image
+  branchLimit: null
+  defaultPlacement: end
+  defaultUploadLocationSource: 'volume:aa81478e-752d-4fbd-b670-ea469cfe058c' # Product images
+  defaultUploadLocationSubpath: null
+  maintainHierarchy: false
+  maxRelations: 1
+  minRelations: null
+  previewMode: thumbs
+  restrictFiles: true
+  restrictLocation: true
+  restrictedDefaultUploadSubpath: null
+  restrictedLocationSource: 'volume:aa81478e-752d-4fbd-b670-ea469cfe058c' # Product images
+  restrictedLocationSubpath: '{{ object.id }}-{{ (object.site.primary ? object : object.getLocalized().site(craft.app.sites.primarySite.handle).status(null).one() ?? object).slug }}'
+  selectionLabel: 'Voeg een sfeerfoto toe'
+  showSearchInput: true
+  showSiteMenu: false
+  showUnpermittedFiles: false
+  showUnpermittedVolumes: false
+  sources: '*'
+  targetSiteId: null
+  validateRelatedElements: false
+  viewMode: thumbs
+tip: 'Gebruik een krachtige, horizontale foto die onderaan de productpagina wordt weergegeven.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Assets
+warning: null

@@ -56,7 +56,7 @@ return GeneralConfig::create()
     ->preloadSingles()
 
     // USER & AUTHENTICATION
-    ->deferPublicRegistrationPassword(true)
+    ->deferPublicRegistrationPassword(false)
     ->showFirstAndLastNameFields()
     ->extraLastNamePrefixes(['van', 'de', 'von', 'du', 'della', 'van der', 'van den'])
     ->extraNameSuffixes(['Jr.', 'Sr.', 'Ph.D.', 'M.D'])

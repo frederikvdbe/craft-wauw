@@ -1,0 +1,31 @@
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% extends "_base/authLayout" %}
+
+{% block authContent %}
+    <div class="b-auth-content">
+        <div class="b-auth-brand">
+            {% include "_components/icon" with { icon: "wauw-wordmark" } only %}
+        </div>
+
+        {% include "_components/title" with { title: "Thank you for your order!"|t, tag: "h2" } only %}
+
+        {% include "_components/text" with {
+            text: "We've received your order and will get started on it right away. You'll receive a confirmation email with all the details shortly."|t,
+        } only %}
+
+        <div class="b-auth-actions">
+            {% include "_components/clickable" with {
+                label: "Continue shopping"|t,
+                url: siteUrl(),
+            } only %}
+
+            {% include "_components/clickable" with {
+                label: "View order"|t,
+                url: url("member-zone/order-history"),
+                class: "secondary",
+            } only %}
+        </div>
+    </div>
+{% endblock %}

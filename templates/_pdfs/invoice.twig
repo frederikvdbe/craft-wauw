@@ -1,0 +1,11 @@
+{% set documentTitle = "Invoice"|t %}
+{% set documentNumber = order.invoiceNumbersField ?: order.reference %}
+{% set documentDate = order.dateOrdered %}
+{% extends "_pdfs/_base.twig" %}
+
+{% block content %}
+    {% include "_pdfs/_parties.twig" %}
+    {% include "_pdfs/_lineItems.twig" %}
+    {% include "_pdfs/_totals.twig" %}
+    {% include "_pdfs/_legalNotice.twig" %}
+{% endblock %}

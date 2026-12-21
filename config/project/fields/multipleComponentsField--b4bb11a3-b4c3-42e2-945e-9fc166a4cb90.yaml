@@ -1,0 +1,15 @@
+columnSuffix: null
+handle: multipleComponentsField
+instructions: 'Activeer wanneer het product uit meerdere onderdelen met verschillende afmetingen bestaat.'
+name: 'Meerdere onderdelen'
+searchable: false
+settings:
+  default: false
+  offLabel: Standaardafmetingen
+  onLabel: "\tAfmetingen per onderdeel"
+  showLabelsInCards: false
+tip: null
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\Lightswitch
+warning: null

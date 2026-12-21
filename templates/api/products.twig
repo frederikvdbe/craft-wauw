@@ -1,0 +1,37 @@
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set categoryId = craft.app.request.getQueryParam('category')|default('')|trim %}
+{% set page = craft.app.request.getQueryParam('page')|default(1) %}
+{% set perPage = 18 %}
+
+{% set productsQuery = craft.products.type('products') %}
+
+{% if categoryId %}
+    {% set productsQuery = productsQuery.productCategoriesField(categoryId) %}
+{% endif %}
+
+{% set totalProducts = productsQuery.count() %}
+{% set products = productsQuery.offset((page - 1) * perPage).limit(perPage).all() %}
+{% set hasMore = page * perPage < totalProducts %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% if products|length %}
+
+<div class="b-products-content" data-has-more="{{ hasMore ? '1' : '' }}" data-next-page="{{ page + 1 }}">
+    {% for product in products %}
+        {% include "_components/productCard" with { product } only %}
+    {% endfor %}
+</div>
+
+{% else %}
+
+<div class="b-products-empty">
+    {% include "_components/text" with {
+        text: "No products found for this filter."|t,
+    } only %}
+</div>
+
+{% endif %}

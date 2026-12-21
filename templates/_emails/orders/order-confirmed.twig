@@ -1,0 +1,20 @@
+{# Epic I10: the combined "order & payment confirmation" + invoice email - deliberately
+   one email, not two, per the client's own explicit note to avoid duplicate emails
+   across consecutive status changes. Attached to the Commerce `Email` config with
+   `pdfId` set to the `invoice` Pdf (see EmailsSetupController), so Commerce attaches the
+   real invoice PDF automatically - by the time the queued SendEmail job actually
+   renders it, Epic I3's issueInvoice() has already assigned the real invoice number in
+   the same request (see EmailsSetupController's class docblock). #}
+{% set title = "Order confirmed"|t %}
+{% extends "_emails/layout.twig" %}
+
+{% block content %}
+    <h2 style="{{ heading2Style }}">{{ "Your order is confirmed"|t }}</h2>
+    <p style="{{ textStyle }}">{{ "We've received your payment. Here is a summary of your order - the invoice is attached to this email."|t }}</p>
+
+    {% include "_emails/orders/_summary.twig" %}
+
+    {% if order.shippingMethodName %}
+        <p style="{{ textStyle }} margin-top: 16px;"><span style="{{ labelStyle }}">{{ "Shipping method"|t }}</span>{{ order.shippingMethodName }}</p>
+    {% endif %}
+{% endblock %}

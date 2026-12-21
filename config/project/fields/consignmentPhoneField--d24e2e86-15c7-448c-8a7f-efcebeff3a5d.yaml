@@ -1,0 +1,18 @@
+columnSuffix: null
+handle: consignmentPhoneField
+instructions: 'Telefoonnummer van de eigenaar.'
+name: Telefoonnummer
+searchable: false
+settings:
+  byteLimit: null
+  charLimit: 30
+  code: false
+  initialRows: 4
+  multiline: false
+  placeholder: null
+  uiMode: normal
+tip: 'Gebruik het internationale formaat, bijvoorbeeld +32.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\PlainText
+warning: null

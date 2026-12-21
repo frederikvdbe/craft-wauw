@@ -1,0 +1,31 @@
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% extends "_base/webshopLayout" %}
+
+{% set pageClass = "vip-preview" %}
+{# Only reachable through its unguessable link: never indexed. #}
+{% set metaRobots = "noindex, nofollow" %}
+
+{% set release = entry %}
+
+{% block content %}
+    {% for product in release.vipPreviewProductsField.all() %}
+        {% set entry = product %}
+        {% set shippingCalculatorModalId = "shipping-calculator-modal-#{entry.defaultVariant.id|default(random())}" %}
+
+        {% include "_blocks/spacing" with { block: { spacingConfig: "small" } } only %}
+
+        {% include "_blocks/productHero" %}
+
+        {% include "_blocks/spacing" with { block: { spacingConfig: "small" } } only %}
+
+        {% include "_blocks/productIntro" %}
+
+        {% include "_components/modals/shippingCalculator" with {
+            id: shippingCalculatorModalId, entry: entry
+        } only %}
+    {% endfor %}
+
+    {% include "_blocks/spacing" with { block: { spacingConfig: "small" } } only %}
+{% endblock %}

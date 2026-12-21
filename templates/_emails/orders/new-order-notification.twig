@@ -1,0 +1,13 @@
+{# Epic I10: internal "new order" notification to WAUW staff, not a customer email -
+   sent directly from ModuleTrait::registerOrderEmails() on every completed order, see
+   that method and EmailsSetupController's class docblock for why this isn't attached
+   to an order status like the customer-facing emails. #}
+{% set title = "New order"|t %}
+{% extends "_emails/layout.twig" %}
+
+{% block content %}
+    <h2 style="{{ heading2Style }}">{{ "New order received"|t }}</h2>
+    <p style="{{ textStyle }}"><span style="{{ labelStyle }}">{{ "Customer"|t }}</span>{{ order.email }}</p>
+
+    {% include "_emails/orders/_summary.twig" %}
+{% endblock %}

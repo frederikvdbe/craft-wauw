@@ -1,12 +1,22 @@
 {# ======================= #}
 {# PROPERTIES              #}
 {# ======================= #}
-{% set products = products|default(craft.products.type("products").all()) %}
+{% set block = block is defined ? block : null %}
 {% set title = title|default(null) %}
+
+{% if products is not defined %}
+    {% set blockProducts = block and block.productsField is defined ? block.productsField.all() : [] %}
+    {% set products = blockProducts|length ? blockProducts : null %}
+{% endif %}
+
+{% set showFilters = products is null and block and (block.showFiltersField ?? false) %}
+{% set categories = showFilters ? craft.entries.section("productCategories").all() : [] %}
 
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
+{% if products is not null %}
+
 <section class="b-products container">
     {% if title %}
         {% include "_components/title" with { title, tag: "h2" } only %}
@@ -14,16 +24,60 @@
 
     <div class="b-products-content">
         {% for product in products %}
-            {% set image = product.productImagesField.one() %}
-
-            <a class="b-products-item" href="{{ product.url }}">
-                {% include "_components/image" with {
-                    image,
-                    targetWidths: [1600, 800],
-                    sizes: "(min-width: 1024px) 33vw, 100vw",
-                    aspectRatio: 3 / 2,
-                } only %}
-            </a>
+            {% include "_components/productCard" with { product } only %}
         {% endfor %}
     </div>
 </section>
+
+{% else %}
+
+<section class="b-products container" x-data="productsFilter()">
+    {% if title %}
+        {% include "_components/title" with { title, tag: "h2" } only %}
+    {% endif %}
+
+    {% if showFilters %}
+        <div class="b-products-filters" role="group">
+            <button
+                type="button"
+                class="b-products-filters-button"
+                :class="{ 'is-active': category === '' }"
+                @click="category = ''"
+            >{{ "All products"|t }}</button>
+
+            {% for categoryEntry in categories %}
+                <button
+                    type="button"
+                    class="b-products-filters-button"
+                    :class="{ 'is-active': category === {{ categoryEntry.id|json_encode }} }"
+                    @click="category = {{ categoryEntry.id|json_encode }}"
+                >{{ categoryEntry.title }}</button>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <template x-if="loading">
+        <div class="b-products-content b-products-skeleton" aria-hidden="true">
+            {% for i in 1..18 %}
+                <div class="b-products-skeleton-item"></div>
+            {% endfor %}
+        </div>
+    </template>
+
+    <div class="b-products-results" x-show="!loading" x-html="resultsHtml" x-init="resultsHtml = $el.innerHTML">
+        {% include "api/products" only %}
+    </div>
+
+    <div class="b-products-load-more" x-show="!loading && hasMore">
+        {% include "_components/clickable" with {
+            label: "Load more"|t,
+            attributes: {
+                "@click": "loadMore()",
+                ":class": "{ 'is-loading': loadingMore }",
+                ":disabled": "loadingMore",
+            },
+        } only %}
+    </div>
+</section>
+
+{% endif %}

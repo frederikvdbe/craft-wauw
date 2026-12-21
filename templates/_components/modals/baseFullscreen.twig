@@ -1,0 +1,31 @@
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set id = id|default("modal-#{random()}") %}
+{% set content = content|default("") %}
+{% set class = class|default("") %}
+{% set attributes = attributes|default({}) %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+<dialog
+    {{ attr({
+        class: "c-modal-fullscreen #{class}",
+        "data-modal-id": id,
+        "x-data": "modal()",
+        "@click.self": "closeModal()",
+    }|merge(attributes)) }}
+>
+    <div class="c-modal-panel">
+        {% block closeButton %}
+            <button type="button" class="c-modal-close" aria-label="{{ 'Sluiten'|t }}" @click="closeModal()">
+                {% include "_components/icon" with { icon: "close" } only %}
+            </button>
+        {% endblock %}
+
+        <div class="c-modal-content">
+            {% block content %}{{ content|raw }}{% endblock %}
+        </div>
+    </div>
+</dialog>

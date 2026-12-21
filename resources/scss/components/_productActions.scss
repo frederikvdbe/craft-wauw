@@ -1,10 +1,25 @@
 .b-product-actions {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 	gap: var(--space-10);
+	margin-top: var(--space-20);
 
 	.c-form {
-		width: auto;
+		width: 100%;
 		max-width: none;
+	}
+
+	.c-clickable {
+		width: 100%;
+	}
+
+	&-locked {
+		padding-block: var(--space-10);
+		border-block: 1px solid var(--clr-grey-300);
+
+		.c-clickable {
+			opacity: 1;
+			cursor: default;
+		}
 	}
 }

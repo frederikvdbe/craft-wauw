@@ -1,7 +1,9 @@
 color: blue
 default: false
-description: null
+description: 'Order is ready for collection at the WAUW Gallery.'
+emails:
+  918c7251-5153-4894-84a8-4228dfc29dfa: 918c7251-5153-4894-84a8-4228dfc29dfa # Ready for pickup
 handle: processingReadyForPickup
 name: 'Ready for pickup'
-sortOrder: 4
+sortOrder: 6
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

@@ -2,6 +2,7 @@
 {# PROPERTIES              #}
 {# ======================= #}
 {% set user = currentUser %}
+{% set reservedOrders = user.orders|filter(order => order.orderStatus and order.orderStatus.handle == "reserved") %}
 
 {# ======================= #}
 {# TEMPLATE                #}
@@ -13,5 +14,39 @@
 {% block memberContent %}
     {% include "_components/title" with { title: "Overview"|t, tag: "h2" } only %}
 
-    <p>{{ "Welcome back, {name}"|t({ name: user.friendlyName }) }}</p>
+    <div class="b-overview-welcome">
+        {% include "_components/title" with { title: "Welcome back"|t, tag: "h3" } only %}
+        {% include "_components/text" with { text: "Welcome back, {name}"|t({ name: user.friendlyName }) } only %}
+    </div>
+
+    {% for order in reservedOrders %}
+        <div class="b-overview-reservation">
+            <div class="b-overview-reservation-product">
+                {% include "_components/icon" with { icon: "hourglass", class: "b-overview-reservation-icon" } only %}
+
+                <div class="b-overview-reservation-product-info">
+                    <p class="b-overview-reservation-label">{{ "Payment request"|t }}</p>
+
+                    {% for lineItem in order.lineItems %}
+                        <p class="b-overview-reservation-title">{{ lineItem.description }}</p>
+                    {% endfor %}
+
+                    <p class="b-overview-reservation-price">{{ order.totalAsCurrency }}</p>
+                </div>
+            </div>
+
+            <div class="b-overview-reservation-divider"></div>
+
+            <div class="b-overview-reservation-status">
+                <p class="b-overview-reservation-label">{{ "Payment pending"|t }}</p>
+                <p class="b-overview-reservation-text">{{ "Your order is reserved for 12 hours. While you complete the payment"|t }}</p>
+
+                {% include "_components/clickable" with {
+                    label: "Payment request"|t,
+                    class: "danger",
+                    url: url("member-zone/reservation/" ~ order.reference),
+                } only %}
+            </div>
+        </div>
+    {% endfor %}
 {% endblock %}

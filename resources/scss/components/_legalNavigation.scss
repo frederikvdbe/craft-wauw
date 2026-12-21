@@ -2,22 +2,65 @@
 @use "../base/typography" as *;
 
 .c-legal-navigation {
-	display: flex;
-	justify-content: center;
-	padding-block: var(--space-80) var(--space-20);
+	background-color: var(--clr-white);
 
 	&-links {
 		display: flex;
-		justify-content: center;
+		align-items: stretch;
+		justify-content: flex-end;
 		flex-wrap: wrap;
-		gap: var(--space-5) var(--space-80);
+		padding-inline: var(--space-80);
+
+		@include styles-below(desktopM) {
+			padding-inline: var(--space-40);
+		}
 
 		@include styles-below(tablet) {
-			gap: var(--space-5) var(--space-30);
+			padding-inline: var(--space-20);
+			flex-direction: column;
+			align-items: stretch;
 		}
+	}
+
+	&-link {
+		display: flex;
+		align-items: center;
+		height: 40px;
+		padding-inline: var(--space-20);
+		border-left: 1px solid lch(from currentColor l c h / 20%);
+
+		&:first-child {
+			padding-left: 0;
+			border-left: none;
+		}
+
+		&:last-child {
+			padding-right: 0;
+		}
+
+		@include styles-below(tablet) {
+			height: auto;
+			padding-block: var(--space-15);
+			padding-inline: 0;
+			justify-content: center;
+			border-left: none;
+			border-top: 1px solid lch(from currentColor l c h / 20%);
+
+			&:first-child {
+				border-top: none;
+			}
+		}
+	}
+
+	&-copyright {
+		@include typo-body-sm;
 	}
 
 	.c-navigation-link {
 		@include typo-body-sm;
+
+		&:hover {
+			text-decoration: underline;
+		}
 	}
 }

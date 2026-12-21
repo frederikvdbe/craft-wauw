@@ -1,0 +1,43 @@
+allowLineBreaksInTitles: false
+color: null
+description: 'Interactief productpunt op een Shop the Look-foto.'
+fieldLayouts:
+  806dc2c4-65ef-46a4-8cda-3ff863929a65:
+    cardThumbAlignment: start
+    tabs:
+      -
+        elementCondition: null
+        elements:
+          -
+            dateAdded: '2026-12-03T17:06:29+00:00'
+            editCondition: null
+            elementCondition: null
+            elementEditCondition: null
+            fieldUid: 61972660-b5e6-4c11-92fa-f4e4f4e87477 # Gekoppeld product
+            handle: null
+            instructions: null
+            label: null
+            oldFieldUid: null
+            required: true
+            tip: null
+            type: craft\fieldlayoutelements\CustomField
+            uid: faeee637-aaca-47e6-a53e-a0b7315100af
+            userCondition: null
+            warning: null
+            width: 100
+        name: Inhoud
+        uid: 3dd9d5ce-349b-4d46-b910-86dd4798fdb1
+        userCondition: null
+    thumbFieldKey: 'layoutElement:faeee637-aaca-47e6-a53e-a0b7315100af'
+handle: shopTheLookHotspot
+hasTitleField: false
+icon: location-xmark
+name: Hotspot
+showSlugField: false
+showStatusField: false
+slugTranslationKeyFormat: null
+slugTranslationMethod: none
+titleFormat: "{{ object.hotspotProductField.one().title ?? 'Hotspot' }}"
+titleTranslationKeyFormat: null
+titleTranslationMethod: none
+uiLabelFormat: '{title}'

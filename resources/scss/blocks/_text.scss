@@ -2,4 +2,7 @@
 @use "../base/typography" as *;
 
 .b-text {
+	.c-rich-text {
+		margin-inline: auto;
+	}
 }

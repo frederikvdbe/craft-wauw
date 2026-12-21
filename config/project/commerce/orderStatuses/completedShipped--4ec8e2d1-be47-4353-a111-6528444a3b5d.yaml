@@ -1,7 +1,9 @@
 color: green
 default: false
-description: null
+description: 'Order has been dispatched and is on its way to the customer.'
+emails:
+  60d7e787-f75a-4d35-9e51-76a52df58275: 60d7e787-f75a-4d35-9e51-76a52df58275 # Shipping confirmation
 handle: completedShipped
 name: Shipped
-sortOrder: 5
+sortOrder: 7
 store: 12957444-6e55-49bf-acc1-494d6c90f761 # Primary

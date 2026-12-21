@@ -1,0 +1,48 @@
+{# Phone-sale flow: staff creates the order in the CP themselves and complete it
+   straight onto "Reserved" (see ModuleTrait::registerManualOrderStatus()) - this is the
+   email that tells the customer their piece is on hold and how to pay for it, mirroring
+   payment-instructions.twig's bank-transfer block but written for a reservation instead
+   of a regular checkout.
+
+   The "View your reservation" button only shows for a customer who can actually log in
+   and see it - a staff-created order's customer record may still be the pending account
+   every imported/signed-up customer starts as (see the lightspeed-migration docs) until
+   they set a password, so linking there for a pending account would be a dead end.
+   `member-zone/reservation/<reference>` (templates/_pages/reservation.twig) also shows
+   the SEPA QR code + full bank details now, so this button is the primary way to pay,
+   not just a preview link.
+
+   `businessInfo` is the single section's entry, auto-preloaded by Craft (`preloadSingles`
+   in config/general.php) just from this bare variable name appearing in the template -
+   no fetch needed. #}
+{% set title = "Payment request"|t %}
+{% extends "_emails/layout.twig" %}
+
+{% set reservationUrl = (order.customer and order.customer.status == "active")
+    ? siteUrl("member-zone/reservation/" ~ order.reference)
+    : null %}
+
+{% block content %}
+    <h2 style="{{ heading2Style }}">{{ "Your piece is reserved"|t }}</h2>
+    <p style="{{ textStyle }}">{{ "We've reserved the order below for you. Please transfer the total amount using the details below to confirm your purchase."|t }}</p>
+
+    {% include "_emails/orders/_summary.twig" %}
+
+    {% if reservationUrl %}
+        <p style="text-align: center; margin: 24px 0;">
+            <a href="{{ reservationUrl }}" style="{{ buttonStyle }}">{{ "View your reservation"|t }}</a>
+        </p>
+    {% endif %}
+
+    {% if businessInfo and (businessInfo.ibanField or businessInfo.beneficiaryField) %}
+        <h3 style="{{ heading3Style }} margin-top: 24px;">{{ "Bank transfer details"|t }}</h3>
+        {% if businessInfo.beneficiaryField %}<p style="{{ textStyle }}"><span style="{{ labelStyle }}">{{ "Beneficiary"|t }}</span>{{ businessInfo.beneficiaryField }}</p>{% endif %}
+        {% if businessInfo.ibanField %}<p style="{{ textStyle }}"><span style="{{ labelStyle }}">IBAN</span>{{ businessInfo.ibanField }}</p>{% endif %}
+        {% if businessInfo.bicField %}<p style="{{ textStyle }}"><span style="{{ labelStyle }}">BIC</span>{{ businessInfo.bicField }}</p>{% endif %}
+        {% set bank = businessInfo.bankField.one() ?? null %}
+        {% if bank %}
+            <p style="{{ textStyle }}"><span style="{{ labelStyle }}">{{ "Bank"|t }}</span>{{ bank.organization }}<br>{{ craft.app.addresses.formatAddress(bank)|raw }}</p>
+        {% endif %}
+        <p style="{{ textStyle }}"><span style="{{ labelStyle }}">{{ "Payment reference"|t }}</span>{{ order.reference }}</p>
+    {% endif %}
+{% endblock %}

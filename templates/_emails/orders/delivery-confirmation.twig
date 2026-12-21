@@ -1,0 +1,11 @@
+{# Epic I10: "(optional)" in the client's own source doc - scaffolded but not attached
+   to the `delivered` order status yet, see EmailsSetupController's class docblock. #}
+{% set title = "Delivery confirmation"|t %}
+{% extends "_emails/layout.twig" %}
+
+{% block content %}
+    <h2 style="{{ heading2Style }}">{{ "Your order has been delivered"|t }}</h2>
+    <p style="{{ textStyle }}">{{ "We hope you enjoy your purchase."|t }}</p>
+
+    {% include "_emails/orders/_summary.twig" %}
+{% endblock %}

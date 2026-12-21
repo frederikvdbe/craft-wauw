@@ -3,7 +3,7 @@ import { jsonRequest, templateRequest } from "../../common/helpers";
 export function cart() {
 	return {
 		cartHtml: "",
-		cart: { shippingOptions: {}, paymentOptions: {}, lineItems: [] },
+		cart: { shippingOptions: {}, paymentOptions: {}, lineItems: [], discounts: [] },
 		refreshToken: 0,
 
 		init() {
@@ -52,6 +52,10 @@ export function cart() {
 
 		get paymentPrice() {
 			return this.cart.paymentOptions[this.cart.paymentMethodHandle]?.priceAsCurrency ?? "€ _";
+		},
+
+		get discounts() {
+			return this.cart.discounts ?? [];
 		},
 
 		get totalQuantity() {

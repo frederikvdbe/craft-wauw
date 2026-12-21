@@ -1,0 +1,25 @@
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+<div class="b-product-secondary-links">
+    {% if outOfStock or currentUser %}
+        {% include "_components/clickable" with {
+            label: "Ask Davy & Mona"|t,
+            class: "link",
+            attributes: { type: "button", "@click": "openModal('#{askDavyMonaModalId}')" },
+        } only %}
+    {% endif %}
+
+    {% if not outOfStock %}
+        {% if currentUser %}
+            {% include "_components/clickable" with {
+                label: "Book a viewing"|t,
+                class: "link",
+                attributes: { type: "button", "@click": "openModal('#{bookAViewingModalId}')" },
+            } only %}
+        {% else %}
+            {% include "_components/clickable" with { url: url('login'), label: "Log in"|t, class: "link" } only %}
+            {% include "_components/clickable" with { url: url('register'), label: "Create an account"|t, class: "link" } only %}
+        {% endif %}
+    {% endif %}
+</div>

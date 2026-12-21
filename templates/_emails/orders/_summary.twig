@@ -1,0 +1,58 @@
+{# Shared order-summary block (reference, date, line items, totals) for the lifecycle
+   emails below. Always included from a block that extends `_emails/layout.twig`, so the
+   inline style variables it sets (`textStyle`, `labelStyle`, `tableHeaderStyle`, ...) are
+   already in scope here - same "parent sets styles, child blocks consume them" pattern
+   `_pdfs`' own shared includes use via CSS classes instead. Mirrors `_pdfs/_lineItems.twig`
+   / `_totals.twig`'s math (order.getItemSubtotal()/getTotalTax()/getTotal()), simplified
+   for a customer email: no VAT-per-line column, no margin-scheme notice (that's an
+   invoice-specific legal requirement, not relevant to a lifecycle email). #}
+{% set discount = order.getTotalDiscount() %}
+
+<p style="{{ textStyle }}"><span style="{{ labelStyle }}">{{ "Order"|t }}</span>{{ order.reference }}</p>
+<p style="{{ textStyle }}"><span style="{{ labelStyle }}">{{ "Date"|t }}</span>{{ order.dateOrdered|date('d/m/Y') }}</p>
+
+<hr style="{{ dividerStyle }}">
+
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
+    <thead>
+        <tr>
+            <th style="{{ tableHeaderStyle }}">{{ "Description"|t }}</th>
+            <th style="{{ tableHeaderStyle }} text-align: right;">{{ "Quantity"|t }}</th>
+            <th style="{{ tableHeaderStyle }} text-align: right;">{{ "Total"|t }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lineItem in order.lineItems %}
+            <tr>
+                <td style="{{ tableCellStyle }}">{{ lineItem.description }}</td>
+                <td style="{{ tableCellStyle }} text-align: right;">{{ lineItem.qty }}</td>
+                <td style="{{ tableCellStyle }} text-align: right;">{{ lineItem.total|commerceCurrency }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<table style="width: 100%; border-collapse: collapse;">
+    <tr>
+        <td style="{{ tableCellStyle }} border-bottom: none;">{{ "Subtotal"|t }}</td>
+        <td style="{{ tableCellStyle }} border-bottom: none; text-align: right;">{{ order.getItemSubtotal()|commerceCurrency }}</td>
+    </tr>
+    {% if discount != 0 %}
+        <tr>
+            <td style="{{ tableCellStyle }} border-bottom: none;">{{ "Discount"|t }}</td>
+            <td style="{{ tableCellStyle }} border-bottom: none; text-align: right;">{{ discount|commerceCurrency }}</td>
+        </tr>
+    {% endif %}
+    <tr>
+        <td style="{{ tableCellStyle }} border-bottom: none;">{{ "Shipping"|t }}</td>
+        <td style="{{ tableCellStyle }} border-bottom: none; text-align: right;">{{ order.getTotalShippingCost()|commerceCurrency }}</td>
+    </tr>
+    <tr>
+        <td style="{{ tableCellStyle }} border-bottom: none;">{{ "VAT"|t }}</td>
+        <td style="{{ tableCellStyle }} border-bottom: none; text-align: right;">{{ order.getTotalTax()|commerceCurrency }}</td>
+    </tr>
+    <tr>
+        <td style="{{ totalStyle }}">{{ "Grand total"|t }}</td>
+        <td style="{{ totalStyle }} text-align: right;">{{ order.getTotal()|commerceCurrency }}</td>
+    </tr>
+</table>

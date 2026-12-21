@@ -1,0 +1,20 @@
+{% extends "_components/modals/baseSlideout" %}
+
+{# ======================= #}
+{# PROPERTIES              #}
+{# ======================= #}
+{% set title = "Book a viewing"|t %}
+{% set bookAViewingForm = craft.formie.forms.handle("bookAViewingEn").one() %}
+
+{% if bookAViewingForm %}
+    {% do populateBookAViewingSlots(bookAViewingForm) %}
+{% endif %}
+
+{# ======================= #}
+{# TEMPLATE                #}
+{# ======================= #}
+{% block content %}
+    {% if bookAViewingForm %}
+        {{ craft.formie.renderForm(bookAViewingForm) }}
+    {% endif %}
+{% endblock %}

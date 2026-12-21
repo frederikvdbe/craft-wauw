@@ -1,0 +1,31 @@
+columnSuffix: null
+handle: componentDimensionsField
+instructions: 'Voeg de afzonderlijke afmetingen toe van de onderdelen die samen als één set worden verkocht.'
+name: 'Afmetingen per onderdeel'
+searchable: false
+settings:
+  createButtonLabel: 'Voeg een onderdeel toe'
+  defaultIndexViewMode: cards
+  enableVersioning: false
+  entryTypes:
+    -
+      __assoc__:
+        -
+          - uid
+          - 8f7c15ec-dc48-4fd3-9061-28994b1235fa # Onderdeel
+        -
+          - group
+          - Algemeen
+  includeTableView: false
+  maxEntries: null
+  minEntries: null
+  pageSize: null
+  propagationKeyFormat: null
+  propagationMethod: all
+  showCardsInGrid: false
+  viewMode: blocks
+tip: 'Enkel gebruiken bij sets waarvan de onderdelen verschillende afmetingen hebben.'
+translationKeyFormat: null
+translationMethod: site
+type: craft\fields\Matrix
+warning: null

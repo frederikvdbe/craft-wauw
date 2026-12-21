@@ -1,0 +1,183 @@
+columnSuffix: null
+handle: conditionDetailsField
+instructions: 'Selecteer één of meerdere eigenschappen die de conditie van het designobject verder omschrijven.'
+name: Conditiedetails
+searchable: true
+settings:
+  customOptions: false
+  options:
+    -
+      __assoc__:
+        -
+          - label
+          - 'Gebruikssporen passend bij leeftijd en gebruik'
+        -
+          - value
+          - gebruikssporenPassendBijLeeftijdEnGebruik
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Kleine onvolkomenheden'
+        -
+          - value
+          - kleineOnvolkomenheden
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Beperkte materiaalverliezen'
+        -
+          - value
+          - beperkteMateriaalverliezen
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Lichte structurele beschadigingen'
+        -
+          - value
+          - lichteStructureleBeschadigingen
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Lichte kleurvervaging'
+        -
+          - value
+          - lichteKleurvervaging
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Lichte oppervlaktesporen'
+        -
+          - value
+          - lichteOppervlaktesporen
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Authentieke vintage patina'
+        -
+          - value
+          - authentiekeVintagePatina
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Originele staat'
+        -
+          - value
+          - origineleStaat
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - Gerestaureerd
+        -
+          - value
+          - gerestaureerd
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+    -
+      __assoc__:
+        -
+          - label
+          - 'Opnieuw bekleed'
+        -
+          - value
+          - opnieuwBekleed
+        -
+          - icon
+          - ''
+        -
+          - color
+          - ''
+        -
+          - default
+          - ''
+tip: 'Vermeld specifieke beschadigingen en restauraties ook in de productomschrijving.'
+translationKeyFormat: null
+translationMethod: none
+type: craft\fields\MultiSelect
+warning: null

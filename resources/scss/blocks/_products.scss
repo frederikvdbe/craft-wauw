@@ -2,25 +2,56 @@
 @use "../base/typography" as *;
 
 .b-products {
-	.c-title {
-		text-align: center;
-
-		@include typo-h6;
-	}
-
 	&-content {
 		display: grid;
 		gap: var(--space-10);
-		margin-block: var(--space-30);
 
 		@include styles-above(tablet) {
 			gap: var(--space-30);
-			grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
 		}
 	}
 
-	&-item {
-		display: block;
-		text-decoration: none;
+	&-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-20);
+		margin-block-end: var(--space-30);
+
+		&-button {
+			@include typo-body-xxs;
+			padding: 0;
+			border: 0;
+			background: none;
+			color: var(--clr-blue-900);
+			text-transform: uppercase;
+			letter-spacing: 1px;
+			cursor: pointer;
+
+			&:hover,
+			&.is-active {
+				text-decoration: underline;
+				text-underline-offset: 2px;
+			}
+		}
+	}
+
+	&-load-more {
+		display: flex;
+		justify-content: center;
+		margin-block-start: var(--space-30);
+	}
+
+	&-skeleton {
+		&-item {
+			background-color: var(--clr-grey-100);
+			aspect-ratio: 3 / 2;
+		}
+	}
+
+	&-empty {
+		.c-text {
+			@include typo-body-md;
+		}
 	}
 }

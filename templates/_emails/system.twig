@@ -1,5 +1,7 @@
 {% extends "_emails/layout.twig" %}
 
 {% block content %}
-    <p>{{ body|raw }}</p>
+    <div style="border: 1px solid #e8e8e8; border-radius: 2px; padding: 40px;">
+        <p>{{ body|raw }}</p>
+    </div>
 {% endblock %}

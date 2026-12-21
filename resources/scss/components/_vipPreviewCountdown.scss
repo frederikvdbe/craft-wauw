@@ -1,0 +1,36 @@
+@use "../base/typography" as *;
+
+.c-vip-preview-countdown {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 2px;
+	color: var(--clr-white);
+
+	&-unit {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-4);
+		min-width: 50px;
+	}
+
+	&-value {
+		@include typo-h5;
+		font-weight: var(--fw-400);
+	}
+
+	&-label {
+		text-transform: uppercase;
+		letter-spacing: 1px;
+
+		@include typo-body-xxs;
+	}
+
+	&-separator {
+		@include typo-h5;
+		font-weight: var(--fw-400);
+		margin-bottom: 0.7em;
+	}
+}

@@ -3,8 +3,11 @@
 {# ======================= #}
 {% set title = title|default("") %}
 
-{% set containerStyle = "max-width: 600px; margin: 0 auto; padding: 32px 24px; font-family: Helvetica, sans-serif; font-size: 14px; color: #333333; border-top: 4px solid #db2b1d;" %}
-{% set logoStyle = "height: 60px; width: auto; display: block; margin-bottom: 24px;" %}
+{% set containerStyle = "max-width: 600px; margin: 0 auto; padding: 32px 24px; font-family: 'Figtree', Helvetica, Arial, sans-serif; font-size: 14px; color: #333333; border-top: 20px solid #ffff54;" %}
+{% set logoStyle = "height: 60px; width: auto; display: block; margin: 0 auto 24px auto;" %}
+{% set footerStyle = "max-width: 600px; margin: 0 auto; padding: 24px; background-color: #101434; font-family: 'Figtree', Helvetica, Arial, sans-serif; text-align: center;" %}
+{% set footerLogoStyle = "height: 20px; width: auto; display: block; margin: 0 auto 12px auto; filter: brightness(0) invert(1);" %}
+{% set footerTextStyle = "margin: 0 0 4px 0; font-size: 12px; line-height: 1.5; color: #ffffff;" %}
 {% set textStyle = "margin: 0 0 8px 0; line-height: 1.5;" %}
 {% set labelStyle = "display: inline-block; width: 140px; font-weight: bold; color: #555555;" %}
 {% set heading2Style = "font-size: 18px; font-weight: bold; color: #111111; margin: 0 0 8px 0;" %}
@@ -13,12 +16,13 @@
 {% set totalStyle = "margin: 16px 0 0 0; padding-top: 12px; border-top: 1px solid #e0e0e0; font-weight: bold; font-size: 15px; color: #111111;" %}
 {% set tableHeaderStyle = "background-color: #f5f5f5; padding: 8px; text-align: left; font-weight: bold; border-bottom: 1px solid #e0e0e0;" %}
 {% set tableCellStyle = "padding: 8px; border-bottom: 1px solid #e0e0e0;" %}
+{% set buttonStyle = "display: inline-block; padding: 12px 24px; background-color: #ffff54; color: #101434; font-weight: bold; text-decoration: none; text-transform: uppercase; font-size: 13px; border-radius: 4px;" %}
 
 {# ======================= #}
 {# TEMPLATE                #}
 {# ======================= #}
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="{{ craft.app.language }}">
 
 <head>
     <meta charset="UTF-8">
@@ -27,14 +31,30 @@
 
     <style>
         li, p { line-height: 1.6 }
+
+        .c-footer-contact { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .c-footer-contact .c-text { margin: 0; font-size: 12px; line-height: 1.5; color: #ffffff; }
     </style>
 </head>
 
 <body style="margin: 0; padding: 24px; background-color: #f5f5f5;">
     <div style="{{ containerStyle }} background-color: #ffffff;">
-        <img src="{{ siteUrl('images/favicon.png') }}" alt="Street Theater" style="{{ logoStyle }}">
+        <img src="{{ siteUrl('icons/wauw-wordmark-slogan.svg') }}" alt="WAUW" style="{{ logoStyle }}">
 
         {% block content %}{% endblock %}
+    </div>
+
+    <div style="{{ footerStyle }}">
+        <img src="{{ siteUrl('icons/wauw-wordmark.svg') }}" alt="WAUW" style="{{ footerLogoStyle }}">
+
+        {% if businessInfo %}
+            <div class="c-footer-contact">
+                {% include "_components/text" with { text: businessInfo.phoneNumberField|default("") } only %}
+                {% include "_components/text" with { text: businessInfo.emailField|default("") } only %}
+            </div>
+        {% endif %}
+
+        <p style="{{ footerTextStyle }} margin-top: 4px;">&copy; {{ now|date("Y") }} WAUW. {{ "All rights reserved"|t }}.</p>
     </div>
 </body>
 
